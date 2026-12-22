@@ -1,7 +1,7 @@
 // ============================================================================
 // src/scripts/animations/index.js
-// Registers ScrollTrigger and coordinates all GSAP animations with
-// gsap.matchMedia() for mobile tuning and reduced-motion accessibility.
+// Registers ScrollTrigger and initializes all GSAP animations cleanly across
+// desktop & mobile while still respecting prefers-reduced-motion.
 // ============================================================================
 
 import gsap from 'gsap';
@@ -10,37 +10,41 @@ import { initHeroAnimation } from './hero.js';
 import { initPaperReveals } from './paperReveal.js';
 import { initPhotoReveals } from './photoParallax.js';
 import { initTimelineDraw } from './timelineDraw.js';
+import { initKineticMotion } from './kineticMotion.js';
 
 export function initAnimations() {
   gsap.registerPlugin(ScrollTrigger);
 
   const mm = gsap.matchMedia();
 
-  // Reduced-motion users see content immediately with no sliding/parallax
+  // Accessibility guard for users who explicitly disabled system animations
   mm.add('(prefers-reduced-motion: reduce)', () => {
     const progressBar = document.querySelector('[data-reading-progress]');
     if (progressBar) progressBar.style.display = 'none';
     const spine = document.querySelector('[data-timeline-spine]');
     if (spine) gsap.set(spine, { scaleY: 1 });
+    const carriage = document.querySelector('[data-timeline-carriage]');
+    if (carriage) carriage.style.display = 'none';
   });
 
-  // Desktop motion (full subtle paper choreography + gentle parallax)
+  // Desktop: full kinetic choreography + parallax + ribbons + dials + servo carriage
   mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
     initHeroAnimation();
     initPaperReveals();
     initPhotoReveals({ enableParallax: true });
     initTimelineDraw();
+    initKineticMotion();
   });
 
-  // Mobile / tablet motion (clean paper reveals, zero heavy parallax scrub)
+  // Mobile/Tablet: crisp reveals + ribbons + dials + servo carriage (lightweight!)
   mm.add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', () => {
     initHeroAnimation();
     initPaperReveals();
     initPhotoReveals({ enableParallax: false });
     initTimelineDraw();
+    initKineticMotion();
   });
 
-  // Refresh trigger measurements after fonts finish loading
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => ScrollTrigger.refresh());
   }

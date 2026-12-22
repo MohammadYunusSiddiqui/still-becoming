@@ -1,0 +1,16 @@
+---
+// Scroll-linked kinetic ticker strip adding mechanical rhythm between chapters.
+const { items = [], direction = 'left', tone = 'dark' } = Astro.props;
+const repeated = [...items, ...items, ...items, ...items];
+---
+
+<div class={`kinetic-ribbon ${tone === 'accent' ? 'kinetic-ribbon--accent' : ''}`} aria-hidden="true">
+  <div class="kinetic-ribbon__track" data-kinetic-ribbon={direction}>
+    {repeated.map((item) => (
+      <>
+        <span>{item}</span>
+        <span class="kinetic-ribbon__sep">✦</span>
+      </>
+    ))}
+  </div>
+</div>

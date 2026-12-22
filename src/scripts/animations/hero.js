@@ -1,7 +1,7 @@
 // ============================================================================
 // src/scripts/animations/hero.js
-// Cinematic cover unfold entrance — runs immediately on page load.
-// Animates the masked title lines, metadata, and portrait print frame.
+// Mechanical cover boot sequence — corner L-brackets clamp inward, masked
+// serif headline rises smoothly, and the real studio portrait snaps into view.
 // ============================================================================
 
 import gsap from 'gsap';
@@ -14,20 +14,35 @@ export function initHeroAnimation() {
   const titleLines = heroCard.querySelectorAll('.cover-title__inner');
   const items = heroCard.querySelectorAll('[data-hero-item]');
   const photo = heroCard.querySelector('[data-hero-photo]');
+  const corners = heroCard.querySelectorAll(':scope > .reticle-corner');
 
-  // Timeline sequences each piece gently like opening a magazine cover
   const tl = gsap.timeline({
     defaults: { ease: MOTION.ease },
   });
 
-  if (titleLines.length > 0) {
-    tl.from(titleLines, {
-      yPercent: 105,
+  if (corners.length > 0) {
+    tl.from(corners, {
+      scale: 0,
       opacity: 0,
-      duration: MOTION.duration.slow,
-      stagger: 0.14,
+      duration: 0.55,
+      ease: MOTION.easeSnap,
+      stagger: 0.06,
       clearProps: 'transform,opacity',
     });
+  }
+
+  if (titleLines.length > 0) {
+    tl.from(
+      titleLines,
+      {
+        yPercent: 112,
+        opacity: 0,
+        duration: MOTION.duration.slow,
+        stagger: 0.14,
+        clearProps: 'transform,opacity',
+      },
+      '-=0.35'
+    );
   }
 
   if (items.length > 0) {
@@ -40,7 +55,7 @@ export function initHeroAnimation() {
         stagger: 0.08,
         clearProps: 'transform,opacity',
       },
-      '-=0.68' // overlaps slightly with the title for natural flow
+      '-=0.68'
     );
   }
 
@@ -48,10 +63,12 @@ export function initHeroAnimation() {
     tl.from(
       photo,
       {
-        y: 26,
+        x: 34,
+        y: 22,
+        scale: 0.94,
         opacity: 0,
-        rotate: -1.6,
         duration: MOTION.duration.slow,
+        ease: MOTION.easeSnap,
         clearProps: 'transform,opacity',
       },
       '-=0.82'

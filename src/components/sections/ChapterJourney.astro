@@ -1,7 +1,7 @@
 ---
 // Chapter 02 — The Journey
-// Vertical ink-drawn timeline, ruled notebook learning philosophy, and honest
-// skill ledger grouped by actual stage (zero fake mastery percentages).
+// Articulated timeline spine with moving robotic carriage node, ruled learning
+// philosophy sheet, and honest technical background ledger.
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 import { LEARNING_PHILOSOPHY, SKILL_GROUPS } from '../../data/skills.js';
@@ -13,7 +13,7 @@ const ch = CHAPTERS[1];
 
 const stampToneMap = {
   accent: 'accent',
-  neutral: 'default',
+  neutral: 'teal',
   sage: 'live',
   muted: 'quiet',
 };
@@ -28,18 +28,27 @@ const stampToneMap = {
       hint={ch.marginHint}
     />
 
-    <!-- Ink-Drawn Vertical Timeline -->
+    <!-- Ink-Drawn Vertical Timeline with Moving Servo Carriage -->
     <div class="journey-timeline" data-timeline>
       <span class="journey-timeline__rail" aria-hidden="true"></span>
       <span class="journey-timeline__spine" data-timeline-spine aria-hidden="true"></span>
+      <span class="journey-timeline__carriage" data-timeline-carriage aria-hidden="true"></span>
 
       {PROFILE.journeyTimeline.map((entry, idx) => (
         <article class={`timeline-entry ${idx % 2 === 1 ? 'timeline-entry--offset' : ''}`}>
           <span class="timeline-entry__dot" aria-hidden="true"></span>
-          <PaperSheet variant="vellum" tape={idx === 0} interactive={true}>
+          <PaperSheet
+            variant="vellum"
+            tape={idx === 0}
+            interactive={true}
+            reticle={idx === 2}
+            tilt={idx % 2 === 0 ? 'left' : 'right'}
+            unitLabel={`LOG // 0${idx + 1} · ${entry.period}`}
+            led={idx === 2 ? 'live' : 'copper'}
+          >
             <div class="timeline-entry__top">
               <span class="timeline-entry__period">{entry.period}</span>
-              <StatusStamp label={entry.tag} tone={idx === 2 ? 'accent' : 'default'} />
+              <StatusStamp label={entry.tag} tone={idx === 2 ? 'accent' : 'teal'} />
             </div>
             <h3 class="timeline-entry__title">{entry.title}</h3>
             <p class="timeline-entry__place">{entry.place}</p>
@@ -51,7 +60,14 @@ const stampToneMap = {
     </div>
 
     <!-- Learning Philosophy — Ruled Notebook Sheet -->
-    <PaperSheet className="philosophy-sheet" variant="vellum" tape={true}>
+    <PaperSheet
+      className="philosophy-sheet"
+      variant="vellum"
+      tape={true}
+      reticle={true}
+      unitLabel="PROTOCOL // HOW I LEARN"
+      led="copper"
+    >
       <div class="philosophy-header">
         <span class="stamp stamp--accent">LEARNING PHILOSOPHY</span>
         <h3>{LEARNING_PHILOSOPHY.heading}</h3>
@@ -74,11 +90,16 @@ const stampToneMap = {
     </div>
 
     <div class="skills-grid">
-      {SKILL_GROUPS.map((group) => (
-        <PaperSheet className="skill-card" variant="vellum" interactive={true}>
-          <div>
-            <StatusStamp label={group.stamp} tone={stampToneMap[group.tone] || 'default'} />
-          </div>
+      {SKILL_GROUPS.map((group, idx) => (
+        <PaperSheet
+          className="skill-card"
+          variant="vellum"
+          interactive={true}
+          tilt={idx % 2 === 0 ? 'left' : 'right'}
+          unitLabel={`SPEC // 0${idx + 1}`}
+          led={group.tone === 'accent' ? 'live' : null}
+        >
+          <StatusStamp label={group.stamp} tone={stampToneMap[group.tone] || 'default'} />
           <h4 class="skill-card__title">{group.title}</h4>
           <p class="skill-card__note">{group.note}</p>
           <ul class="skill-card__list">

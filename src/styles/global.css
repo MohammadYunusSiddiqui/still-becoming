@@ -1,6 +1,7 @@
 /* ============================================================================
    src/styles/global.css
-   Base reset, uncoated paper grain overlay, typography rules, and accessibility.
+   Drafting paper canvas, subtle registration crosshairs, interactive pointer
+   lamp beam, tap light-pulse ripple, and accessibility safeguards.
    ============================================================================ */
 
 *,
@@ -22,50 +23,200 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-base);
-  line-height: 1.72;
+  line-height: 1.7;
   color: var(--ink-primary);
   background-color: var(--paper-canvas);
   overflow-x: clip;
   position: relative;
 }
 
-/* Subtle tactile uncoated paper grain — zero external image downloads */
+/* Subtle drafted engineering dot-matrix & registration ticks */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-lamp-bg);
+  background-image:
+    radial-gradient(circle, rgba(23, 22, 20, 0.16) 1px, transparent 1px),
+    radial-gradient(circle, rgba(33, 99, 104, 0.14) 1px, transparent 1px);
+  background-size: 44px 44px, 176px 176px;
+  background-position: 0 0, 22px 22px;
+  opacity: 0.55;
+}
+
+/* Fine uncoated paper grain texture — pure inline SVG, zero HTTP fetch */
 body::after {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: var(--z-grain);
-  opacity: 0.036;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
-/* Very gentle horizontal ruled vignette on edges for book-spread warmth */
-body::before {
-  content: '';
+/* ============================================================================
+   Interactive Pointer / Tap Light Field
+   Radiates from cursor or touch point, creating real inspection-lamp lighting
+   across the drafted robotic paper workbench.
+   ============================================================================ */
+.pointer-lamp {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--z-lamp-beam);
+  opacity: var(--lamp-strength);
+  transition: opacity 320ms var(--ease-mech);
   background:
-    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.38) 0%, transparent 55%),
-    radial-gradient(110% 100% at 50% 100%, rgba(168, 148, 118, 0.14) 0%, transparent 60%);
+    radial-gradient(
+      210px circle at var(--lamp-x) var(--lamp-y),
+      var(--lamp-core-color) 0%,
+      var(--lamp-glow-color) 32%,
+      var(--lamp-edge-color) 62%,
+      transparent 100%
+    ),
+    radial-gradient(
+      520px circle at var(--lamp-x) var(--lamp-y),
+      rgba(255, 232, 198, 0.24) 0%,
+      rgba(33, 99, 104, 0.06) 45%,
+      transparent 76%
+    );
+  mix-blend-mode: soft-light;
+}
+
+/* Crisp warm ambient halo beneath content so shadows pop off illuminated paper */
+.pointer-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--lamp-strength);
+  transition: opacity 320ms var(--ease-mech);
+  background: radial-gradient(
+    460px circle at var(--lamp-x) var(--lamp-y),
+    rgba(255, 246, 226, 0.62) 0%,
+    rgba(255, 220, 172, 0.16) 42%,
+    transparent 74%
+  );
+}
+
+/* Soft darkening vignette around distant edges to accentuate local lamp light */
+.workbench-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    115% 95% at var(--lamp-x) var(--lamp-y),
+    transparent 24%,
+    rgba(28, 24, 20, 0.12) 100%
+  );
+  opacity: calc(var(--lamp-strength) * 0.85);
+  transition: opacity 320ms var(--ease-mech);
+}
+
+/* Expanding light-pulse ring emitted on click or tap */
+.tap-pulse {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-terracotta);
+  background: radial-gradient(circle, rgba(255, 232, 190, 0.65) 0%, rgba(196, 75, 42, 0.22) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: var(--z-lamp-beam);
+  transform: translate(-50%, -50%) scale(0.35);
+  opacity: 0.95;
+  animation: lampPulse 720ms var(--ease-mech) forwards;
+}
+
+@keyframes lampPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(9.5);
+    opacity: 0;
+  }
+}
+
+/* Small robotic crosshair reticle tracking desktop cursor */
+.cursor-reticle {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 62;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.cursor-reticle.is-visible {
+  opacity: 0.85;
+}
+
+.cursor-reticle::before,
+.cursor-reticle::after {
+  content: '';
+  position: absolute;
+  background-color: var(--accent-terracotta);
+}
+
+.cursor-reticle::before {
+  left: 50%;
+  top: 2px;
+  bottom: 2px;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.cursor-reticle::after {
+  top: 50%;
+  left: 2px;
+  right: 2px;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.cursor-reticle__ring {
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(196, 75, 42, 0.65);
+  border-radius: 50%;
+  transition: transform 220ms var(--ease-mech), border-color 220ms ease;
+}
+
+.cursor-reticle.is-hovering .cursor-reticle__ring {
+  transform: scale(1.65) rotate(45deg);
+  border-radius: 2px;
+  border-color: var(--accent-teal);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-reticle {
+    display: none;
+  }
 }
 
 main,
 header,
 footer {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-content);
 }
 
-/* Selection styling */
 ::selection {
   background-color: var(--accent-terracotta);
   color: var(--paper-vellum);
 }
 
-/* Typography Defaults */
 h1,
 h2,
 h3,
@@ -83,7 +234,7 @@ h2,
 h3 {
   font-family: var(--font-serif);
   font-weight: 400;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--ink-primary);
 }
@@ -109,35 +260,30 @@ button {
   cursor: pointer;
 }
 
-/* Accessible focus rings */
 :focus-visible {
   outline: 2px solid var(--accent-terracotta);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
-/* Skip link for keyboard navigation */
 .skip-link {
   position: fixed;
   top: -100%;
   left: 1rem;
-  z-index: 100;
-  background: var(--ink-primary);
-  color: var(--paper-vellum);
+  z-index: 120;
+  background: var(--paper-steel);
+  color: var(--ink-on-dark);
   padding: 0.65rem 1rem;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  border-radius: var(--radius-paper);
-  transition: top var(--t-fast) var(--ease-paper);
+  transition: top var(--t-fast) var(--ease-mech);
 }
 
 .skip-link:focus {
   top: 1rem;
 }
 
-/* Editorial Container */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -145,19 +291,18 @@ button {
   padding-inline: var(--container-pad);
 }
 
-/* Chapter Section Spacing */
 .story-chapter {
   padding-block: var(--section-space);
   position: relative;
   scroll-margin-top: calc(var(--nav-height) + 1rem);
+  overflow-x: clip;
 }
 
 .story-chapter--kraft {
-  background-color: var(--paper-kraft);
-  border-block: 1px solid var(--rule-ink);
+  background-color: rgba(226, 218, 201, 0.72);
+  border-block: 1px solid var(--rule-ink-strong);
 }
 
-/* Visually hidden helper for screen readers */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -169,17 +314,12 @@ button {
   white-space: nowrap;
 }
 
-/* Reduced-Motion Accessibility Guard */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .tap-pulse {
+    display: none;
   }
 }

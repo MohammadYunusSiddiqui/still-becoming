@@ -41,7 +41,14 @@ const contact = PROFILE.contact;
         <span class="margin-note">{PROFILE.futureDirection.marginNote}</span>
       </div>
 
-      <PaperSheet variant="vellum" tape={true} className="contact-slip">
+      <PaperSheet
+        variant="vellum"
+        tape={true}
+        reticle={true}
+        unitLabel="COMMS // OPEN CHANNEL"
+        led="live"
+        className="contact-slip"
+      >
         <div class="contact-slip__head">
           <h3 class="contact-slip__title">{contact.heading}</h3>
           <StatusStamp label="CONTACT SLIP" tone="quiet" />

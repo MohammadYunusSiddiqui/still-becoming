@@ -1,90 +1,136 @@
 /* ============================================================================
    src/styles/sections/hero.css
-   Opening magazine cover: "STILL BECOMING" with layered portrait mount.
+   Kinetic Paper-Robotic Cover: chamfered main housing, live cast shadow,
+   servo-dial accent, interactive portrait frame, and optical scan sweep.
    ============================================================================ */
 
 .cover-hero {
-  padding-block: clamp(1.35rem, 3vw, 2.5rem) clamp(2.75rem, 5vw, 4.5rem);
-  border-bottom: 1px solid var(--rule-ink);
+  padding-block: clamp(1.2rem, 2.8vw, 2.2rem) clamp(2rem, 4vw, 3.2rem);
   position: relative;
+}
+
+.cover-shell {
+  position: relative;
+  filter: drop-shadow(var(--sx, 0px) var(--sy, 18px) 26px rgba(20, 18, 15, 0.24));
+  transition: filter 160ms linear;
 }
 
 .cover-frame {
   position: relative;
   background-color: var(--paper-vellum);
-  border: 1px solid var(--rule-ink);
-  border-radius: var(--radius-paper);
-  box-shadow: var(--shadow-paper-lg);
-  padding: clamp(1.25rem, 3.2vw, 2.5rem) clamp(1.35rem, 3.8vw, 3rem);
+  border: 1px solid var(--rule-ink-strong);
+  clip-path: polygon(
+    0 var(--chamfer-lg),
+    var(--chamfer-lg) 0,
+    calc(100% - var(--chamfer-md)) 0,
+    100% var(--chamfer-md),
+    100% calc(100% - var(--chamfer-lg)),
+    calc(100% - var(--chamfer-lg)) 100%,
+    var(--chamfer-md) 100%,
+    0 calc(100% - var(--chamfer-md))
+  );
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.3rem, 3.6vw, 2.9rem);
   overflow: hidden;
 }
 
-/* Faint secondary paper corner peeking underneath for tactile depth */
+/* Dynamic lamp glare gliding across the cover plate */
 .cover-frame::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, transparent 32%);
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    420px circle at var(--lx, 55%) var(--ly, 35%),
+    rgba(255, 240, 210, calc(var(--la, 0.22) * 0.65)) 0%,
+    rgba(196, 75, 42, calc(var(--la, 0.22) * 0.14)) 42%,
+    transparent 74%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* Subtle top copper-to-teal robotic edge bar */
+.cover-frame::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--chamfer-lg);
+  right: var(--chamfer-md);
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-terracotta) 0%,
+    var(--accent-brass) 45%,
+    var(--accent-teal) 100%
+  );
   pointer-events: none;
 }
 
 .cover-masthead {
   position: relative;
+  z-index: 3;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  padding-bottom: 0.9rem;
-  margin-bottom: clamp(1.35rem, 3vw, 2.15rem);
+  gap: 0.65rem 1.5rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: clamp(1.25rem, 2.8vw, 2rem);
   border-bottom: 1px solid var(--rule-ink);
 }
 
 .cover-masthead__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-size: 0.69rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--ink-secondary);
 }
 
 .cover-masthead__meta {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--accent-teal);
 }
 
 .cover-grid {
   position: relative;
+  z-index: 3;
   display: grid;
-  gap: clamp(1.85rem, 4vw, 3.5rem);
+  gap: clamp(1.75rem, 3.8vw, 3.25rem);
   align-items: center;
 }
 
 .cover-copy {
   display: grid;
-  gap: 1.05rem;
+  gap: 0.98rem;
 }
 
 .cover-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   font-family: var(--font-mono);
   font-size: 0.74rem;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent-terracotta);
 }
 
 .cover-title {
-  font-size: clamp(2.65rem, 1.85rem + 4.3vw, 5.15rem);
-  line-height: 0.95;
+  font-size: clamp(2.65rem, 1.8rem + 4.4vw, 5.1rem);
+  line-height: 0.94;
   letter-spacing: -0.03em;
   font-weight: 400;
   color: var(--ink-primary);
 }
 
-/* Masked line container so hero words unfold cleanly out of baseline */
 .cover-title__line {
   display: block;
   overflow: hidden;
@@ -101,18 +147,22 @@
   color: var(--ink-primary);
 }
 
+.cover-title__accent-dot {
+  color: var(--accent-terracotta);
+}
+
 .cover-subtitle {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.14rem, 1rem + 0.55vw, 1.48rem);
-  line-height: 1.4;
+  font-size: clamp(1.12rem, 1rem + 0.52vw, 1.44rem);
+  line-height: 1.38;
   color: var(--ink-secondary);
-  max-width: 30ch;
+  max-width: 31ch;
 }
 
 .cover-intro {
   font-size: var(--text-base);
-  line-height: 1.65;
+  line-height: 1.62;
   color: var(--ink-secondary);
   max-width: 48ch;
 }
@@ -127,35 +177,39 @@
 
 .cover-visual {
   position: relative;
-  max-width: 20.5rem;
+  max-width: 19.5rem;
   width: 100%;
   margin-inline: auto;
 }
 
-.cover-visual .photo-mount {
-  transform: rotate(1.15deg);
-}
-
 .cover-visual__note {
   margin-top: 0.72rem;
-  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
 }
 
 .cover-footer-strip {
   position: relative;
+  z-index: 3;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: clamp(1.35rem, 2.8vw, 2rem);
-  padding-top: 1rem;
+  margin-top: clamp(1.3rem, 2.5vw, 1.9rem);
+  padding-top: 0.95rem;
   border-top: 1px solid var(--rule-ink);
 }
 
 .cover-index-summary {
   font-family: var(--font-mono);
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -169,20 +223,21 @@
   font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-primary);
+  color: var(--accent-terracotta);
 }
 
 .cover-scroll-cue svg {
-  transition: transform var(--t-fast) var(--ease-paper);
+  animation: cueBob 2s var(--ease-mech) infinite;
 }
 
-.cover-scroll-cue:hover svg {
-  transform: translateY(3px);
+@keyframes cueBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
 }
 
 @media (min-width: 900px) {
   .cover-grid {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.82fr);
   }
 
   .cover-visual {

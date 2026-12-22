@@ -1,5 +1,5 @@
 ---
-// Sticky editorial paper index navigation + accessible mobile drawer.
+// Sticky robotic-paper index navigation + live pointer coordinates + lamp toggle.
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 ---
@@ -25,7 +25,19 @@ import { CHAPTERS } from '../../data/chapters.js';
     </nav>
 
     <div class="story-nav__actions">
-      <a href="#contact" class="story-nav__contact">Contact</a>
+      <span class="story-nav__coords" data-pointer-coords aria-hidden="true">X:000 Y:000</span>
+      <button
+        type="button"
+        class="lamp-toggle"
+        data-lamp-toggle
+        data-mode="on"
+        title="Switch pointer lamp intensity: ON / MAX / OFF"
+        aria-label="Toggle interactive pointer light mode"
+      >
+        <span class="lamp-toggle__led" aria-hidden="true"></span>
+        <span data-lamp-label>Lamp</span>
+      </button>
+      <a href="#contact" class="story-nav__contact magnetic-btn">Contact</a>
       <button
         type="button"
         class="story-nav__toggle"
@@ -39,13 +51,13 @@ import { CHAPTERS } from '../../data/chapters.js';
   </div>
 </header>
 
-<!-- Mobile Paper Index Drawer -->
+<!-- Mobile Paper-Robotic Index Drawer -->
 <div class="story-drawer" id="story-drawer" data-drawer aria-hidden="true">
   <div class="story-drawer__backdrop" data-drawer-close></div>
   <aside class="story-drawer__panel" role="dialog" aria-modal="true" aria-label="Chapter index">
     <div>
       <div class="story-drawer__top">
-        <span class="stamp">INDEX · 04 CHAPTERS</span>
+        <span class="stamp stamp--teal">SYS // 04 CHAPTERS</span>
         <button type="button" class="story-nav__toggle" data-drawer-close aria-label="Close chapter menu">
           Close
         </button>

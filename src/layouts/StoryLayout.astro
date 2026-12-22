@@ -1,8 +1,8 @@
 ---
 // ============================================================================
 // src/layouts/StoryLayout.astro
-// Shared HTML shell: SEO metadata, Google Fonts (Newsreader, Plus Jakarta Sans,
-// JetBrains Mono), modular stylesheets, and deferred main script entry.
+// Shared HTML shell: SEO metadata, Google Fonts, modular CSS, interactive
+// pointer lamp layers, robotic cursor reticle, and deferred script entry.
 // ============================================================================
 
 import '../styles/tokens.css';
@@ -20,20 +20,19 @@ const { title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lamp-mode="on">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#F5F1E8" />
+    <meta name="theme-color" content="#ECE7DB" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23F5F1E8'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%231F1D1A' stroke-width='1.5' stroke-opacity='0.22'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='500' fill='%231F1D1A'%3EY%3C/text%3E%3Ccircle cx='48' cy='46' r='4' fill='%23A84B32'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23ECE7DB'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23171614' stroke-width='1.5' stroke-opacity='0.28'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='500' fill='%23171614'%3EY%3C/text%3E%3Ccircle cx='48' cy='46' r='4' fill='%23C44B2A'/%3E%3C/svg%3E"
     />
 
-    <!-- Editorial Font Pairing -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -43,6 +42,15 @@ const { title, description } = Astro.props;
   </head>
   <body>
     <a href="#main-story" class="skip-link">Skip to story</a>
+
+    <!-- Live Interactive Light Field & Robotic Cursor Reticle -->
+    <div class="pointer-ambient" aria-hidden="true"></div>
+    <div class="workbench-vignette" aria-hidden="true"></div>
+    <div class="pointer-lamp" aria-hidden="true"></div>
+    <div class="cursor-reticle" data-cursor-reticle aria-hidden="true">
+      <span class="cursor-reticle__ring"></span>
+    </div>
+
     <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
     <slot />
     <script>

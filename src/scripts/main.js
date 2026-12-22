@@ -1,14 +1,16 @@
 // ============================================================================
 // src/scripts/main.js
-// Single entry point imported by StoryLayout.astro.
-// Starts custom Vanilla JS interactions first, then GSAP scroll animations.
+// Single entry point: UI interactions, interactive pointer/tap light engine,
+// and GSAP ScrollTrigger kinetic animations.
 // ============================================================================
 
 import { initInteractions } from './interactions.js';
+import { initPointerLight } from './pointerLight.js';
 import { initAnimations } from './animations/index.js';
 
 function boot() {
   initInteractions();
+  initPointerLight();
   initAnimations();
 }
 

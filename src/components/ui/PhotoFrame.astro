@@ -1,13 +1,12 @@
 ---
-// Matte photographic print mount with optional tape strip & GSAP curtain reveal.
-// If `src` is null, it honestly displays an archival blank mount awaiting your
-// real photo or screenshot—never fake faces or stock placeholders.
+// Robotic matte photo plate with dynamic 3D light tilt, opposite-side cast
+// shadow, specular lens glare, hover optical scan line, and L-bracket locks.
 const {
   src = null,
   alt = '',
   caption = '',
   indexLabel = '',
-  slotLabel = 'PHOTO SLOT',
+  slotLabel = 'OPTIC SLOT',
   title = 'Real Photograph',
   hint = 'Add file in public/photos/',
   aspect = '4 / 5',
@@ -16,45 +15,63 @@ const {
 } = Astro.props;
 ---
 
-<figure class="photo-mount" data-photo-frame data-parallax={parallax ? '' : undefined}>
+<div class="photo-mount-wrap reticle-box light-react light-tilt" data-photo-frame data-parallax={parallax ? '' : undefined}>
   {tape && <span class="tape-strip" aria-hidden="true"></span>}
-  <div class="photo-mount__viewport" style={`aspect-ratio: ${aspect};`}>
-    {src ? (
-      <img
-        class="photo-mount__img"
-        src={src}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        data-parallax-img={parallax ? '' : undefined}
-      />
-    ) : (
-      <div class="photo-mount__slot" role="img" aria-label={`${title} — awaiting real uploaded image`}>
-        <span class="crop-marks" aria-hidden="true"></span>
-        <div class="photo-mount__slot-corner">
-          <span>{slotLabel}</span>
-          <span>{aspect.replace(' / ', ':')}</span>
+  <span class="reticle-corner reticle-corner--tl" aria-hidden="true"></span>
+  <span class="reticle-corner reticle-corner--tr" aria-hidden="true"></span>
+  <span class="reticle-corner reticle-corner--bl" aria-hidden="true"></span>
+  <span class="reticle-corner reticle-corner--br" aria-hidden="true"></span>
+
+  <figure class="photo-mount">
+    <div class="photo-mount__telemetry" aria-hidden="true">
+      <span class="rivet-label">
+        <span class={`rivet-dot ${src ? 'rivet-dot--live' : 'rivet-dot--copper'}`}></span>
+        <span>{slotLabel}</span>
+      </span>
+      <span>{src ? 'LOCKED' : 'STANDBY'}</span>
+    </div>
+
+    <div class="photo-mount__viewport" style={`aspect-ratio: ${aspect};`}>
+      <span class="photo-mount__glare" aria-hidden="true"></span>
+      <span class="photo-mount__scan" aria-hidden="true"></span>
+      {src ? (
+        <img
+          class="photo-mount__img"
+          src={src}
+          alt={alt}
+          loading="eager"
+          decoding="async"
+          data-parallax-img={parallax ? '' : undefined}
+        />
+      ) : (
+        <div class="photo-mount__slot" role="img" aria-label={`${title} — awaiting real screenshot`}>
+          <span class="crop-marks" aria-hidden="true"></span>
+          <div class="photo-mount__slot-corner">
+            <span>{slotLabel}</span>
+            <span>{aspect.replace(' / ', ':')}</span>
+          </div>
+          <div class="photo-mount__slot-center">
+            <svg class="photo-mount__slot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <circle cx="9" cy="10" r="1.6" />
+              <path d="M21 16l-5-4.5-4.5 4-3-2.5L3 18" />
+            </svg>
+            <span class="photo-mount__slot-title">{title}</span>
+            <span class="photo-mount__slot-hint">{hint}</span>
+          </div>
+          <div class="photo-mount__slot-corner">
+            <span>OPTICAL MOUNT</span>
+            <span>READY</span>
+          </div>
         </div>
-        <div class="photo-mount__slot-center">
-          <svg class="photo-mount__slot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2" />
-            <circle cx="9" cy="10" r="1.6" />
-            <path d="M21 16l-5-4.5-4.5 4-3-2.5L3 18" />
-          </svg>
-          <span class="photo-mount__slot-title">{title}</span>
-          <span class="photo-mount__slot-hint">{hint}</span>
-        </div>
-        <div class="photo-mount__slot-corner">
-          <span>ARCHIVE MOUNT</span>
-          <span>READY</span>
-        </div>
-      </div>
+      )}
+    </div>
+
+    {(caption || indexLabel) && (
+      <figcaption class="photo-mount__caption">
+        <span>{caption}</span>
+        {indexLabel && <span class="photo-mount__index">{indexLabel}</span>}
+      </figcaption>
     )}
-  </div>
-  {(caption || indexLabel) && (
-    <figcaption class="photo-mount__caption">
-      <span>{caption}</span>
-      {indexLabel && <span class="photo-mount__index">{indexLabel}</span>}
-    </figcaption>
-  )}
-</figure>
+  </figure>
+</div>

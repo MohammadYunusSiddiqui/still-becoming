@@ -1,19 +1,21 @@
 ---
-// Reusable tactile paper container with optional subtle tilt and masking tape.
-// Usage: <PaperSheet variant="vellum" tape interactive>...</PaperSheet>
+// Chamfered Paper-Robotic sheet wrapped in .plate-shadow.light-react so the
+// pointer/tap light casts real opposite-direction shadows and specular glow.
 const {
   variant = 'vellum', // 'vellum' | 'canvas' | 'kraft' | 'blank'
-  tilt = null,        // 'left' | 'right' | null
-  tape = false,       // adds a minimal masking-tape accent strip at top
+  tilt = null,        // 'left' | 'right' | null (drives scroll entry slide direction)
+  tape = false,
   interactive = false,
+  unitLabel = null,   // optional machined telemetry header e.g. 'MODULE // 01'
+  led = null,         // 'live' | 'copper' | null
   className = '',
-  reveal = true,      // hooks into GSAP [data-paper-reveal]
+  reveal = true,
+  reticle = false,
 } = Astro.props;
 
-const classes = [
+const sheetClasses = [
   'paper-sheet',
   variant !== 'vellum' ? `paper-sheet--${variant}` : '',
-  tilt ? `paper-sheet--tilt-${tilt}` : '',
   interactive ? 'paper-sheet--interactive' : '',
   className,
 ]
@@ -21,7 +23,30 @@ const classes = [
   .join(' ');
 ---
 
-<div class={classes} data-paper-reveal={reveal ? '' : undefined} data-tilt={tilt || undefined}>
+<div
+  class={`plate-shadow light-react ${reticle ? 'reticle-box' : ''}`}
+  data-paper-reveal={reveal ? '' : undefined}
+  data-tilt={tilt || undefined}
+>
   {tape && <span class={`tape-strip ${tilt === 'right' ? 'tape-strip--tilt-right' : ''}`} aria-hidden="true"></span>}
-  <slot />
+  {reticle && (
+    <>
+      <span class="reticle-corner reticle-corner--tl" aria-hidden="true"></span>
+      <span class="reticle-corner reticle-corner--tr" aria-hidden="true"></span>
+      <span class="reticle-corner reticle-corner--bl" aria-hidden="true"></span>
+      <span class="reticle-corner reticle-corner--br" aria-hidden="true"></span>
+    </>
+  )}
+  <div class={sheetClasses}>
+    {unitLabel && (
+      <div class="rivet-row" aria-hidden="true">
+        <span class="rivet-label">
+          <span class={`rivet-dot ${led === 'live' ? 'rivet-dot--live' : led === 'copper' ? 'rivet-dot--copper' : ''}`}></span>
+          <span>{unitLabel}</span>
+        </span>
+        <span class="rivet-dot"></span>
+      </div>
+    )}
+    <slot />
+  </div>
 </div>

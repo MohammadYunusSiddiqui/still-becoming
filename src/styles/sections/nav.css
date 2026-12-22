@@ -120,7 +120,64 @@
 .story-nav__actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.55rem;
+}
+
+.story-nav__coords {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  padding: 0.36rem 0.55rem;
+  border: 1px dashed var(--rule-ink);
+  white-space: nowrap;
+}
+
+.lamp-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.44rem 0.72rem;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  border: 1px solid var(--rule-ink-strong);
+  background-color: var(--paper-vellum);
+  color: var(--ink-primary);
+  transition: background-color var(--t-fast) var(--ease-mech),
+    color var(--t-fast) var(--ease-mech),
+    border-color var(--t-fast) var(--ease-mech);
+}
+
+.lamp-toggle:hover {
+  border-color: var(--accent-terracotta);
+}
+
+.lamp-toggle[data-mode='max'] {
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  color: #fff8f1;
+}
+
+.lamp-toggle[data-mode='off'] {
+  opacity: 0.68;
+}
+
+.lamp-toggle__led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #f5b942;
+  box-shadow: 0 0 7px rgba(245, 185, 66, 0.8);
+}
+
+.lamp-toggle[data-mode='off'] .lamp-toggle__led {
+  background-color: var(--ink-muted);
+  box-shadow: none;
 }
 
 .story-nav__contact {
@@ -129,34 +186,40 @@
   font-size: 0.71rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 0.48rem 0.9rem;
-  border: 1px solid var(--rule-ink-strong);
-  border-radius: var(--radius-paper);
-  background-color: transparent;
-  transition: background-color var(--t-fast) var(--ease-paper),
-    border-color var(--t-fast) var(--ease-paper),
-    color var(--t-fast) var(--ease-paper);
+  padding: 0.46rem 0.88rem;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  border: 1px solid var(--paper-steel);
+  background-color: var(--paper-steel);
+  color: var(--ink-on-dark);
+  transition: background-color var(--t-fast) var(--ease-mech),
+    border-color var(--t-fast) var(--ease-mech);
 }
 
 .story-nav__contact:hover {
-  background-color: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: var(--paper-vellum);
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  color: #fff8f1;
 }
 
 .story-nav__toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: transparent;
+  background: var(--paper-vellum);
   border: 1px solid var(--rule-ink-strong);
-  border-radius: var(--radius-paper);
-  padding: 0.45rem 0.72rem;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  padding: 0.44rem 0.72rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-primary);
+}
+
+@media (min-width: 1120px) {
+  .story-nav__coords {
+    display: inline-flex;
+  }
 }
 
 /* Mobile Paper Drawer */

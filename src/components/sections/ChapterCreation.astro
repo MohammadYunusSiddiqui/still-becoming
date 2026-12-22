@@ -28,6 +28,9 @@ const ch = CHAPTERS[2];
           variant="vellum"
           tape={idx === 0}
           interactive={true}
+          reticle={true}
+          unitLabel={`DOSSIER // ${project.number} · ${project.statusType === 'live' ? 'DEPLOYED' : 'REPOSITORY'}`}
+          led={project.statusType === 'live' ? 'live' : 'copper'}
           tilt={idx % 2 === 0 ? 'left' : 'right'}
         >
           <article class={`project-dossier ${idx % 2 === 1 ? 'project-dossier--alt' : ''}`}>

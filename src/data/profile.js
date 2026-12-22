@@ -5,6 +5,10 @@
 // updates automatically without editing any Astro component.
 // =============================================================================
 
+import coverPortraitImg from '../assets/photos/cover-portrait.jpg';
+import personProfileImg from '../assets/photos/person-profile.jpg';
+import personSmileImg from '../assets/photos/person-smile.jpg';
+
 export const PROFILE = {
   // Core Identity
   fullName: 'Yunus Siddique',
@@ -26,31 +30,30 @@ export const PROFILE = {
     period: '2021–2026',
   },
 
-  // Real photos — keep `src: null` until you place your real photo in `public/photos/`
-  // Once added, update `src` to e.g. '/photos/cover-portrait.jpg'
+  // Real photos — cleaned & color-graded backgrounds, original face preserved
   photos: {
     coverPortrait: {
-      src: null,
-      alt: 'Portrait of Yunus Siddique',
-      caption: 'Cover Portrait · Replace with your chosen real photo',
-      slotLabel: 'PHOTO 01 / COVER PORTRAIT',
-      hint: 'Drop your favorite natural vertical portrait into public/photos/cover-portrait.jpg',
+      src: coverPortraitImg.src,
+      alt: 'Studio-lit portrait of Yunus Siddique',
+      caption: 'Yunus Siddique — focused on rebuilding real fundamentals.',
+      slotLabel: 'OPTIC 01 // PRIMARY',
+      hint: 'src/assets/photos/cover-portrait.jpg',
       aspect: '3 / 4',
     },
     personPrimary: {
-      src: null,
-      alt: 'Natural candid photograph of Yunus Siddique',
-      caption: 'Learning, thinking, staying curious.',
-      slotLabel: 'PHOTO 02 / NATURAL PORTRAIT',
-      hint: 'Add public/photos/person-candid.jpg to display your real photo here.',
+      src: personProfileImg.src,
+      alt: 'Side profile of Yunus Siddique overlooking the city at dusk',
+      caption: 'Looking ahead — slow, steady, intentional progress.',
+      slotLabel: 'OPTIC 02 // PROFILE',
+      hint: 'src/assets/photos/person-profile.jpg',
       aspect: '4 / 5',
     },
     personWorkspace: {
-      src: null,
-      alt: 'Yunus Siddique working at his desk or creative process detail',
-      caption: 'Real progress happens in quiet, unhurried sessions.',
-      slotLabel: 'PHOTO 03 / WORKSPACE & PROCESS',
-      hint: 'Add public/photos/person-workspace.jpg to display your desk/process shot.',
+      src: personSmileImg.src,
+      alt: 'Smiling portrait of Yunus Siddique in a white shirt',
+      caption: 'Authentic over polished — always still becoming.',
+      slotLabel: 'OPTIC 03 // CANDID',
+      hint: 'src/assets/photos/person-smile.jpg',
       aspect: '4 / 3',
     },
   },

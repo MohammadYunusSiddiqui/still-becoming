@@ -1,14 +1,14 @@
 // ============================================================================
 // src/scripts/animations/timelineDraw.js
-// Scrubbed ink lines synced directly to scroll position:
-// 1. Top reading-progress terracotta bookmark line
-// 2. Chapter 02 vertical timeline spine
+// Scrubbed ink & robotic servo animations synced directly to scroll position:
+// 1. Top terracotta reading-progress bookmark line
+// 2. Chapter 02 vertical spine drawing downward
+// 3. Glowing servo carriage node tracking exact scroll travel along the spine
 // ============================================================================
 
 import gsap from 'gsap';
 
 export function initTimelineDraw() {
-  // 1. Top reading progress bookmark across the whole monograph
   const progressBar = document.querySelector('[data-reading-progress]');
   if (progressBar) {
     gsap.to(progressBar, {
@@ -18,14 +18,15 @@ export function initTimelineDraw() {
         trigger: document.body,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 0.25,
+        scrub: 0.2,
       },
     });
   }
 
-  // 2. Chapter 02 vertical ink spine drawing downward with scroll
   const timeline = document.querySelector('[data-timeline]');
   const spine = document.querySelector('[data-timeline-spine]');
+  const carriage = document.querySelector('[data-timeline-carriage]');
+
   if (timeline && spine) {
     gsap.fromTo(
       spine,
@@ -35,9 +36,28 @@ export function initTimelineDraw() {
         ease: 'none',
         scrollTrigger: {
           trigger: timeline,
-          start: 'top 72%',
-          end: 'bottom 68%',
-          scrub: 0.4,
+          start: 'top 74%',
+          end: 'bottom 66%',
+          scrub: 0.35,
+        },
+      }
+    );
+  }
+
+  if (timeline && carriage) {
+    gsap.fromTo(
+      carriage,
+      { y: 0, rotate: 45 },
+      {
+        y: () => Math.max(0, timeline.offsetHeight - 36),
+        rotate: 405, // full mechanical spin while descending the timeline
+        ease: 'none',
+        scrollTrigger: {
+          trigger: timeline,
+          start: 'top 74%',
+          end: 'bottom 66%',
+          scrub: 0.35,
+          invalidateOnRefresh: true,
         },
       }
     );
