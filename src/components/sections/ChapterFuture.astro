@@ -1,0 +1,127 @@
+---
+// Chapter 04 — The Future & Personal Contact Slip
+import { PROFILE } from '../../data/profile.js';
+import { CHAPTERS } from '../../data/chapters.js';
+import ChapterHeader from '../ui/ChapterHeader.astro';
+import PaperSheet from '../ui/PaperSheet.astro';
+import StatusStamp from '../ui/StatusStamp.astro';
+
+const ch = CHAPTERS[3];
+const contact = PROFILE.contact;
+---
+
+<section class="story-chapter story-chapter--kraft" id={ch.id} aria-label="Chapter 04 — The Future">
+  <div class="container">
+    <ChapterHeader
+      code={ch.code}
+      title={ch.title}
+      openingLine={ch.openingLine}
+      hint={ch.marginHint}
+    />
+
+    <div class="future-lead-wrap">
+      <p class="future-lead" data-text-stagger>{PROFILE.futureDirection.lead}</p>
+      <p data-text-stagger>{PROFILE.futureDirection.body}</p>
+    </div>
+
+    <div class="future-pillars" aria-label="Future direction goals">
+      {PROFILE.futureDirection.pillars.map((pillar) => (
+        <div class="future-pillar" data-text-stagger>
+          <span class="future-pillar__index">DIR.{pillar.index}</span>
+          <h3 class="future-pillar__title">{pillar.title}</h3>
+          <p class="future-pillar__detail">{pillar.detail}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="future-closing-grid" id="contact">
+      <div class="future-statement" data-paper-reveal>
+        <StatusStamp label="CLOSING NOTE" tone="accent" />
+        <blockquote>“{PROFILE.futureDirection.closingStatement}”</blockquote>
+        <span class="margin-note">{PROFILE.futureDirection.marginNote}</span>
+      </div>
+
+      <PaperSheet variant="vellum" tape={true} className="contact-slip">
+        <div class="contact-slip__head">
+          <h3 class="contact-slip__title">{contact.heading}</h3>
+          <StatusStamp label="CONTACT SLIP" tone="quiet" />
+        </div>
+        <p>{contact.subtext}</p>
+
+        <dl class="contact-list">
+          <div class="contact-list__row">
+            <dt>GitHub</dt>
+            <dd>
+              <a
+                href={contact.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-ink"
+              >
+                {contact.githubLabel}
+              </a>
+            </dd>
+          </div>
+
+          <div class="contact-list__row">
+            <dt>Email</dt>
+            <dd class={!contact.email ? 'is-placeholder' : ''}>
+              {contact.email ? (
+                <>
+                  <a href={`mailto:${contact.email}`} class="link-ink">{contact.email}</a>
+                  <button
+                    type="button"
+                    class="copy-email-btn"
+                    data-copy-email={contact.email}
+                  >
+                    Copy
+                  </button>
+                </>
+              ) : (
+                'Customizable — add your email in src/data/profile.js'
+              )}
+            </dd>
+          </div>
+
+          <div class="contact-list__row">
+            <dt>Phone</dt>
+            <dd class={!contact.phone ? 'is-placeholder' : ''}>
+              {contact.phone ?? 'Customizable — add contact number if desired'}
+            </dd>
+          </div>
+
+          <div class="contact-list__row">
+            <dt>LinkedIn</dt>
+            <dd class={!contact.linkedin ? 'is-placeholder' : ''}>
+              {contact.linkedin ? (
+                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" class="link-ink">
+                  View LinkedIn profile
+                </a>
+              ) : (
+                'Customizable — add LinkedIn URL in src/data/profile.js'
+              )}
+            </dd>
+          </div>
+
+          <div class="contact-list__row">
+            <dt>Instagram</dt>
+            <dd class={!contact.instagram ? 'is-placeholder' : ''}>
+              {contact.instagram ? (
+                <a href={contact.instagram} target="_blank" rel="noopener noreferrer" class="link-ink">
+                  View Instagram profile
+                </a>
+              ) : (
+                'Customizable — add Instagram URL in src/data/profile.js'
+              )}
+            </dd>
+          </div>
+
+          <div class="contact-list__row">
+            <dt>Location</dt>
+            <dd>{PROFILE.currentLocation ?? `${PROFILE.educationLocation} (educational background)`}</dd>
+          </div>
+        </dl>
+      </PaperSheet>
+    </div>
+  </div>
+</section>

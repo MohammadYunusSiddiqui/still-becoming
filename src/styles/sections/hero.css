@@ -1,0 +1,191 @@
+/* ============================================================================
+   src/styles/sections/hero.css
+   Opening magazine cover: "STILL BECOMING" with layered portrait mount.
+   ============================================================================ */
+
+.cover-hero {
+  padding-block: clamp(1.35rem, 3vw, 2.5rem) clamp(2.75rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--rule-ink);
+  position: relative;
+}
+
+.cover-frame {
+  position: relative;
+  background-color: var(--paper-vellum);
+  border: 1px solid var(--rule-ink);
+  border-radius: var(--radius-paper);
+  box-shadow: var(--shadow-paper-lg);
+  padding: clamp(1.25rem, 3.2vw, 2.5rem) clamp(1.35rem, 3.8vw, 3rem);
+  overflow: hidden;
+}
+
+/* Faint secondary paper corner peeking underneath for tactile depth */
+.cover-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, transparent 32%);
+  pointer-events: none;
+}
+
+.cover-masthead {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: clamp(1.35rem, 3vw, 2.15rem);
+  border-bottom: 1px solid var(--rule-ink);
+}
+
+.cover-masthead__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.cover-masthead__meta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.cover-grid {
+  position: relative;
+  display: grid;
+  gap: clamp(1.85rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.cover-copy {
+  display: grid;
+  gap: 1.05rem;
+}
+
+.cover-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+.cover-title {
+  font-size: clamp(2.65rem, 1.85rem + 4.3vw, 5.15rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  color: var(--ink-primary);
+}
+
+/* Masked line container so hero words unfold cleanly out of baseline */
+.cover-title__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.cover-title__inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.cover-title__line--italic .cover-title__inner {
+  font-style: italic;
+  color: var(--ink-primary);
+}
+
+.cover-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.14rem, 1rem + 0.55vw, 1.48rem);
+  line-height: 1.4;
+  color: var(--ink-secondary);
+  max-width: 30ch;
+}
+
+.cover-intro {
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 48ch;
+}
+
+.cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.35rem;
+  margin-top: 0.25rem;
+}
+
+.cover-visual {
+  position: relative;
+  max-width: 20.5rem;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.cover-visual .photo-mount {
+  transform: rotate(1.15deg);
+}
+
+.cover-visual__note {
+  margin-top: 0.72rem;
+  text-align: right;
+}
+
+.cover-footer-strip {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(1.35rem, 2.8vw, 2rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-ink);
+}
+
+.cover-index-summary {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.cover-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.cover-scroll-cue svg {
+  transition: transform var(--t-fast) var(--ease-paper);
+}
+
+.cover-scroll-cue:hover svg {
+  transform: translateY(3px);
+}
+
+@media (min-width: 900px) {
+  .cover-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  }
+
+  .cover-visual {
+    margin-right: 0;
+  }
+}

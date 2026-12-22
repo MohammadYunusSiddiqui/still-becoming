@@ -1,0 +1,119 @@
+---
+// Chapter 01 — The Person
+// Introduces the real person behind the code before listing skills or projects.
+import { PROFILE } from '../../data/profile.js';
+import { CHAPTERS } from '../../data/chapters.js';
+import ChapterHeader from '../ui/ChapterHeader.astro';
+import PaperSheet from '../ui/PaperSheet.astro';
+import PhotoFrame from '../ui/PhotoFrame.astro';
+
+const ch = CHAPTERS[0];
+const photo1 = PROFILE.photos.personPrimary;
+const photo2 = PROFILE.photos.personWorkspace;
+---
+
+<section class="story-chapter" id={ch.id} aria-labelledby="heading-person">
+  <div class="container">
+    <ChapterHeader
+      code={ch.code}
+      title={ch.title}
+      openingLine={ch.openingLine}
+      hint={ch.marginHint}
+    />
+
+    <div class="person-grid">
+      <aside class="person-ledger" aria-label="Personal index card">
+        <PaperSheet variant="vellum" tape={true}>
+          <p class="person-ledger__title">Personal Index Card</p>
+          <dl class="person-ledger__list">
+            <div class="person-ledger__row">
+              <dt>Name</dt>
+              <dd>{PROFILE.fullName}</dd>
+            </div>
+            <div class="person-ledger__row">
+              <dt>Field</dt>
+              <dd>{PROFILE.primaryField}</dd>
+            </div>
+            <div class="person-ledger__row">
+              <dt>Education Location</dt>
+              <dd>{PROFILE.educationLocation}</dd>
+            </div>
+            <div class="person-ledger__row">
+              <dt>Current Location</dt>
+              <dd class={!PROFILE.currentLocation ? 'is-editable' : ''}>
+                {PROFILE.currentLocation ?? 'Confirm in src/data/profile.js'}
+              </dd>
+            </div>
+            <div class="person-ledger__row">
+              <dt>Languages</dt>
+              <dd>Hindi &amp; English</dd>
+            </div>
+            <div class="person-ledger__row">
+              <dt>Availability</dt>
+              <dd class={!PROFILE.freelanceAvailability ? 'is-editable' : ''}>
+                {PROFILE.freelanceAvailability ?? 'Editable — freelance status pending'}
+              </dd>
+            </div>
+          </dl>
+        </PaperSheet>
+      </aside>
+
+      <div class="person-narrative">
+        <p class="person-lead" id="heading-person" data-text-stagger>
+          {PROFILE.personStory.lead}
+        </p>
+
+        <div class="person-paragraphs">
+          {PROFILE.personStory.paragraphs.map((paragraph) => (
+            <p data-text-stagger>{paragraph}</p>
+          ))}
+        </div>
+
+        <blockquote class="person-quote" data-paper-reveal>
+          “{PROFILE.personStory.pullQuote}”
+        </blockquote>
+
+        <p data-text-stagger>
+          <span class="margin-note">{PROFILE.personStory.marginNote}</span>
+        </p>
+
+        <ul class="person-traits" aria-label="Personal values" data-paper-reveal>
+          {PROFILE.personStory.traits.map((trait) => (
+            <li>{trait}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="person-gallery">
+      <div class="person-gallery__primary">
+        <PhotoFrame
+          src={photo1.src}
+          alt={photo1.alt}
+          caption={photo1.caption}
+          indexLabel="PLATE 02"
+          slotLabel={photo1.slotLabel}
+          title="Natural Candid Portrait"
+          hint={photo1.hint}
+          aspect={photo1.aspect}
+          tape={true}
+          parallax={true}
+        />
+      </div>
+      <div class="person-gallery__secondary">
+        <PhotoFrame
+          src={photo2.src}
+          alt={photo2.alt}
+          caption={photo2.caption}
+          indexLabel="PLATE 03"
+          slotLabel={photo2.slotLabel}
+          title="Workspace & Creative Process"
+          hint={photo2.hint}
+          aspect={photo2.aspect}
+          tape={true}
+          parallax={true}
+        />
+      </div>
+    </div>
+  </div>
+</section>

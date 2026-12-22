@@ -1,0 +1,29 @@
+---
+// ============================================================================
+// src/pages/index.astro
+// Main storytelling page assembling the Cover + 4 Chapters + Back Cover.
+// Edit content in src/data/, styles in src/styles/, motion in src/scripts/.
+// ============================================================================
+
+import { PROFILE } from '../data/profile.js';
+import StoryLayout from '../layouts/StoryLayout.astro';
+import StoryNav from '../components/sections/StoryNav.astro';
+import CoverHero from '../components/sections/CoverHero.astro';
+import ChapterPerson from '../components/sections/ChapterPerson.astro';
+import ChapterJourney from '../components/sections/ChapterJourney.astro';
+import ChapterCreation from '../components/sections/ChapterCreation.astro';
+import ChapterFuture from '../components/sections/ChapterFuture.astro';
+import BackCover from '../components/sections/BackCover.astro';
+---
+
+<StoryLayout title={PROFILE.seo.title} description={PROFILE.seo.description}>
+  <StoryNav />
+  <main id="main-story">
+    <CoverHero />
+    <ChapterPerson />
+    <ChapterJourney />
+    <ChapterCreation />
+    <ChapterFuture />
+  </main>
+  <BackCover />
+</StoryLayout>

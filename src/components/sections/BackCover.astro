@@ -1,0 +1,38 @@
+---
+// Dark archival back cover — footer index and return-to-cover button.
+import { PROFILE } from '../../data/profile.js';
+import { CHAPTERS } from '../../data/chapters.js';
+---
+
+<footer class="back-cover" aria-label="Back cover">
+  <div class="container">
+    <div class="back-cover__grid">
+      <div class="back-cover__brand">
+        <p class="back-cover__title">
+          STILL <em>BECOMING.</em>
+        </p>
+        <p class="back-cover__note">
+          Built honestly for {PROFILE.fullName} — with Astro, GSAP, ScrollTrigger, Vanilla JavaScript, and modular CSS. Every piece of content lives in simple editable files so this story can grow as you do.
+        </p>
+      </div>
+
+      <div class="back-cover__nav">
+        <span class="back-cover__label">Story Index</span>
+        <ul class="back-cover__links">
+          {CHAPTERS.map((chapter) => (
+            <li>
+              <a href={`#${chapter.id}`}>{chapter.number}. {chapter.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="back-cover__bottom">
+      <span>{PROFILE.fullName} · Monograph Edition 01 · No fake claims</span>
+      <a href="#cover" class="back-to-top">
+        ↑ Back to cover
+      </a>
+    </div>
+  </div>
+</footer>

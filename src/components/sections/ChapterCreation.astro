@@ -1,0 +1,141 @@
+---
+// Chapter 03 — The Creation
+// Data-driven project dossiers built directly from `src/data/projects.js`.
+// Clearly distinguishes LIVE websites from GITHUB-ONLY projects and keeps
+// AI-assisted development transparent.
+import { CHAPTERS } from '../../data/chapters.js';
+import { PROJECTS, NEXT_PROJECT_SHEET } from '../../data/projects.js';
+import ChapterHeader from '../ui/ChapterHeader.astro';
+import PaperSheet from '../ui/PaperSheet.astro';
+import PhotoFrame from '../ui/PhotoFrame.astro';
+import StatusStamp from '../ui/StatusStamp.astro';
+
+const ch = CHAPTERS[2];
+---
+
+<section class="story-chapter" id={ch.id} aria-label="Chapter 03 — The Creation">
+  <div class="container">
+    <ChapterHeader
+      code={ch.code}
+      title={ch.title}
+      openingLine={ch.openingLine}
+      hint={ch.marginHint}
+    />
+
+    <div class="projects-stack">
+      {PROJECTS.map((project, idx) => (
+        <PaperSheet
+          variant="vellum"
+          tape={idx === 0}
+          interactive={true}
+          tilt={idx % 2 === 0 ? 'left' : 'right'}
+        >
+          <article class={`project-dossier ${idx % 2 === 1 ? 'project-dossier--alt' : ''}`}>
+            <div class="project-dossier__visual">
+              <PhotoFrame
+                src={project.image}
+                alt={project.imageAlt}
+                caption={project.category}
+                indexLabel={`DOSSIER ${project.number}`}
+                slotLabel={project.statusLabel}
+                title={project.imagePlaceholderTitle}
+                hint={project.imagePlaceholderNote}
+                aspect="16 / 10"
+                parallax={true}
+              />
+            </div>
+
+            <div class="project-dossier__content">
+              <div class="project-dossier__header">
+                <span class="project-dossier__number">PROJECT {project.number}</span>
+                <StatusStamp
+                  label={project.statusLabel}
+                  tone={project.statusType === 'live' ? 'live' : 'github'}
+                />
+                {project.aiAssisted && (
+                  <StatusStamp label="AI-ASSISTED" tone="quiet" />
+                )}
+              </div>
+
+              <h3 class="project-dossier__title">{project.title}</h3>
+              <p class="project-dossier__category">{project.category}</p>
+              <p class="project-dossier__summary">{project.summary}</p>
+
+              {project.recognition && (
+                <div class="project-dossier__recognition">
+                  <span>{project.recognition}</span>
+                </div>
+              )}
+
+              <dl class="project-dossier__meta">
+                <div class="project-dossier__row">
+                  <dt>Purpose</dt>
+                  <dd>{project.purpose}</dd>
+                </div>
+                <div class="project-dossier__row">
+                  <dt>Contribution</dt>
+                  <dd class="is-pending">{project.contribution}</dd>
+                </div>
+                <div class="project-dossier__row">
+                  <dt>Technologies</dt>
+                  <dd class={project.technologies.length === 0 ? 'is-pending' : ''}>
+                    {project.technologies.length > 0 ? (
+                      <ul class="project-dossier__tech">
+                        {project.technologies.map((tech) => (
+                          <li>{tech}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      project.techPendingNote
+                    )}
+                  </dd>
+                </div>
+              </dl>
+
+              <div class="project-dossier__actions">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    class="btn-paper"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {project.primaryCtaLabel}
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M7 17L17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                )}
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    class={project.liveUrl ? 'btn-paper btn-paper--ghost' : 'btn-paper'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {project.liveUrl ? 'View Source on GitHub' : project.primaryCtaLabel}
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M7 17L17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                )}
+                <span class="margin-note">{project.marginNote}</span>
+              </div>
+            </div>
+          </article>
+        </PaperSheet>
+      ))}
+
+      <!-- Blank Next Page — invites future real projects -->
+      <PaperSheet variant="blank" className="next-project-sheet">
+        <div class="project-dossier__header">
+          <span class="project-dossier__number">PROJECT {NEXT_PROJECT_SHEET.number}</span>
+          <StatusStamp label={NEXT_PROJECT_SHEET.stamp} tone="quiet" />
+        </div>
+        <h3>{NEXT_PROJECT_SHEET.title}</h3>
+        <p>{NEXT_PROJECT_SHEET.body}</p>
+        <span class="next-project-sheet__hint">{NEXT_PROJECT_SHEET.hint}</span>
+      </PaperSheet>
+    </div>
+  </div>
+</section>

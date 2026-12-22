@@ -1,0 +1,238 @@
+/* ============================================================================
+   src/styles/sections/journey.css
+   Chapter 02 — The Journey: vertical ink-drawn timeline, notebook philosophy,
+   and honest skill ledger (no fake progress bars).
+   ============================================================================ */
+
+.journey-timeline {
+  position: relative;
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding-left: 2rem;
+  margin-bottom: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+/* Faint guide rail + animated ink spine drawn by GSAP ScrollTrigger */
+.journey-timeline__rail,
+.journey-timeline__spine {
+  position: absolute;
+  left: 0.45rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 1.5px;
+}
+
+.journey-timeline__rail {
+  background-color: var(--rule-ink);
+}
+
+.journey-timeline__spine {
+  background-color: var(--accent-terracotta);
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+
+.timeline-entry {
+  position: relative;
+}
+
+.timeline-entry__dot {
+  position: absolute;
+  left: -1.87rem;
+  top: 1.85rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--paper-vellum);
+  border: 2px solid var(--accent-terracotta);
+  z-index: 2;
+}
+
+.timeline-entry__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.timeline-entry__period {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+.timeline-entry__title {
+  font-size: clamp(1.38rem, 1.15rem + 0.7vw, 1.85rem);
+  margin-bottom: 0.35rem;
+}
+
+.timeline-entry__place {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 0.9rem;
+}
+
+.timeline-entry__body {
+  max-width: 60ch;
+  margin-bottom: 0.9rem;
+}
+
+/* Ruled Notebook — Learning Philosophy */
+.philosophy-sheet {
+  margin-bottom: clamp(3.5rem, 7vw, 5.5rem);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 43px,
+      rgba(31, 29, 26, 0.06) 44px
+    ),
+    var(--paper-vellum);
+}
+
+.philosophy-header {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+  max-width: 58ch;
+}
+
+.philosophy-header h3 {
+  font-size: var(--text-xl);
+}
+
+.philosophy-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.philosophy-item {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.72rem;
+  border-bottom: 1px solid var(--rule-ink);
+}
+
+.philosophy-item__step {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-terracotta);
+  letter-spacing: 0.08em;
+}
+
+.philosophy-item__text {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+/* Honest Skill Ledger Grid (No Fake % Bars) */
+.skills-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.skills-intro h3 {
+  font-size: var(--text-xl);
+}
+
+.skills-intro p {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.skills-grid {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.skill-card {
+  display: grid;
+  align-content: start;
+  gap: 0.95rem;
+  padding: 1.65rem;
+}
+
+.skill-card__title {
+  font-size: 1.32rem;
+}
+
+.skill-card__note {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.skill-card__list {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.25rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.skill-card__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--rule-ink);
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+}
+
+.skill-card__list li::before {
+  content: '·';
+  font-weight: 700;
+  color: var(--accent-terracotta);
+}
+
+@media (min-width: 720px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .philosophy-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .journey-timeline {
+    padding-left: 3rem;
+  }
+
+  .journey-timeline__rail,
+  .journey-timeline__spine {
+    left: 0.85rem;
+  }
+
+  .timeline-entry__dot {
+    left: -2.47rem;
+  }
+
+  .timeline-entry {
+    max-width: 52rem;
+  }
+
+  .timeline-entry--offset {
+    margin-left: clamp(2rem, 6vw, 7rem);
+  }
+}

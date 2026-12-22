@@ -1,0 +1,156 @@
+/* ============================================================================
+   src/styles/sections/person.css
+   Chapter 01 — The Person: asymmetric editorial spread + personal index ledger.
+   ============================================================================ */
+
+.person-grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.person-ledger {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.person-ledger__title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+.person-ledger__list {
+  display: grid;
+  margin: 0;
+}
+
+.person-ledger__row {
+  display: grid;
+  gap: 0.2rem;
+  padding-block: 0.78rem;
+  border-top: 1px solid var(--rule-ink);
+}
+
+.person-ledger__row:last-child {
+  border-bottom: 1px solid var(--rule-ink);
+}
+
+.person-ledger__row dt {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.person-ledger__row dd {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.person-ledger__row dd.is-editable {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.person-narrative {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.person-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 1.15rem + 0.8vw, 1.85rem);
+  line-height: 1.36;
+  color: var(--ink-primary);
+  max-width: 34ch;
+}
+
+.person-paragraphs {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 60ch;
+}
+
+.person-quote {
+  margin-block: 0.65rem;
+  padding-left: 1.35rem;
+  border-left: 2px solid var(--accent-terracotta);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.45rem);
+  line-height: 1.45;
+  color: var(--ink-primary);
+  max-width: 42ch;
+}
+
+.person-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0;
+  margin-top: 0.5rem;
+  list-style: none;
+}
+
+.person-traits li {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.72rem;
+  background-color: var(--paper-vellum);
+  border: 1px solid var(--rule-ink);
+  border-radius: 2px;
+  color: var(--ink-secondary);
+}
+
+/* Staggered two-photo collage on paper z-planes */
+.person-gallery {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.person-gallery__primary {
+  max-width: 24rem;
+}
+
+.person-gallery__secondary {
+  max-width: 30rem;
+}
+
+@media (min-width: 860px) {
+  .person-grid {
+    grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+  }
+
+  .person-ledger {
+    position: sticky;
+    top: calc(var(--nav-height) + 2rem);
+  }
+
+  .person-gallery {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+  }
+
+  .person-gallery__primary {
+    margin-left: auto;
+    transform: rotate(-1.3deg);
+  }
+
+  .person-gallery__secondary {
+    margin-top: 3rem;
+    transform: rotate(0.9deg);
+  }
+}

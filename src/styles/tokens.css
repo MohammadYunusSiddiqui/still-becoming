@@ -1,0 +1,78 @@
+/* ============================================================================
+   src/styles/tokens.css
+   Central design tokens for "STILL BECOMING" — Uncoated Paper & Fountain Ink.
+   Change colors, fonts, shadows, or spacing here to re-theme the whole site.
+   ============================================================================ */
+
+:root {
+  /* Paper Surfaces */
+  --paper-canvas: #f5f1e8;      /* Warm uncoated rag paper (main background) */
+  --paper-vellum: #fbf9f4;      /* Slightly brighter sheet for cards & dossiers */
+  --paper-kraft: #eae2d3;       /* Warm sand/kraft band for chapter separation */
+  --paper-tint: #efe8da;        /* Soft highlight wash */
+  --paper-cover-dark: #1c1a17;  /* Archival charcoal back cover (footer) */
+
+  /* Ink Palette */
+  --ink-primary: #1f1d1a;       /* Deep charcoal ink (> 13:1 contrast on paper) */
+  --ink-secondary: #534d45;     /* Warm graphite body/secondary ink */
+  --ink-muted: #766e64;         /* Pencil lead for captions & archival metadata */
+  --ink-on-dark: #f5f1e8;       /* Warm ivory text on dark back cover */
+  --ink-on-dark-muted: #b8b0a3;
+
+  /* Editorial Accents (restrained & grounded) */
+  --accent-terracotta: #a84b32; /* Bookmark red / active markers / warm stamp */
+  --accent-terracotta-soft: rgba(168, 75, 50, 0.1);
+  --accent-sage: #3f5946;       /* Archive sage — used for "LIVE" & learning track */
+  --accent-sage-soft: rgba(63, 89, 70, 0.11);
+
+  /* Hairlines & Rules */
+  --rule-ink: rgba(31, 29, 26, 0.14);
+  --rule-ink-strong: rgba(31, 29, 26, 0.28);
+  --rule-dashed: rgba(31, 29, 26, 0.24);
+  --rule-on-dark: rgba(245, 241, 232, 0.16);
+
+  /* Masking Tape Accent */
+  --tape-bg: rgba(226, 214, 189, 0.72);
+  --tape-border: rgba(31, 29, 26, 0.08);
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: clamp(1rem, 0.96rem + 0.18vw, 1.09rem);
+  --text-lg: clamp(1.125rem, 1.04rem + 0.35vw, 1.32rem);
+  --text-xl: clamp(1.4rem, 1.2rem + 0.75vw, 1.9rem);
+  --text-2xl: clamp(1.85rem, 1.45rem + 1.6vw, 2.85rem);
+  --text-display: clamp(2.85rem, 1.8rem + 5.1vw, 5.65rem);
+
+  /* Layout & Spacing */
+  --container-max: 74rem;       /* 1184px editorial max width */
+  --container-pad: clamp(1.25rem, 4vw, 2.75rem);
+  --section-space: clamp(5rem, 9.5vw, 9.25rem);
+  --nav-height: 4.25rem;
+
+  /* Tactile Paper Depth */
+  --shadow-paper-sm: 0 6px 18px -12px rgba(31, 29, 26, 0.18), 0 1px 0 rgba(255, 255, 255, 0.65) inset;
+  --shadow-paper-md: 0 18px 40px -24px rgba(31, 29, 26, 0.24), 0 2px 6px -2px rgba(31, 29, 26, 0.08);
+  --shadow-paper-lg: 0 28px 60px -28px rgba(31, 29, 26, 0.28), 0 4px 12px -4px rgba(31, 29, 26, 0.1);
+  --shadow-print: 0 14px 32px -18px rgba(31, 29, 26, 0.3);
+
+  /* Subtle Corner Radii (crisp paper edges, not bubbly pills) */
+  --radius-paper: 3px;
+  --radius-soft: 6px;
+
+  /* Transitions */
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 220ms;
+  --t-base: 380ms;
+
+  /* Layering */
+  --z-grain: 50;
+  --z-nav: 40;
+  --z-progress: 45;
+  --z-drawer: 60;
+}

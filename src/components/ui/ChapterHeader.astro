@@ -1,0 +1,15 @@
+---
+// Renders a consistent editorial chapter opening: CH.XX stamp, serif title,
+// signature opening line, and an ink line that draws across on scroll.
+const { code, title, openingLine, hint } = Astro.props;
+---
+
+<header class="chapter-header">
+  <div class="chapter-header__meta" data-text-stagger>
+    <span class="chapter-header__code">{code}</span>
+    {hint && <span class="chapter-header__hint">{hint}</span>}
+  </div>
+  <h2 class="chapter-header__title" data-text-stagger>{title}</h2>
+  <p class="chapter-header__opening" data-text-stagger>{openingLine}</p>
+  <span class="ink-rule" data-ink-line aria-hidden="true"></span>
+</header>

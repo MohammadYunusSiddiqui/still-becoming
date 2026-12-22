@@ -1,0 +1,74 @@
+---
+// Opening Magazine Cover — "STILL BECOMING"
+// Introduces Yunus Siddique honestly with a layered portrait print mount.
+import { PROFILE } from '../../data/profile.js';
+import PhotoFrame from '../ui/PhotoFrame.astro';
+
+const cover = PROFILE.photos.coverPortrait;
+---
+
+<section class="cover-hero" id="cover" aria-label="Opening cover">
+  <div class="container">
+    <div class="cover-frame" data-hero-card>
+      <div class="cover-masthead" data-hero-item>
+        <span class="cover-masthead__label">{PROFILE.masthead}</span>
+        <span class="cover-masthead__meta">{PROFILE.educationLocation}</span>
+      </div>
+
+      <div class="cover-grid">
+        <div class="cover-copy">
+          <p class="cover-kicker" data-hero-item>{PROFILE.fullName}</p>
+          <h1 class="cover-title" data-hero-title>
+            <span class="cover-title__line">
+              <span class="cover-title__inner">STILL</span>
+            </span>
+            <span class="cover-title__line cover-title__line--italic">
+              <span class="cover-title__inner">BECOMING.</span>
+            </span>
+          </h1>
+          <p class="cover-subtitle" data-hero-item>{PROFILE.subtitle}</p>
+          <p class="cover-intro" data-hero-item>
+            {PROFILE.roleLine}. Diploma in Computer Science Engineering ({PROFILE.education.period}) — rebuilding practical code one honest step at a time.
+          </p>
+          <div class="cover-actions" data-hero-item>
+            <a href="#person" class="btn-paper">
+              Begin Chapter 01
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#creation" class="link-ink">Jump to real projects</a>
+          </div>
+        </div>
+
+        <div class="cover-visual" data-hero-photo>
+          <PhotoFrame
+            src={cover.src}
+            alt={cover.alt}
+            caption={cover.caption}
+            indexLabel="PLATE 01"
+            slotLabel={cover.slotLabel}
+            title="Yunus Siddique"
+            hint={cover.hint}
+            aspect={cover.aspect}
+            tape={true}
+            parallax={true}
+          />
+          <p class="cover-visual__note">
+            <span class="margin-note">Real story, real progress.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="cover-footer-strip" data-hero-item>
+        <span class="cover-index-summary">04 Chapters · Person · Journey · Creation · Future</span>
+        <a href="#person" class="cover-scroll-cue">
+          Scroll to turn the page
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

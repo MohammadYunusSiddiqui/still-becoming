@@ -1,0 +1,27 @@
+---
+// Reusable tactile paper container with optional subtle tilt and masking tape.
+// Usage: <PaperSheet variant="vellum" tape interactive>...</PaperSheet>
+const {
+  variant = 'vellum', // 'vellum' | 'canvas' | 'kraft' | 'blank'
+  tilt = null,        // 'left' | 'right' | null
+  tape = false,       // adds a minimal masking-tape accent strip at top
+  interactive = false,
+  className = '',
+  reveal = true,      // hooks into GSAP [data-paper-reveal]
+} = Astro.props;
+
+const classes = [
+  'paper-sheet',
+  variant !== 'vellum' ? `paper-sheet--${variant}` : '',
+  tilt ? `paper-sheet--tilt-${tilt}` : '',
+  interactive ? 'paper-sheet--interactive' : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<div class={classes} data-paper-reveal={reveal ? '' : undefined} data-tilt={tilt || undefined}>
+  {tape && <span class={`tape-strip ${tilt === 'right' ? 'tape-strip--tilt-right' : ''}`} aria-hidden="true"></span>}
+  <slot />
+</div>

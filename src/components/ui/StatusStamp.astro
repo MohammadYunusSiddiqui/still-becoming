@@ -1,0 +1,7 @@
+---
+// Honest archival rubber-stamp label (LIVE WEBSITE, GITHUB ONLY, AI-ASSISTED, etc.)
+const { tone = 'default', label } = Astro.props;
+const toneClass = tone !== 'default' ? `stamp--${tone}` : '';
+---
+
+<span class={`stamp ${toneClass}`}>{label}</span>

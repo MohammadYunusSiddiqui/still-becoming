@@ -1,0 +1,72 @@
+---
+// Sticky editorial paper index navigation + accessible mobile drawer.
+import { PROFILE } from '../../data/profile.js';
+import { CHAPTERS } from '../../data/chapters.js';
+---
+
+<header class="story-nav" data-story-nav>
+  <div class="container story-nav__inner">
+    <a href="#cover" class="story-nav__brand" aria-label={`${PROFILE.fullName} — Back to cover`}>
+      <span class="story-nav__dot" aria-hidden="true"></span>
+      <span>{PROFILE.fullName}</span>
+    </a>
+
+    <nav aria-label="Story chapters">
+      <ul class="story-nav__links">
+        {CHAPTERS.map((chapter) => (
+          <li>
+            <a class="story-nav__link" href={`#${chapter.id}`} data-nav-link={chapter.id}>
+              <span>{chapter.number}</span>
+              {chapter.navLabel}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="story-nav__actions">
+      <a href="#contact" class="story-nav__contact">Contact</a>
+      <button
+        type="button"
+        class="story-nav__toggle"
+        aria-expanded="false"
+        aria-controls="story-drawer"
+        data-drawer-open
+      >
+        Index
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Paper Index Drawer -->
+<div class="story-drawer" id="story-drawer" data-drawer aria-hidden="true">
+  <div class="story-drawer__backdrop" data-drawer-close></div>
+  <aside class="story-drawer__panel" role="dialog" aria-modal="true" aria-label="Chapter index">
+    <div>
+      <div class="story-drawer__top">
+        <span class="stamp">INDEX · 04 CHAPTERS</span>
+        <button type="button" class="story-nav__toggle" data-drawer-close aria-label="Close chapter menu">
+          Close
+        </button>
+      </div>
+      <ul class="story-drawer__list">
+        {CHAPTERS.map((chapter) => (
+          <li class="story-drawer__item">
+            <a href={`#${chapter.id}`} data-drawer-link>
+              {chapter.title}
+              <span>CH.{chapter.number}</span>
+            </a>
+          </li>
+        ))}
+        <li class="story-drawer__item">
+          <a href="#contact" data-drawer-link>
+            Contact
+            <span>NOTE</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <p class="story-drawer__foot">“{PROFILE.subtitle}”</p>
+  </aside>
+</div>

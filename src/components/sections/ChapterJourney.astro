@@ -1,0 +1,93 @@
+---
+// Chapter 02 — The Journey
+// Vertical ink-drawn timeline, ruled notebook learning philosophy, and honest
+// skill ledger grouped by actual stage (zero fake mastery percentages).
+import { PROFILE } from '../../data/profile.js';
+import { CHAPTERS } from '../../data/chapters.js';
+import { LEARNING_PHILOSOPHY, SKILL_GROUPS } from '../../data/skills.js';
+import ChapterHeader from '../ui/ChapterHeader.astro';
+import PaperSheet from '../ui/PaperSheet.astro';
+import StatusStamp from '../ui/StatusStamp.astro';
+
+const ch = CHAPTERS[1];
+
+const stampToneMap = {
+  accent: 'accent',
+  neutral: 'default',
+  sage: 'live',
+  muted: 'quiet',
+};
+---
+
+<section class="story-chapter story-chapter--kraft" id={ch.id} aria-label="Chapter 02 — The Journey">
+  <div class="container">
+    <ChapterHeader
+      code={ch.code}
+      title={ch.title}
+      openingLine={ch.openingLine}
+      hint={ch.marginHint}
+    />
+
+    <!-- Ink-Drawn Vertical Timeline -->
+    <div class="journey-timeline" data-timeline>
+      <span class="journey-timeline__rail" aria-hidden="true"></span>
+      <span class="journey-timeline__spine" data-timeline-spine aria-hidden="true"></span>
+
+      {PROFILE.journeyTimeline.map((entry, idx) => (
+        <article class={`timeline-entry ${idx % 2 === 1 ? 'timeline-entry--offset' : ''}`}>
+          <span class="timeline-entry__dot" aria-hidden="true"></span>
+          <PaperSheet variant="vellum" tape={idx === 0} interactive={true}>
+            <div class="timeline-entry__top">
+              <span class="timeline-entry__period">{entry.period}</span>
+              <StatusStamp label={entry.tag} tone={idx === 2 ? 'accent' : 'default'} />
+            </div>
+            <h3 class="timeline-entry__title">{entry.title}</h3>
+            <p class="timeline-entry__place">{entry.place}</p>
+            <p class="timeline-entry__body">{entry.body}</p>
+            <span class="margin-note">{entry.note}</span>
+          </PaperSheet>
+        </article>
+      ))}
+    </div>
+
+    <!-- Learning Philosophy — Ruled Notebook Sheet -->
+    <PaperSheet className="philosophy-sheet" variant="vellum" tape={true}>
+      <div class="philosophy-header">
+        <span class="stamp stamp--accent">LEARNING PHILOSOPHY</span>
+        <h3>{LEARNING_PHILOSOPHY.heading}</h3>
+        <p>{LEARNING_PHILOSOPHY.intro}</p>
+      </div>
+      <ol class="philosophy-list">
+        {LEARNING_PHILOSOPHY.habits.map((habit) => (
+          <li class="philosophy-item" data-text-stagger>
+            <span class="philosophy-item__step">{habit.step}</span>
+            <span class="philosophy-item__text">{habit.label}</span>
+          </li>
+        ))}
+      </ol>
+    </PaperSheet>
+
+    <!-- Honest Technical Skill Ledger -->
+    <div class="skills-intro" data-text-stagger>
+      <h3>Technical Background &amp; Learning</h3>
+      <p>No fake mastery bars · Honest current stages</p>
+    </div>
+
+    <div class="skills-grid">
+      {SKILL_GROUPS.map((group) => (
+        <PaperSheet className="skill-card" variant="vellum" interactive={true}>
+          <div>
+            <StatusStamp label={group.stamp} tone={stampToneMap[group.tone] || 'default'} />
+          </div>
+          <h4 class="skill-card__title">{group.title}</h4>
+          <p class="skill-card__note">{group.note}</p>
+          <ul class="skill-card__list">
+            {group.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </PaperSheet>
+      ))}
+    </div>
+  </div>
+</section>

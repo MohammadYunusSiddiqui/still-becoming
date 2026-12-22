@@ -1,0 +1,17 @@
+{
+  "name": "still-becoming-yunus-siddique",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "STILL BECOMING — Animated paper-editorial personal storytelling portfolio for Yunus Siddique. Built with Astro, GSAP, ScrollTrigger, Vanilla JS, and modular CSS.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.7.0",
+    "gsap": "^3.12.7"
+  }
+}
