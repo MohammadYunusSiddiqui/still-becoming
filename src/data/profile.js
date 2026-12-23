@@ -141,7 +141,7 @@ export const PROFILE = {
     githubLabel: 'github.com/MohammadYunussiddiqui',
     email: null,      // e.g. 'you@example.com'
     phone: null,      // e.g. '+91 XXXXX XXXXX'
-    linkedin: null,   // e.g. 'https://linkedin.com/in/your-handle'
+    linkedin: 'https://www.linkedin.com/in/mohammad-yunus-siddiqui',
     instagram: null,  // e.g. 'https://instagram.com/your-handle'
   },
 

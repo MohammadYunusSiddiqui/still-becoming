@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
 
-// Astro config — static output for ultra-fast loading and simple hosting (GitHub Pages, Netlify, Vercel, etc.)
+// Astro config — static output configured for GitHub Pages deployment
 export default defineConfig({
+  site: 'https://mohammadyunussiddiqui.github.io',
+  base: '/still-becoming',
   output: 'static',
 });
