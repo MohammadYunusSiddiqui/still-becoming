@@ -130,16 +130,25 @@
 
 .philosophy-item {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
+  grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem;
   align-items: baseline;
   gap: 0.75rem;
-  padding-block: 0.72rem;
+  padding-block: 0.76rem;
+  padding-inline: 0.4rem;
   border-bottom: 1px solid var(--rule-ink);
+  transition: background-color var(--t-fast) ease,
+    padding-left var(--t-fast) var(--ease-mech);
+}
+
+.philosophy-item:hover {
+  background-color: rgba(196, 75, 42, 0.08);
+  padding-left: 0.8rem;
 }
 
 .philosophy-item__step {
   font-family: var(--font-mono);
   font-size: 0.74rem;
+  font-weight: 600;
   color: var(--accent-terracotta);
   letter-spacing: 0.08em;
 }
@@ -147,6 +156,24 @@
 .philosophy-item__text {
   color: var(--ink-primary);
   font-weight: 500;
+  transition: color var(--t-fast) ease;
+}
+
+.philosophy-item:hover .philosophy-item__text {
+  color: var(--accent-terracotta);
+}
+
+.philosophy-item__arrow {
+  font-family: var(--font-mono);
+  color: var(--accent-teal);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity var(--t-fast) ease, transform var(--t-fast) var(--ease-mech);
+}
+
+.philosophy-item:hover .philosophy-item__arrow {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 /* Honest Skill Ledger Grid (No Fake % Bars) */
@@ -173,7 +200,7 @@
 
 .skills-grid {
   display: grid;
-  gap: 1.35rem;
+  gap: 1.55rem;
 }
 
 .skill-card {
@@ -198,23 +225,35 @@
   padding: 0;
   margin-top: 0.25rem;
   display: grid;
-  gap: 0.45rem;
+  gap: 0.25rem;
 }
 
-.skill-card__list li {
+.skill-row {
   display: flex;
   align-items: baseline;
-  gap: 0.6rem;
-  padding-top: 0.45rem;
+  gap: 0.65rem;
+  padding-block: 0.48rem;
   border-top: 1px dashed var(--rule-ink);
   font-size: 0.94rem;
   color: var(--ink-primary);
+  transition: padding-left var(--t-fast) var(--ease-mech), color var(--t-fast) ease;
 }
 
-.skill-card__list li::before {
-  content: '·';
+.skill-sym {
+  font-family: var(--font-mono);
   font-weight: 700;
   color: var(--accent-terracotta);
+  transition: transform var(--t-fast) var(--ease-mech), color var(--t-fast) ease;
+}
+
+.skill-row:hover {
+  padding-left: 0.4rem;
+  color: var(--accent-teal);
+}
+
+.skill-row:hover .skill-sym {
+  transform: translateX(3px);
+  color: var(--accent-teal);
 }
 
 @media (min-width: 720px) {
@@ -228,7 +267,7 @@
   }
 }
 
-.skills-grid > .plate-shadow,
+.skills-grid > .card-stack,
 .skills-grid .skill-card {
   height: 100%;
 }

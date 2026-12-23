@@ -1,5 +1,5 @@
 ---
-// Chapter 04 — The Future & Personal Contact Slip
+// Chapter 04 — The Future & Perforated Contact Slip
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 import ChapterHeader from '../ui/ChapterHeader.astro';
@@ -11,6 +11,8 @@ const contact = PROFILE.contact;
 ---
 
 <section class="story-chapter story-chapter--kraft" id={ch.id} aria-label="Chapter 04 — The Future">
+  <span class="chapter-ghost-num" data-ghost-num aria-hidden="true">04</span>
+
   <div class="container">
     <ChapterHeader
       code={ch.code}
@@ -20,22 +22,23 @@ const contact = PROFILE.contact;
     />
 
     <div class="future-lead-wrap">
-      <p class="future-lead" data-text-stagger>{PROFILE.futureDirection.lead}</p>
-      <p data-text-stagger>{PROFILE.futureDirection.body}</p>
+      <p class="future-lead" data-anim="curtain">{PROFILE.futureDirection.lead}</p>
+      <p data-anim="slide-left">{PROFILE.futureDirection.body}</p>
     </div>
 
-    <div class="future-pillars" aria-label="Future direction goals">
+    <div class="future-pillars" aria-label="Future direction goals" data-anim="wave-group">
       {PROFILE.futureDirection.pillars.map((pillar) => (
-        <div class="future-pillar" data-text-stagger>
-          <span class="future-pillar__index">DIR.{pillar.index}</span>
-          <h3 class="future-pillar__title">{pillar.title}</h3>
+        <div class="future-pillar">
+          <span class="future-pillar__index" data-hover-decode={`DIR.${pillar.index}`}>DIR.{pillar.index}</span>
+          <h3 class="future-pillar__title hover-title">{pillar.title}</h3>
           <p class="future-pillar__detail">{pillar.detail}</p>
+          <span class="future-pillar__sym" aria-hidden="true">↗</span>
         </div>
       ))}
     </div>
 
     <div class="future-closing-grid" id="contact">
-      <div class="future-statement" data-paper-reveal>
+      <div class="future-statement" data-anim="slide-left">
         <StatusStamp label="CLOSING NOTE" tone="accent" />
         <blockquote>“{PROFILE.futureDirection.closingStatement}”</blockquote>
         <span class="margin-note">{PROFILE.futureDirection.marginNote}</span>
@@ -45,12 +48,13 @@ const contact = PROFILE.contact;
         variant="vellum"
         tape={true}
         reticle={true}
+        anim="flip-up"
         unitLabel="COMMS // OPEN CHANNEL"
         led="live"
         className="contact-slip"
       >
         <div class="contact-slip__head">
-          <h3 class="contact-slip__title">{contact.heading}</h3>
+          <h3 class="contact-slip__title hover-title">{contact.heading}</h3>
           <StatusStamp label="CONTACT SLIP" tone="quiet" />
         </div>
         <p>{contact.subtext}</p>
@@ -65,7 +69,8 @@ const contact = PROFILE.contact;
                 rel="noopener noreferrer"
                 class="link-ink"
               >
-                {contact.githubLabel}
+                <span class="link-sym" aria-hidden="true">//</span>
+                <span>{contact.githubLabel}</span>
               </a>
             </dd>
           </div>

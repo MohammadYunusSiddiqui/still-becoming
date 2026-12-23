@@ -1,6 +1,6 @@
 ---
-// Opening Kinetic Paper-Robotic Cover — "STILL BECOMING."
-// Live pointer light casts dynamic shadows across the housing and real portrait.
+// Opening Cardboard-Robotic Cover — "STILL BECOMING."
+// Crisp offset kraft backing, zero lag, rich print texture, and hover symbol shifts.
 import { PROFILE } from '../../data/profile.js';
 import PhotoFrame from '../ui/PhotoFrame.astro';
 
@@ -9,7 +9,8 @@ const cover = PROFILE.photos.coverPortrait;
 
 <section class="cover-hero" id="cover" aria-label="Opening cover">
   <div class="container">
-    <div class="cover-shell reticle-box light-react" data-hero-card>
+    <div class="cover-shell reticle-box" data-hero-card>
+      <span class="cover-shell__backing" aria-hidden="true"></span>
       <span class="reticle-corner reticle-corner--tl" aria-hidden="true"></span>
       <span class="reticle-corner reticle-corner--tr" aria-hidden="true"></span>
       <span class="reticle-corner reticle-corner--bl" aria-hidden="true"></span>
@@ -19,7 +20,7 @@ const cover = PROFILE.photos.coverPortrait;
         <div class="cover-masthead" data-hero-item>
           <span class="cover-masthead__label">
             <span class="rivet-dot rivet-dot--live" aria-hidden="true"></span>
-            <span>{PROFILE.masthead}</span>
+            <span data-hover-decode={PROFILE.masthead}>{PROFILE.masthead}</span>
           </span>
           <span class="cover-masthead__meta">SYS // {PROFILE.educationLocation}</span>
         </div>
@@ -27,28 +28,31 @@ const cover = PROFILE.photos.coverPortrait;
         <div class="cover-grid">
           <div class="cover-copy">
             <p class="cover-kicker" data-hero-item>
-              <span class="stamp stamp--accent">UNIT 00 // {PROFILE.fullName}</span>
+              <span class="stamp stamp--accent" data-hover-decode={`UNIT 00 // ${PROFILE.fullName.toUpperCase()}`}>
+                UNIT 00 // {PROFILE.fullName}
+              </span>
             </p>
             <h1 class="cover-title" data-hero-title>
               <span class="cover-title__line">
-                <span class="cover-title__inner">STILL</span>
+                <span class="cover-title__inner hover-word">STILL</span>
               </span>
               <span class="cover-title__line cover-title__line--italic">
-                <span class="cover-title__inner">BECOMING<span class="cover-title__accent-dot">.</span></span>
+                <span class="cover-title__inner hover-word">BECOMING<span class="cover-title__accent-dot">.</span></span>
               </span>
             </h1>
             <p class="cover-subtitle" data-hero-item>{PROFILE.subtitle}</p>
             <p class="cover-intro" data-hero-item>
-              {PROFILE.roleLine}. Diploma in Computer Science Engineering ({PROFILE.education.period}) — move your cursor or tap anywhere to light up the workbench.
+              {PROFILE.roleLine}. Diploma in Computer Science Engineering ({PROFILE.education.period}) — learning deeply, debugging calmly, and building practical work from the ground up.
             </p>
             <div class="cover-actions" data-hero-item>
-              <a href="#person" class="btn-paper magnetic-btn">
-                Begin Chapter 01
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
+              <a href="#person" class="btn-paper">
+                <span data-hover-decode="BEGIN CHAPTER 01">Begin Chapter 01</span>
+                <span class="btn-sym" aria-hidden="true">→</span>
               </a>
-              <a href="#creation" class="link-ink">Jump to real projects</a>
+              <a href="#creation" class="link-ink">
+                <span class="link-sym" aria-hidden="true">//</span>
+                <span>Jump to real projects</span>
+              </a>
             </div>
           </div>
 
@@ -66,8 +70,8 @@ const cover = PROFILE.photos.coverPortrait;
               parallax={true}
             />
             <div class="cover-visual__note">
-              <span>// REAL FACE · CLEANED STUDIO BG</span>
-              <span>TAP OR HOVER</span>
+              <span>// STUDIO-CLEANED PORTRAIT</span>
+              <span>BURHANPUR, MP</span>
             </div>
           </div>
         </div>
@@ -75,10 +79,8 @@ const cover = PROFILE.photos.coverPortrait;
         <div class="cover-footer-strip" data-hero-item>
           <span class="cover-index-summary">04 Chapters · Person · Journey · Creation · Future</span>
           <a href="#person" class="cover-scroll-cue">
-            Scroll to engage
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M12 5v14M6 13l6 6 6-6" />
-            </svg>
+            <span>Scroll to explore</span>
+            <span aria-hidden="true">↓</span>
           </a>
         </div>
       </div>

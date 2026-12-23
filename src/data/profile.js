@@ -7,7 +7,6 @@
 
 import coverPortraitImg from '../assets/photos/cover-portrait.jpg';
 import personProfileImg from '../assets/photos/person-profile.jpg';
-import personSmileImg from '../assets/photos/person-smile.jpg';
 
 export const PROFILE = {
   // Core Identity
@@ -47,14 +46,6 @@ export const PROFILE = {
       slotLabel: 'OPTIC 02 // PROFILE',
       hint: 'src/assets/photos/person-profile.jpg',
       aspect: '4 / 5',
-    },
-    personWorkspace: {
-      src: personSmileImg.src,
-      alt: 'Smiling portrait of Yunus Siddique in a white shirt',
-      caption: 'Authentic over polished — always still becoming.',
-      slotLabel: 'OPTIC 03 // CANDID',
-      hint: 'src/assets/photos/person-smile.jpg',
-      aspect: '4 / 3',
     },
   },
 

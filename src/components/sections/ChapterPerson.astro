@@ -1,6 +1,7 @@
 ---
 // Chapter 01 — The Person
-// Introduces the real person behind the code before listing skills or projects.
+// Keeps ONLY the clean dusk rooftop profile (OPTIC 02) paired with a bold
+// dark-charcoal manifesto card so the spread feels balanced, tactile, and rich.
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 import ChapterHeader from '../ui/ChapterHeader.astro';
@@ -9,10 +10,11 @@ import PhotoFrame from '../ui/PhotoFrame.astro';
 
 const ch = CHAPTERS[0];
 const photo1 = PROFILE.photos.personPrimary;
-const photo2 = PROFILE.photos.personWorkspace;
 ---
 
-<section class="story-chapter" id={ch.id} aria-labelledby="heading-person">
+<section class="story-chapter story-chapter--person" id={ch.id} aria-labelledby="heading-person">
+  <span class="chapter-ghost-num" data-ghost-num aria-hidden="true">01</span>
+
   <div class="container">
     <ChapterHeader
       code={ch.code}
@@ -23,8 +25,8 @@ const photo2 = PROFILE.photos.personWorkspace;
 
     <div class="person-grid">
       <aside class="person-ledger" aria-label="Personal index card">
-        <PaperSheet variant="vellum" tape={true} reticle={true} unitLabel="ID // YUNUS SIDDIQUE" led="live">
-          <p class="person-ledger__title">Personal Index Card</p>
+        <PaperSheet variant="vellum" tape={true} reticle={true} unitLabel="ID // YUNUS SIDDIQUE" led="live" anim="unfold">
+          <p class="person-ledger__title" data-hover-decode="PERSONAL INDEX CARD">Personal Index Card</p>
           <dl class="person-ledger__list">
             <div class="person-ledger__row">
               <dt>Name</dt>
@@ -59,60 +61,78 @@ const photo2 = PROFILE.photos.personWorkspace;
       </aside>
 
       <div class="person-narrative">
-        <p class="person-lead" id="heading-person" data-text-stagger>
+        <p class="person-lead" id="heading-person" data-anim="slide-left">
           {PROFILE.personStory.lead}
         </p>
 
         <div class="person-paragraphs">
           {PROFILE.personStory.paragraphs.map((paragraph) => (
-            <p data-text-stagger>{paragraph}</p>
+            <p data-anim="slide-left">{paragraph}</p>
           ))}
         </div>
 
-        <blockquote class="person-quote" data-paper-reveal>
+        <blockquote class="person-quote" data-anim="curtain">
           “{PROFILE.personStory.pullQuote}”
         </blockquote>
 
-        <p data-text-stagger>
+        <p data-anim="slide-left">
           <span class="margin-note">{PROFILE.personStory.marginNote}</span>
         </p>
 
-        <ul class="person-traits" aria-label="Personal values" data-paper-reveal>
+        <ul class="person-traits" aria-label="Personal values" data-anim="wave-group">
           {PROFILE.personStory.traits.map((trait) => (
-            <li>{trait}</li>
+            <li data-hover-symbol>
+              <span class="trait-sym" aria-hidden="true">+</span>
+              <span>{trait}</span>
+            </li>
           ))}
         </ul>
       </div>
     </div>
 
-    <div class="person-gallery">
-      <div class="person-gallery__primary">
+    <!-- Balanced Single-Portrait Spread: Dusk Profile + Bold Ink Manifesto Card -->
+    <div class="person-showcase">
+      <div class="person-showcase__photo">
         <PhotoFrame
           src={photo1.src}
           alt={photo1.alt}
           caption={photo1.caption}
           indexLabel="PLATE 02"
           slotLabel={photo1.slotLabel}
-          title="Natural Candid Portrait"
+          title="Dusk Rooftop Profile"
           hint={photo1.hint}
           aspect={photo1.aspect}
           tape={true}
           parallax={true}
+          anim="shutter-left"
         />
       </div>
-      <div class="person-gallery__secondary">
-        <PhotoFrame
-          src={photo2.src}
-          alt={photo2.alt}
-          caption={photo2.caption}
-          indexLabel="PLATE 03"
-          slotLabel={photo2.slotLabel}
-          title="Workspace & Creative Process"
-          hint={photo2.hint}
-          aspect={photo2.aspect}
-          tape={true}
-          parallax={true}
-        />
+
+      <div class="person-manifesto" data-anim="flip-up">
+        <div class="manifesto-head">
+          <span class="stamp stamp--on-dark" data-hover-decode="NOTE // REAL MINDSET">NOTE // REAL MINDSET</span>
+          <span class="manifesto-index" aria-hidden="true">[01 / 04]</span>
+        </div>
+        <h3 class="manifesto-title">
+          Building slowly beats <em>pretending fast.</em>
+        </h3>
+        <p class="manifesto-body">
+          Using AI taught me what is possible. Now I am putting in the real hours—tracing logic by hand, fixing my own bugs, and learning every piece deeply enough to build without crutches.
+        </p>
+        <div class="manifesto-footer">
+          <div class="manifesto-stat">
+            <span class="manifesto-stat__k">DEGREE</span>
+            <span class="manifesto-stat__v">Diploma CSE · 2021–2026</span>
+          </div>
+          <div class="manifesto-stat">
+            <span class="manifesto-stat__k">FOCUS</span>
+            <span class="manifesto-stat__v">Practical JavaScript</span>
+          </div>
+        </div>
+        <a href="#journey" class="manifesto-link">
+          <span data-hover-decode="READ CHAPTER 02">Read Chapter 02</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </div>

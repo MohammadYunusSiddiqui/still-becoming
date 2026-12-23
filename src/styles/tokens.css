@@ -1,39 +1,40 @@
 /* ============================================================================
    src/styles/tokens.css
-   STILL BECOMING — Kinetic Paper-Robotics Atelier Design Tokens.
-   Warm drafting parchment + machined charcoal + copper beacon + blueprint teal.
+   STILL BECOMING — Rich Lightweight Cardboard & Blueprint Atelier Tokens.
+   Pure CSS depth (zero drop-shadow repaints, zero heavy blend overlays).
    ============================================================================ */
 
 :root {
-  /* Paper & Drafting Surfaces */
-  --paper-canvas: #ece7db;      /* Warm drafting parchment (main canvas) */
-  --paper-vellum: #f7f4ec;      /* Machined cardstock sheet */
-  --paper-kraft: #e2dac9;       /* Secondary workshop band */
-  --paper-tint: #eae2d0;        /* Highlight wash */
-  --paper-steel: #212529;       /* Dark anodized chassis (footer & HUD badges) */
-  --paper-cover-dark: #16181a;  /* Deep back-cover plate */
+  /* Richer Tactile Cardboard / Kraft Surfaces */
+  --paper-canvas: #e6dec9;       /* Warm corrugated-kraft parchment */
+  --paper-vellum: #faf7f0;       /* Crisp uncoated cream sheet */
+  --paper-kraft: #dad0ba;        /* Deeper cardboard workshop band */
+  --paper-kraft-deep: #cec0a5;   /* Backing stack offset card */
+  --paper-tint: #efe8d8;         /* Highlight wash */
+  --paper-steel: #1c1f22;        /* Anodized charcoal feature plates */
+  --paper-cover-dark: #141618;   /* Deep back cover */
 
-  /* Ink & Typography Colors */
-  --ink-primary: #171614;       /* Deep drafting ink */
-  --ink-secondary: #4a453e;     /* Warm graphite body ink */
-  --ink-muted: #6f685f;         /* Technical callout ink */
-  --ink-on-dark: #f2eee4;       /* Warm ivory ink on dark plates */
-  --ink-on-dark-muted: #a6a095;
+  /* Ink & Contrast */
+  --ink-primary: #171614;        /* Deep drafting ink */
+  --ink-secondary: #433e37;      /* Rich graphite body ink */
+  --ink-muted: #675f55;          /* Technical callout ink */
+  --ink-on-dark: #f5f0e6;        /* Warm ivory on dark plates */
+  --ink-on-dark-muted: #afa89c;
 
-  /* Industrial / Robotic Accents */
-  --accent-terracotta: #c44b2a; /* Copper signal beacon (primary accent) */
-  --accent-terracotta-soft: rgba(196, 75, 42, 0.11);
-  --accent-teal: #216368;       /* Blueprint optical telemetry accent */
-  --accent-teal-soft: rgba(33, 99, 104, 0.11);
-  --accent-sage: #385a46;       /* Live system indicator */
-  --accent-sage-soft: rgba(56, 90, 70, 0.12);
-  --accent-brass: #b08a4e;      /* Machined rivet/brass trim */
+  /* Bold Graphic Accents */
+  --accent-terracotta: #c44b2a;  /* Copper signal beacon */
+  --accent-terracotta-soft: rgba(196, 75, 42, 0.12);
+  --accent-teal: #1b6a70;        /* Blueprint teal */
+  --accent-teal-soft: rgba(27, 106, 112, 0.12);
+  --accent-sage: #2f5e44;        /* Live indicator green */
+  --accent-sage-soft: rgba(47, 94, 68, 0.13);
+  --accent-brass: #b08746;       /* Machined rivet brass */
 
-  /* Hairlines & Technical Rules */
-  --rule-ink: rgba(23, 22, 20, 0.16);
-  --rule-ink-strong: rgba(23, 22, 20, 0.34);
-  --rule-dashed: rgba(23, 22, 20, 0.28);
-  --rule-on-dark: rgba(242, 238, 228, 0.18);
+  /* Hairlines & Rules */
+  --rule-ink: rgba(23, 22, 20, 0.18);
+  --rule-ink-strong: rgba(23, 22, 20, 0.38);
+  --rule-dashed: rgba(23, 22, 20, 0.32);
+  --rule-on-dark: rgba(245, 240, 230, 0.2);
 
   /* Typography */
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -46,8 +47,8 @@
   --text-base: clamp(0.99rem, 0.95rem + 0.18vw, 1.07rem);
   --text-lg: clamp(1.125rem, 1.04rem + 0.35vw, 1.32rem);
   --text-xl: clamp(1.4rem, 1.2rem + 0.75vw, 1.9rem);
-  --text-2xl: clamp(1.9rem, 1.48rem + 1.65vw, 2.95rem);
-  --text-display: clamp(2.8rem, 1.8rem + 4.9vw, 5.5rem);
+  --text-2xl: clamp(1.95rem, 1.5rem + 1.7vw, 3.05rem);
+  --text-display: clamp(2.85rem, 1.8rem + 4.9vw, 5.55rem);
 
   /* Layout & Spacing */
   --container-max: 75rem;
@@ -55,57 +56,19 @@
   --section-space: clamp(4.5rem, 8.5vw, 8.25rem);
   --nav-height: 4.3rem;
 
-  /* Chamfered Robotic Cut Size */
-  --chamfer-sm: 9px;
-  --chamfer-md: 16px;
+  /* Chamfer Cuts */
+  --chamfer-sm: 8px;
+  --chamfer-md: 15px;
   --chamfer-lg: 22px;
 
-  /* Live Pointer Lamp Defaults (updated continuously by pointerLight.js) */
-  --lamp-x: 52vw;
-  --lamp-y: 34vh;
-  --lamp-strength: 1;
-  --lamp-glow-color: rgba(255, 224, 178, 0.42);
-  --lamp-core-color: rgba(255, 244, 224, 0.56);
-  --lamp-edge-color: rgba(196, 75, 42, 0.12);
-
-  /* Element Dynamic Light/Shadow Defaults */
-  --sx: 0px;
-  --sy: 14px;
-  --lx: 50%;
-  --ly: 25%;
-  --la: 0.18;
-  --rx: 0deg;
-  --ry: 0deg;
-
-  /* Tactile Depth */
-  --shadow-paper-sm: 0 8px 18px -12px rgba(23, 22, 20, 0.24);
-  --shadow-paper-md: 0 18px 36px -20px rgba(23, 22, 20, 0.28);
-  --shadow-paper-lg: 0 28px 56px -22px rgba(23, 22, 20, 0.34);
-
-  /* Motion */
+  /* Lightweight Easing */
   --ease-mech: cubic-bezier(0.2, 0.9, 0.25, 1);
-  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 180ms;
-  --t-base: 360ms;
+  --t-base: 320ms;
 
   /* Z-Layers */
-  --z-lamp-bg: 0;
   --z-content: 2;
-  --z-lamp-beam: 35;
-  --z-nav: 42;
+  --z-nav: 40;
   --z-progress: 48;
-  --z-grain: 55;
   --z-drawer: 70;
-}
-
-/* High-Beam Lamp Mode (toggled from header button) */
-:root[data-lamp-mode='max'] {
-  --lamp-strength: 1.45;
-  --lamp-glow-color: rgba(255, 210, 148, 0.55);
-  --lamp-core-color: rgba(255, 248, 232, 0.72);
-  --lamp-edge-color: rgba(33, 99, 104, 0.18);
-}
-
-:root[data-lamp-mode='off'] {
-  --lamp-strength: 0;
 }

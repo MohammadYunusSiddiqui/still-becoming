@@ -1,24 +1,27 @@
 // ============================================================================
 // src/scripts/animations/paperReveal.js
-// Unmistakable mechanical scroll reveals:
-// - Opposing horizontal rail slides on tilted cards (x: ±46px → 0)
-// - Crisp paper emergence on all sheets
-// - Batched staggered editorial copy
-// - Horizontal ink divider draws
-// - Subtle robotic telemetry decode scramble on [data-decode] chapter codes
+// Distinct, lightweight GPU-only scroll animations across every chapter:
+// - slide-left / slide-right : horizontal rail slides
+// - flip-up                  : subtle 3D cardboard lift
+// - unfold                   : vertical scale settle
+// - zoom                     : crisp lens-lock settle
+// - curtain                  : horizontal clip-path wipe on titles & quotes
+// - wave-group               : staggered wave on lists, traits & pillars
+// - [data-ghost-num]         : oversized numeral parallax drift
+// - [data-decode]            : one-shot robotic telemetry decode
 // ============================================================================
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MOTION } from './config.js';
 
-const SCRAMBLE_CHARS = '01//_-ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const SCRAMBLE_CHARS = '01//_-+*<>ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 function decodeText(el) {
   const finalText = el.dataset.decode;
   if (!finalText) return;
   let frame = 0;
-  const totalFrames = 18;
+  const totalFrames = 14;
 
   const timer = window.setInterval(() => {
     frame += 1;
@@ -41,89 +44,147 @@ function decodeText(el) {
       el.textContent = finalText;
       window.clearInterval(timer);
     }
-  }, 32);
+  }, 28);
 }
 
 export function initPaperReveals() {
-  // 1. Robotic paper sheets slide cleanly along opposing horizontal/vertical tracks
-  const sheets = document.querySelectorAll('[data-paper-reveal]');
-  sheets.forEach((sheet) => {
-    const tiltAttr = sheet.dataset.tilt;
-    const fromX =
-      tiltAttr === 'left'
-        ? -MOTION.distance.paperX
-        : tiltAttr === 'right'
-          ? MOTION.distance.paperX
-          : 0;
-    const fromRotate =
-      tiltAttr === 'left'
-        ? -MOTION.tiltSettle
-        : tiltAttr === 'right'
-          ? MOTION.tiltSettle
-          : 0;
+  const triggerFor = (el) => ({
+    trigger: el,
+    start: MOTION.triggerStart,
+    once: true,
+  });
 
-    gsap.from(sheet, {
-      x: fromX,
-      y: MOTION.distance.paperY,
+  // 1. Horizontal rail glides
+  document.querySelectorAll('[data-anim="slide-left"]').forEach((el) => {
+    gsap.from(el, {
+      x: -34,
       opacity: 0,
-      scale: 0.96,
-      rotation: fromRotate,
       duration: MOTION.duration.base,
       ease: MOTION.ease,
       clearProps: 'transform,opacity',
-      scrollTrigger: {
-        trigger: sheet,
-        start: MOTION.triggerStart,
-        once: true,
-      },
+      scrollTrigger: triggerFor(el),
     });
   });
 
-  // 2. Staggered editorial lines & habits
-  const textTargets = gsap.utils.toArray('[data-text-stagger]');
-  if (textTargets.length > 0) {
-    gsap.set(textTargets, { opacity: 0, y: MOTION.distance.textY });
-
-    ScrollTrigger.batch(textTargets, {
-      start: MOTION.triggerStart,
-      once: true,
-      onEnter: (batch) => {
-        gsap.to(batch, {
-          opacity: 1,
-          y: 0,
-          duration: MOTION.duration.fast + 0.18,
-          ease: MOTION.easeSoft,
-          stagger: MOTION.stagger,
-          clearProps: 'transform,opacity',
-        });
-      },
+  document.querySelectorAll('[data-anim="slide-right"]').forEach((el) => {
+    gsap.from(el, {
+      x: 34,
+      opacity: 0,
+      duration: MOTION.duration.base,
+      ease: MOTION.ease,
+      clearProps: 'transform,opacity',
+      scrollTrigger: triggerFor(el),
     });
-  }
+  });
 
-  // 3. Horizontal ink divider lines sweep left → right
-  const inkLines = document.querySelectorAll('[data-ink-line]');
-  inkLines.forEach((line) => {
+  // 2. Cardboard lift (subtle 3D perspective fold)
+  document.querySelectorAll('[data-anim="flip-up"]').forEach((el) => {
+    gsap.from(el, {
+      y: 36,
+      rotationX: 10,
+      transformPerspective: 900,
+      transformOrigin: 'center bottom',
+      opacity: 0,
+      duration: MOTION.duration.base + 0.1,
+      ease: MOTION.ease,
+      clearProps: 'transform,opacity',
+      scrollTrigger: triggerFor(el),
+    });
+  });
+
+  // 3. Vertical sheet unfold
+  document.querySelectorAll('[data-anim="unfold"]').forEach((el) => {
+    gsap.from(el, {
+      y: 26,
+      scaleY: 0.92,
+      transformOrigin: 'center top',
+      opacity: 0,
+      duration: MOTION.duration.base,
+      ease: MOTION.ease,
+      clearProps: 'transform,opacity',
+      scrollTrigger: triggerFor(el),
+    });
+  });
+
+  // 4. Optical zoom settle
+  document.querySelectorAll('[data-anim="zoom"]').forEach((el) => {
+    gsap.from(el, {
+      scale: 0.92,
+      y: 18,
+      opacity: 0,
+      duration: MOTION.duration.base,
+      ease: MOTION.easeSnap,
+      clearProps: 'transform,opacity',
+      scrollTrigger: triggerFor(el),
+    });
+  });
+
+  // 5. Horizontal clip-path curtain wipe on titles & pull quotes
+  document.querySelectorAll('[data-anim="curtain"]').forEach((el) => {
+    gsap.from(el, {
+      clipPath: 'inset(0% 100% 0% 0%)',
+      x: -10,
+      opacity: 0,
+      duration: MOTION.duration.slow,
+      ease: MOTION.ease,
+      clearProps: 'clipPath,transform,opacity',
+      scrollTrigger: triggerFor(el),
+    });
+  });
+
+  // 6. Staggered wave on child items (traits, philosophy rows, future pillars)
+  document.querySelectorAll('[data-anim="wave-group"]').forEach((group) => {
+    const items = group.children;
+    if (!items || items.length === 0) return;
+
+    gsap.from(items, {
+      y: 18,
+      scale: 0.94,
+      opacity: 0,
+      duration: MOTION.duration.fast + 0.12,
+      ease: MOTION.easeSnap,
+      stagger: 0.055,
+      clearProps: 'transform,opacity',
+      scrollTrigger: triggerFor(group),
+    });
+  });
+
+  // 7. Horizontal ink divider draw
+  document.querySelectorAll('[data-ink-line]').forEach((line) => {
     gsap.from(line, {
       scaleX: 0,
       transformOrigin: 'left center',
       duration: MOTION.duration.inkLine,
       ease: MOTION.ease,
-      scrollTrigger: {
-        trigger: line,
-        start: 'top 92%',
-        once: true,
-      },
+      scrollTrigger: triggerFor(line),
     });
   });
 
-  // 4. Robotic decode flicker on chapter telemetry codes (CH.01, CH.02, ...)
-  const decoders = document.querySelectorAll('[data-decode]');
-  decoders.forEach((el) => {
+  // 8. One-shot telemetry decode on chapter codes
+  document.querySelectorAll('[data-decode]').forEach((el) => {
     ScrollTrigger.create({
       trigger: el,
-      start: 'top 92%',
+      start: 'top 94%',
       once: true,
       onEnter: () => decodeText(el),
     });
+  });
+
+  // 9. Ghosted oversized chapter numerals drift subtly with scroll
+  document.querySelectorAll('[data-ghost-num]').forEach((num) => {
+    gsap.fromTo(
+      num,
+      { yPercent: -12 },
+      {
+        yPercent: 22,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: num.parentElement,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.5,
+        },
+      }
+    );
   });
 }

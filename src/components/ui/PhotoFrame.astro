@@ -1,6 +1,6 @@
 ---
-// Robotic matte photo plate with dynamic 3D light tilt, opposite-side cast
-// shadow, specular lens glare, hover optical scan line, and L-bracket locks.
+// Lightweight tactile matte photo plate with optical L-brackets, hover scan line,
+// crisp CSS hard-shadow backing, and customizable scroll shutter animation.
 const {
   src = null,
   alt = '',
@@ -12,10 +12,17 @@ const {
   aspect = '4 / 5',
   tape = false,
   parallax = false,
+  anim = 'shutter-up', // 'shutter-up' | 'shutter-left' | 'zoom'
 } = Astro.props;
 ---
 
-<div class="photo-mount-wrap reticle-box light-react light-tilt" data-photo-frame data-parallax={parallax ? '' : undefined}>
+<div
+  class="photo-mount-wrap reticle-box"
+  data-photo-frame
+  data-anim={anim}
+  data-parallax={parallax ? '' : undefined}
+>
+  <span class="photo-mount__backing" aria-hidden="true"></span>
   {tape && <span class="tape-strip" aria-hidden="true"></span>}
   <span class="reticle-corner reticle-corner--tl" aria-hidden="true"></span>
   <span class="reticle-corner reticle-corner--tr" aria-hidden="true"></span>
@@ -32,7 +39,6 @@ const {
     </div>
 
     <div class="photo-mount__viewport" style={`aspect-ratio: ${aspect};`}>
-      <span class="photo-mount__glare" aria-hidden="true"></span>
       <span class="photo-mount__scan" aria-hidden="true"></span>
       {src ? (
         <img

@@ -1,8 +1,6 @@
 // ============================================================================
 // src/scripts/animations/photoParallax.js
-// Mechanical aperture shutter reveal on photo frames + scroll parallax glide.
-// NOTE: We animate the inner `.photo-mount__viewport` separately from the outer
-// 3D pointer-tilt transform so both animations compose smoothly at 60fps.
+// Varied shutter reveals (shutter-left / shutter-up / zoom) + gentle GPU parallax.
 // ============================================================================
 
 import gsap from 'gsap';
@@ -14,14 +12,21 @@ export function initPhotoReveals({ enableParallax = true } = {}) {
   frames.forEach((frame) => {
     const isHeroPhoto = Boolean(frame.closest('[data-hero-photo]'));
     const viewport = frame.querySelector('.photo-mount__viewport');
+    const animType = frame.dataset.anim || 'shutter-up';
 
     if (viewport && !isHeroPhoto) {
+      const fromVars =
+        animType === 'shutter-left'
+          ? { clipPath: 'inset(0% 100% 0% 0%)', opacity: 0 }
+          : animType === 'zoom'
+            ? { scale: 0.9, opacity: 0 }
+            : { clipPath: 'inset(18% 0% 18% 0%)', opacity: 0 };
+
       gsap.from(viewport, {
-        clipPath: 'inset(18% 0% 18% 0%)',
-        opacity: 0,
+        ...fromVars,
         duration: MOTION.duration.slow,
         ease: MOTION.ease,
-        clearProps: 'clipPath,opacity',
+        clearProps: 'clipPath,transform,opacity',
         scrollTrigger: {
           trigger: frame,
           start: MOTION.triggerStart,
@@ -31,29 +36,14 @@ export function initPhotoReveals({ enableParallax = true } = {}) {
     }
 
     if (enableParallax && frame.hasAttribute('data-parallax')) {
-      gsap.fromTo(
-        frame,
-        { yPercent: MOTION.parallaxShift / 2 },
-        {
-          yPercent: -MOTION.parallaxShift / 2,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: frame,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: MOTION.scrubSmoothing,
-          },
-        }
-      );
-
       const img = frame.querySelector('[data-parallax-img]');
       if (img) {
         gsap.fromTo(
           img,
-          { scale: 1.1, yPercent: -5 },
+          { scale: 1.09, yPercent: -4 },
           {
-            scale: 1.1,
-            yPercent: 5,
+            scale: 1.09,
+            yPercent: 4,
             ease: 'none',
             scrollTrigger: {
               trigger: frame,

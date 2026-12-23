@@ -1,6 +1,7 @@
 /* ============================================================================
    src/styles/sections/person.css
-   Chapter 01 — The Person: asymmetric editorial spread + personal index ledger.
+   Chapter 01 — Rich personal spread + dusk rooftop profile paired beside a
+   bold dark-charcoal Manifesto Card (balanced after removing white-shirt photo).
    ============================================================================ */
 
 .person-grid {
@@ -17,9 +18,11 @@
 .person-ledger__title {
   font-family: var(--font-mono);
   font-size: 0.7rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent-terracotta);
+  margin-bottom: 0.5rem;
 }
 
 .person-ledger__list {
@@ -30,8 +33,13 @@
 .person-ledger__row {
   display: grid;
   gap: 0.2rem;
-  padding-block: 0.78rem;
+  padding-block: 0.75rem;
   border-top: 1px solid var(--rule-ink);
+  transition: padding-left var(--t-fast) var(--ease-mech);
+}
+
+.person-ledger__row:hover {
+  padding-left: 0.35rem;
 }
 
 .person-ledger__row:last-child {
@@ -67,8 +75,8 @@
 
 .person-lead {
   font-family: var(--font-serif);
-  font-size: clamp(1.38rem, 1.15rem + 0.8vw, 1.85rem);
-  line-height: 1.36;
+  font-size: clamp(1.38rem, 1.15rem + 0.8vw, 1.88rem);
+  line-height: 1.35;
   color: var(--ink-primary);
   max-width: 34ch;
 }
@@ -81,51 +89,189 @@
 
 .person-quote {
   margin-block: 0.65rem;
-  padding-left: 1.35rem;
-  border-left: 2px solid var(--accent-terracotta);
+  padding: 1rem 1.35rem;
+  background-color: var(--paper-vellum);
+  border-left: 4px solid var(--accent-terracotta);
+  border-top: 1px solid var(--rule-ink);
+  border-right: 1px solid var(--rule-ink);
+  border-bottom: 1px solid var(--rule-ink);
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.45rem);
+  font-size: clamp(1.16rem, 1.04rem + 0.48vw, 1.42rem);
   line-height: 1.45;
   color: var(--ink-primary);
-  max-width: 42ch;
+  max-width: 44ch;
+  box-shadow: 5px 5px 0 rgba(23, 22, 20, 0.1);
 }
 
+/* Interactive Trait Chips — hover flips color + rotates '+' symbol into '×' */
 .person-traits {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.58rem;
   padding: 0;
-  margin-top: 0.5rem;
+  margin-top: 0.4rem;
   list-style: none;
 }
 
 .person-traits li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
   font-family: var(--font-mono);
   font-size: 0.69rem;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.42rem 0.72rem;
+  padding: 0.46rem 0.78rem;
   background-color: var(--paper-vellum);
-  border: 1px solid var(--rule-ink);
-  border-radius: 2px;
-  color: var(--ink-secondary);
+  border: 1px solid var(--ink-primary);
+  color: var(--ink-primary);
+  box-shadow: 3px 3px 0 rgba(23, 22, 20, 0.16);
+  cursor: default;
+  transition: transform var(--t-fast) var(--ease-mech),
+    background-color var(--t-fast) var(--ease-mech),
+    color var(--t-fast) var(--ease-mech),
+    box-shadow var(--t-fast) var(--ease-mech);
 }
 
-/* Staggered two-photo collage on paper z-planes */
-.person-gallery {
+.trait-sym {
+  display: inline-block;
+  color: var(--accent-terracotta);
+  font-weight: 700;
+  transition: transform 240ms var(--ease-mech), color 180ms ease;
+}
+
+.person-traits li:hover {
+  transform: translate(-2px, -2px);
+  background-color: var(--paper-steel);
+  color: var(--ink-on-dark);
+  box-shadow: 5px 5px 0 var(--accent-terracotta);
+}
+
+.person-traits li:hover .trait-sym {
+  transform: rotate(135deg);
+  color: #f49d80;
+}
+
+/* Balanced Single-Portrait Showcase: OPTIC 02 + Bold Dark Manifesto Card */
+.person-showcase {
   display: grid;
-  gap: 1.75rem;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  align-items: start;
+  gap: clamp(2rem, 4vw, 3.25rem);
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  align-items: center;
 }
 
-.person-gallery__primary {
-  max-width: 24rem;
+.person-showcase__photo {
+  max-width: 24.5rem;
+  width: 100%;
+  margin-inline: auto;
 }
 
-.person-gallery__secondary {
-  max-width: 30rem;
+.person-manifesto {
+  position: relative;
+  background-color: var(--paper-steel);
+  color: var(--ink-on-dark);
+  border: 1.5px solid var(--ink-primary);
+  border-top: 4px solid var(--accent-terracotta);
+  padding: clamp(1.75rem, 3.8vw, 2.9rem);
+  display: grid;
+  gap: 1.35rem;
+  box-shadow: 10px 10px 0 var(--accent-terracotta);
+  transition: transform var(--t-fast) var(--ease-mech),
+    box-shadow var(--t-fast) var(--ease-mech);
+}
+
+.person-manifesto:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 13px 13px 0 var(--accent-teal);
+}
+
+.manifesto-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule-on-dark);
+}
+
+.manifesto-index {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-on-dark-muted);
+}
+
+.manifesto-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.75rem);
+  line-height: 1.1;
+  color: var(--ink-on-dark);
+}
+
+.manifesto-title em {
+  font-style: italic;
+  color: #f49d80;
+}
+
+.manifesto-body {
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: #cdc6ba;
+  max-width: 52ch;
+}
+
+.manifesto-footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  padding-block: 1rem;
+  border-block: 1px dashed var(--rule-on-dark);
+}
+
+.manifesto-stat {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.manifesto-stat__k {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: #f49d80;
+}
+
+.manifesto-stat__v {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-on-dark);
+}
+
+.manifesto-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-on-dark);
+  padding: 0.68rem 1.15rem;
+  border: 1px solid rgba(244, 157, 128, 0.55);
+  transition: background-color var(--t-fast) var(--ease-mech),
+    color var(--t-fast) var(--ease-mech),
+    transform var(--t-fast) var(--ease-mech);
+}
+
+.manifesto-link:hover {
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  color: #fff8f1;
+  transform: translateX(4px);
 }
 
 @media (min-width: 860px) {
@@ -138,19 +284,7 @@
     top: calc(var(--nav-height) + 2rem);
   }
 
-  .person-gallery {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: clamp(2rem, 4vw, 4rem);
-    align-items: center;
-  }
-
-  .person-gallery__primary {
-    margin-left: auto;
-    transform: rotate(-1.3deg);
-  }
-
-  .person-gallery__secondary {
-    margin-top: 3rem;
-    transform: rotate(0.9deg);
+  .person-showcase {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
   }
 }

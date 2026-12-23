@@ -1,8 +1,7 @@
 ---
 // Chapter 03 — The Creation
-// Data-driven project dossiers built directly from `src/data/projects.js`.
-// Clearly distinguishes LIVE websites from GITHUB-ONLY projects and keeps
-// AI-assisted development transparent.
+// Distinct dark-accent blueprint contrast + opposing split-screen dossier slides
+// + interactive hover color/symbol shifts on project titles & CTAs.
 import { CHAPTERS } from '../../data/chapters.js';
 import { PROJECTS, NEXT_PROJECT_SHEET } from '../../data/projects.js';
 import ChapterHeader from '../ui/ChapterHeader.astro';
@@ -13,7 +12,9 @@ import StatusStamp from '../ui/StatusStamp.astro';
 const ch = CHAPTERS[2];
 ---
 
-<section class="story-chapter" id={ch.id} aria-label="Chapter 03 — The Creation">
+<section class="story-chapter story-chapter--creation" id={ch.id} aria-label="Chapter 03 — The Creation">
+  <span class="chapter-ghost-num" data-ghost-num aria-hidden="true">03</span>
+
   <div class="container">
     <ChapterHeader
       code={ch.code}
@@ -29,6 +30,7 @@ const ch = CHAPTERS[2];
           tape={idx === 0}
           interactive={true}
           reticle={true}
+          anim={idx % 2 === 0 ? 'slide-left' : 'slide-right'}
           unitLabel={`DOSSIER // ${project.number} · ${project.statusType === 'live' ? 'DEPLOYED' : 'REPOSITORY'}`}
           led={project.statusType === 'live' ? 'live' : 'copper'}
           tilt={idx % 2 === 0 ? 'left' : 'right'}
@@ -45,6 +47,7 @@ const ch = CHAPTERS[2];
                 hint={project.imagePlaceholderNote}
                 aspect="16 / 10"
                 parallax={true}
+                anim={idx % 2 === 0 ? 'shutter-left' : 'zoom'}
               />
             </div>
 
@@ -60,13 +63,15 @@ const ch = CHAPTERS[2];
                 )}
               </div>
 
-              <h3 class="project-dossier__title">{project.title}</h3>
+              <h3 class="project-dossier__title hover-title" data-hover-decode={project.title}>
+                {project.title}
+              </h3>
               <p class="project-dossier__category">{project.category}</p>
               <p class="project-dossier__summary">{project.summary}</p>
 
               {project.recognition && (
                 <div class="project-dossier__recognition">
-                  <span>{project.recognition}</span>
+                  <span>★ {project.recognition}</span>
                 </div>
               )}
 
@@ -103,10 +108,10 @@ const ch = CHAPTERS[2];
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {project.primaryCtaLabel}
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M7 17L17 7M9 7h8v8" />
-                    </svg>
+                    <span data-hover-decode={project.primaryCtaLabel.toUpperCase()}>
+                      {project.primaryCtaLabel}
+                    </span>
+                    <span class="btn-sym" aria-hidden="true">↗</span>
                   </a>
                 )}
                 {project.githubUrl && (
@@ -116,10 +121,10 @@ const ch = CHAPTERS[2];
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {project.liveUrl ? 'View Source on GitHub' : project.primaryCtaLabel}
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M7 17L17 7M9 7h8v8" />
-                    </svg>
+                    <span data-hover-decode={(project.liveUrl ? 'View Source on GitHub' : project.primaryCtaLabel).toUpperCase()}>
+                      {project.liveUrl ? 'View Source on GitHub' : project.primaryCtaLabel}
+                    </span>
+                    <span class="btn-sym" aria-hidden="true">↗</span>
                   </a>
                 )}
                 <span class="margin-note">{project.marginNote}</span>
@@ -129,15 +134,15 @@ const ch = CHAPTERS[2];
         </PaperSheet>
       ))}
 
-      <!-- Blank Next Page — invites future real projects -->
-      <PaperSheet variant="blank" className="next-project-sheet">
+      <!-- Blank Next Page — unfolds smoothly from center -->
+      <PaperSheet variant="blank" anim="zoom" className="next-project-sheet">
         <div class="project-dossier__header">
           <span class="project-dossier__number">PROJECT {NEXT_PROJECT_SHEET.number}</span>
           <StatusStamp label={NEXT_PROJECT_SHEET.stamp} tone="quiet" />
         </div>
-        <h3>{NEXT_PROJECT_SHEET.title}</h3>
+        <h3 class="hover-title">{NEXT_PROJECT_SHEET.title}</h3>
         <p>{NEXT_PROJECT_SHEET.body}</p>
-        <span class="next-project-sheet__hint">{NEXT_PROJECT_SHEET.hint}</span>
+        <span class="next-project-sheet__hint">// {NEXT_PROJECT_SHEET.hint}</span>
       </PaperSheet>
     </div>
   </div>

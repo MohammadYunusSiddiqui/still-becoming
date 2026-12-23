@@ -1,14 +1,11 @@
-# Where to drop your real photos
+# Portfolio Photos Folder
 
-Save your real photos inside this folder using these filenames (or change the
-paths inside `src/data/profile.js` and `src/data/projects.js`):
+Current real portraits (bundled from `src/assets/photos/`):
+- `cover-portrait.jpg`       — Main vertical portrait for the opening cover (OPTIC 01)
+- `person-profile.jpg`       — Dusk rooftop side profile for Chapter 01 (OPTIC 02)
 
-- `cover-portrait.jpg`       — Main vertical portrait for the opening cover
-- `person-candid.jpg`        — Natural portrait / lifestyle shot for Chapter 01
-- `person-workspace.jpg`     — Candid working or desk detail shot for Chapter 01
+Project screenshot slots awaiting your real screenshots:
 - `jashn-e-shadi.png`        — Real screenshot of your live Jashn-e-Shadi site
 - `college-management.png`   — Real screenshot of your College Management System
 
-As soon as you place a file here and set its path in the data file (e.g.
-`image: '/photos/cover-portrait.jpg'`), the website automatically displays
-your real photograph inside the animated paper print frame—no component edits needed.
+Add a project screenshot here and update `image: '/photos/...'` inside `src/data/projects.js`.

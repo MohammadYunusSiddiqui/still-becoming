@@ -1,24 +1,43 @@
 /* ============================================================================
    src/styles/sections/hero.css
-   Kinetic Paper-Robotic Cover: chamfered main housing, live cast shadow,
-   servo-dial accent, interactive portrait frame, and optical scan sweep.
+   Lightweight Cardboard-Robotic Cover with crisp solid offset backing layer.
    ============================================================================ */
 
 .cover-hero {
-  padding-block: clamp(1.2rem, 2.8vw, 2.2rem) clamp(2rem, 4vw, 3.2rem);
+  padding-block: clamp(1.3rem, 3vw, 2.4rem) clamp(2.25rem, 4.5vw, 3.5rem);
   position: relative;
 }
 
 .cover-shell {
   position: relative;
-  filter: drop-shadow(var(--sx, 0px) var(--sy, 18px) 26px rgba(20, 18, 15, 0.24));
-  transition: filter 160ms linear;
+}
+
+/* Solid offset corrugated kraft backing sheet — zero GPU repaint cost! */
+.cover-shell__backing {
+  position: absolute;
+  inset: 0;
+  transform: translate(10px, 10px);
+  background-color: var(--paper-kraft-deep);
+  border: 1px solid rgba(23, 22, 20, 0.3);
+  clip-path: polygon(
+    0 var(--chamfer-lg),
+    var(--chamfer-lg) 0,
+    calc(100% - var(--chamfer-md)) 0,
+    100% var(--chamfer-md),
+    100% calc(100% - var(--chamfer-lg)),
+    calc(100% - var(--chamfer-lg)) 100%,
+    var(--chamfer-md) 100%,
+    0 calc(100% - var(--chamfer-md))
+  );
+  z-index: 0;
+  pointer-events: none;
 }
 
 .cover-frame {
   position: relative;
+  z-index: 1;
   background-color: var(--paper-vellum);
-  border: 1px solid var(--rule-ink-strong);
+  border: 1.5px solid var(--ink-primary);
   clip-path: polygon(
     0 var(--chamfer-lg),
     var(--chamfer-lg) 0,
@@ -33,30 +52,13 @@
   overflow: hidden;
 }
 
-/* Dynamic lamp glare gliding across the cover plate */
-.cover-frame::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  background: radial-gradient(
-    420px circle at var(--lx, 55%) var(--ly, 35%),
-    rgba(255, 240, 210, calc(var(--la, 0.22) * 0.65)) 0%,
-    rgba(196, 75, 42, calc(var(--la, 0.22) * 0.14)) 42%,
-    transparent 74%
-  );
-  mix-blend-mode: soft-light;
-}
-
-/* Subtle top copper-to-teal robotic edge bar */
 .cover-frame::after {
   content: '';
   position: absolute;
   top: 0;
   left: var(--chamfer-lg);
   right: var(--chamfer-md);
-  height: 3px;
+  height: 4px;
   background: linear-gradient(
     90deg,
     var(--accent-terracotta) 0%,
@@ -76,7 +78,7 @@
   gap: 0.65rem 1.5rem;
   padding-bottom: 0.85rem;
   margin-bottom: clamp(1.25rem, 2.8vw, 2rem);
-  border-bottom: 1px solid var(--rule-ink);
+  border-bottom: 1.5px solid var(--rule-ink);
 }
 
 .cover-masthead__label {
@@ -85,6 +87,7 @@
   gap: 0.55rem;
   font-family: var(--font-mono);
   font-size: 0.69rem;
+  font-weight: 500;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--ink-secondary);
@@ -93,6 +96,7 @@
 .cover-masthead__meta {
   font-family: var(--font-mono);
   font-size: 0.66rem;
+  font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-teal);
@@ -144,7 +148,6 @@
 
 .cover-title__line--italic .cover-title__inner {
   font-style: italic;
-  color: var(--ink-primary);
 }
 
 .cover-title__accent-dot {
@@ -171,8 +174,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.85rem 1.35rem;
-  margin-top: 0.25rem;
+  gap: 0.95rem 1.4rem;
+  margin-top: 0.3rem;
 }
 
 .cover-visual {
@@ -183,7 +186,7 @@
 }
 
 .cover-visual__note {
-  margin-top: 0.72rem;
+  margin-top: 0.85rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -202,9 +205,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: clamp(1.3rem, 2.5vw, 1.9rem);
+  margin-top: clamp(1.35rem, 2.5vw, 1.9rem);
   padding-top: 0.95rem;
-  border-top: 1px solid var(--rule-ink);
+  border-top: 1px dashed var(--rule-ink-strong);
 }
 
 .cover-index-summary {
@@ -218,21 +221,19 @@
 .cover-scroll-cue {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
+  font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-terracotta);
+  transition: color var(--t-fast) ease, transform var(--t-fast) ease;
 }
 
-.cover-scroll-cue svg {
-  animation: cueBob 2s var(--ease-mech) infinite;
-}
-
-@keyframes cueBob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
+.cover-scroll-cue:hover {
+  color: var(--accent-teal);
+  transform: translateY(2px);
 }
 
 @media (min-width: 900px) {

@@ -1,17 +1,20 @@
 ---
-// Chamfered Paper-Robotic sheet wrapped in .plate-shadow.light-react so the
-// pointer/tap light casts real opposite-direction shadows and specular glow.
+// Lightweight tactile cardboard-paper sheet with solid offset print backing,
+// machined corner ticks, and configurable per-section scroll animation (`anim`).
 const {
-  variant = 'vellum', // 'vellum' | 'canvas' | 'kraft' | 'blank'
-  tilt = null,        // 'left' | 'right' | null (drives scroll entry slide direction)
+  variant = 'vellum', // 'vellum' | 'canvas' | 'kraft' | 'dark' | 'blank'
+  tilt = null,        // 'left' | 'right' | null
   tape = false,
   interactive = false,
-  unitLabel = null,   // optional machined telemetry header e.g. 'MODULE // 01'
+  unitLabel = null,
   led = null,         // 'live' | 'copper' | null
   className = '',
   reveal = true,
+  anim = null,        // 'unfold' | 'slide-left' | 'slide-right' | 'flip-up' | 'zoom' | 'pop'
   reticle = false,
 } = Astro.props;
+
+const chosenAnim = anim || (tilt === 'left' ? 'slide-left' : tilt === 'right' ? 'slide-right' : 'unfold');
 
 const sheetClasses = [
   'paper-sheet',
@@ -24,10 +27,10 @@ const sheetClasses = [
 ---
 
 <div
-  class={`plate-shadow light-react ${reticle ? 'reticle-box' : ''}`}
-  data-paper-reveal={reveal ? '' : undefined}
-  data-tilt={tilt || undefined}
+  class={`card-stack ${variant === 'blank' ? 'card-stack--blank' : ''} ${interactive ? 'card-stack--interactive' : ''} ${reticle ? 'reticle-box' : ''}`}
+  data-anim={reveal ? chosenAnim : undefined}
 >
+  {variant !== 'blank' && <span class="card-stack__backing" aria-hidden="true"></span>}
   {tape && <span class={`tape-strip ${tilt === 'right' ? 'tape-strip--tilt-right' : ''}`} aria-hidden="true"></span>}
   {reticle && (
     <>
@@ -44,7 +47,7 @@ const sheetClasses = [
           <span class={`rivet-dot ${led === 'live' ? 'rivet-dot--live' : led === 'copper' ? 'rivet-dot--copper' : ''}`}></span>
           <span>{unitLabel}</span>
         </span>
-        <span class="rivet-dot"></span>
+        <span class="rivet-code" aria-hidden="true">////</span>
       </div>
     )}
     <slot />
