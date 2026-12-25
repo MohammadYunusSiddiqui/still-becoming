@@ -1,49 +1,68 @@
 ---
 // ============================================================================
 // src/layouts/StoryLayout.astro
-// Lightweight HTML shell: SEO metadata, Google Fonts, modular CSS, and
-// native cursor with crisp GPU-friendly animations (zero heavy blend layers).
+// High-contrast editorial shell: Space Grotesk + Newsreader + JetBrains Mono,
+// numeric 000->100 preloader curtain, right-edge progress rail, and sound UI.
 // ============================================================================
 
 import '../styles/tokens.css';
 import '../styles/global.css';
-import '../styles/paper.css';
-import '../styles/sections/nav.css';
-import '../styles/sections/hero.css';
-import '../styles/sections/person.css';
-import '../styles/sections/journey.css';
-import '../styles/sections/creation.css';
-import '../styles/sections/future.css';
-import '../styles/sections/footer.css';
+import '../styles/editorial.css';
 
 const { title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-sound="off">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#E6DEC9" />
+    <meta name="theme-color" content="#0D0E10" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23E6DEC9'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23171614' stroke-width='2' stroke-opacity='0.35'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='500' fill='%23171614'%3EY%3C/text%3E%3Ccircle cx='48' cy='46' r='4.5' fill='%23C44B2A'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230D0E10'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23F4F1EA'%3EY.%3C/text%3E%3Ccircle cx='48' cy='46' r='5' fill='%23D4532F'/%3E%3C/svg%3E"
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <a href="#main-story" class="skip-link">Skip to story</a>
-    <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
+
+    <!-- Numeric 000 -> 100 Preloader Curtain -->
+    <div class="preloader" data-preloader aria-hidden="true">
+      <div class="preloader__top">
+        <span>( YUNUS SIDDIQUE )</span>
+        <span>EDITION // 01</span>
+      </div>
+      <div class="preloader__center">
+        <p class="preloader__title">STILL <em>becoming.</em></p>
+      </div>
+      <div class="preloader__bottom">
+        <div class="preloader__row">
+          <span class="preloader__counter" data-preloader-counter>000</span>
+          <span class="preloader__meta">Loading story &amp; audio engine</span>
+        </div>
+        <div class="preloader__bar">
+          <div class="preloader__bar-fill" data-preloader-bar></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Right-Edge Scroll Progress Rail -->
+    <div class="edge-progress" aria-hidden="true">
+      <div class="edge-progress__fill" data-edge-progress></div>
+    </div>
+
     <slot />
+
     <script>
       import '../scripts/main.js';
     </script>

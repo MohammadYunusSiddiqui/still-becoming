@@ -1,75 +1,84 @@
 ---
-// Lightweight sticky paper-workshop navigation with interactive hover symbols.
+// Minimal corner navigation + Sound ON/OFF equalizer pill + fullscreen menu
+// overlay + floating bottom glass pill dock (inspired by all 3 references).
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 ---
 
-<header class="story-nav" data-story-nav>
-  <div class="container story-nav__inner">
-    <a href="#cover" class="story-nav__brand hover-symbol" aria-label={`${PROFILE.fullName} — Back to cover`}>
-      <span class="story-nav__dot" aria-hidden="true"></span>
-      <span data-hover-decode={PROFILE.fullName}>{PROFILE.fullName}</span>
-    </a>
+<header class="min-nav" data-story-nav>
+  <a href="#cover" class="min-nav__brand" aria-label={`${PROFILE.fullName} — Back to top`}>
+    <span class="min-nav__dot" aria-hidden="true"></span>
+    <span>YS.</span>
+  </a>
 
-    <nav aria-label="Story chapters">
-      <ul class="story-nav__links">
-        {CHAPTERS.map((chapter) => (
-          <li>
-            <a class="story-nav__link" href={`#${chapter.id}`} data-nav-link={chapter.id}>
-              <span class="nav-num">[{chapter.number}]</span>
-              <span class="nav-text">{chapter.navLabel}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+  <div class="min-nav__controls">
+    <button
+      type="button"
+      class="sound-pill"
+      data-sound-toggle
+      aria-pressed="false"
+      aria-label="Toggle subtle interface sound effects"
+    >
+      <span class="eq-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span data-sound-label>Sound Off</span>
+    </button>
 
-    <div class="story-nav__actions">
-      <a href="#contact" class="story-nav__contact">
-        <span>Contact</span>
-        <span class="btn-sym" aria-hidden="true">↗</span>
-      </a>
-      <button
-        type="button"
-        class="story-nav__toggle"
-        aria-expanded="false"
-        aria-controls="story-drawer"
-        data-drawer-open
-      >
-        Index ☰
-      </button>
-    </div>
+    <button
+      type="button"
+      class="menu-trigger"
+      aria-expanded="false"
+      aria-controls="menu-overlay"
+      data-drawer-open
+    >
+      MENU ::
+    </button>
   </div>
 </header>
 
-<!-- Mobile Index Drawer -->
-<div class="story-drawer" id="story-drawer" data-drawer aria-hidden="true">
-  <div class="story-drawer__backdrop" data-drawer-close></div>
-  <aside class="story-drawer__panel" role="dialog" aria-modal="true" aria-label="Chapter index">
-    <div>
-      <div class="story-drawer__top">
-        <span class="stamp stamp--teal">SYS // 04 CHAPTERS</span>
-        <button type="button" class="story-nav__toggle" data-drawer-close aria-label="Close chapter menu">
-          Close ×
-        </button>
-      </div>
-      <ul class="story-drawer__list">
-        {CHAPTERS.map((chapter) => (
-          <li class="story-drawer__item">
-            <a href={`#${chapter.id}`} data-drawer-link>
-              {chapter.title}
-              <span>CH.{chapter.number} →</span>
-            </a>
-          </li>
-        ))}
-        <li class="story-drawer__item">
-          <a href="#contact" data-drawer-link>
-            Contact
-            <span>NOTE →</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-    <p class="story-drawer__foot">“{PROFILE.subtitle}”</p>
-  </aside>
+<!-- Fullscreen Editorial Menu Overlay -->
+<div class="menu-overlay" id="menu-overlay" data-drawer aria-hidden="true" role="dialog" aria-modal="true" aria-label="Story navigation">
+  <div class="menu-overlay__top">
+    <span class="meta-tag meta-tag--accent">( {PROFILE.fullName} )</span>
+    <button type="button" class="menu-overlay__close" data-drawer-close>
+      Close ×
+    </button>
+  </div>
+
+  <ul class="menu-overlay__links">
+    {CHAPTERS.map((chapter) => (
+      <li>
+        <a href={`#${chapter.id}`} data-drawer-link>
+          <span>CH.{chapter.number}</span>
+          {chapter.title}
+        </a>
+      </li>
+    ))}
+    <li>
+      <a href="#contact" data-drawer-link>
+        <span>NOTE</span>
+        Contact
+      </a>
+    </li>
+  </ul>
+
+  <div class="menu-overlay__foot">
+    <span>{PROFILE.educationLocation}</span>
+    <span>{PROFILE.education.period} · Diploma CSE</span>
+  </div>
 </div>
+
+<!-- Floating Bottom Glass Pill Dock (Hailee-inspired) -->
+<nav class="bottom-dock" aria-label="Quick chapter dock">
+  {CHAPTERS.map((chapter) => (
+    <a href={`#${chapter.id}`} data-nav-link={chapter.id}>
+      <span>{chapter.number}</span>
+      <span class="bottom-dock__label">{chapter.navLabel}</span>
+    </a>
+  ))}
+  <a href="#contact" data-nav-link="contact">
+    <span>↗</span>
+    <span class="bottom-dock__label">Say Hi</span>
+  </a>
+</nav>

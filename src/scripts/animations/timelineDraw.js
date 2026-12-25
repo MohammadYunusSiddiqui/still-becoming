@@ -1,18 +1,17 @@
 // ============================================================================
 // src/scripts/animations/timelineDraw.js
-// Scrubbed ink & robotic servo animations synced directly to scroll position:
-// 1. Top terracotta reading-progress bookmark line
-// 2. Chapter 02 vertical spine drawing downward
-// 3. Glowing servo carriage node tracking exact scroll travel along the spine
+// Right-edge scroll progress rail + warm chapter chime trigger on scroll.
 // ============================================================================
 
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { sound } from '../soundEngine.js';
 
 export function initTimelineDraw() {
-  const progressBar = document.querySelector('[data-reading-progress]');
-  if (progressBar) {
-    gsap.to(progressBar, {
-      scaleX: 1,
+  const edgeFill = document.querySelector('[data-edge-progress]');
+  if (edgeFill) {
+    gsap.to(edgeFill, {
+      scaleY: 1,
       ease: 'none',
       scrollTrigger: {
         trigger: document.body,
@@ -23,43 +22,13 @@ export function initTimelineDraw() {
     });
   }
 
-  const timeline = document.querySelector('[data-timeline]');
-  const spine = document.querySelector('[data-timeline-spine]');
-  const carriage = document.querySelector('[data-timeline-carriage]');
-
-  if (timeline && spine) {
-    gsap.fromTo(
-      spine,
-      { scaleY: 0 },
-      {
-        scaleY: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: timeline,
-          start: 'top 74%',
-          end: 'bottom 66%',
-          scrub: 0.35,
-        },
-      }
-    );
-  }
-
-  if (timeline && carriage) {
-    gsap.fromTo(
-      carriage,
-      { y: 0, rotate: 45 },
-      {
-        y: () => Math.max(0, timeline.offsetHeight - 36),
-        rotate: 405, // full mechanical spin while descending the timeline
-        ease: 'none',
-        scrollTrigger: {
-          trigger: timeline,
-          start: 'top 74%',
-          end: 'bottom 66%',
-          scrub: 0.35,
-          invalidateOnRefresh: true,
-        },
-      }
-    );
-  }
+  // Trigger a gentle harmonic sound chime when entering a new chapter band
+  document.querySelectorAll('[data-ch-index]').forEach((section) => {
+    const idx = Number(section.dataset.chIndex) || 0;
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top 55%',
+      onEnter: () => sound.chapterChime(idx),
+    });
+  });
 }

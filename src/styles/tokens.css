@@ -1,74 +1,75 @@
 /* ============================================================================
    src/styles/tokens.css
-   STILL BECOMING — Rich Lightweight Cardboard & Blueprint Atelier Tokens.
-   Pure CSS depth (zero drop-shadow repaints, zero heavy blend overlays).
+   STILL BECOMING — Editorial Contrast Edition
+   Inspired by the common craft across our 3 reference sites:
+   - Stark dark-obsidian (#0D0E10) <-> warm uncoated paper (#F2EDE3) inversion
+   - Bold tight neo-grotesk display (Space Grotesk) + editorial italic serif
+     (Newsreader) + bracketed mono metadata (JetBrains Mono)
+   - Restrained single signature accent: warm copper (#D4532F)
+   - 100% lightweight native cursor & GPU-only motion
    ============================================================================ */
 
 :root {
-  /* Richer Tactile Cardboard / Kraft Surfaces */
-  --paper-canvas: #e6dec9;       /* Warm corrugated-kraft parchment */
-  --paper-vellum: #faf7f0;       /* Crisp uncoated cream sheet */
-  --paper-kraft: #dad0ba;        /* Deeper cardboard workshop band */
-  --paper-kraft-deep: #cec0a5;   /* Backing stack offset card */
-  --paper-tint: #efe8d8;         /* Highlight wash */
-  --paper-steel: #1c1f22;        /* Anodized charcoal feature plates */
-  --paper-cover-dark: #141618;   /* Deep back cover */
+  /* Inverted High-Contrast Surfaces */
+  --surface-obsidian: #0d0e10;    /* Deep editorial black */
+  --surface-charcoal: #15171a;    /* Elevated dark panel */
+  --surface-charcoal-2: #1c1f24;  /* Dark card / dock */
+  --surface-paper: #f2ede3;       /* Warm uncoated stark paper */
+  --surface-white: #fbfaf7;       /* Crisp floating card surface */
+  --surface-kraft: #e6dfd1;       /* Secondary warm paper band */
 
-  /* Ink & Contrast */
-  --ink-primary: #171614;        /* Deep drafting ink */
-  --ink-secondary: #433e37;      /* Rich graphite body ink */
-  --ink-muted: #675f55;          /* Technical callout ink */
-  --ink-on-dark: #f5f0e6;        /* Warm ivory on dark plates */
-  --ink-on-dark-muted: #afa89c;
+  /* Ink Tokens */
+  --ink-dark: #101113;            /* High contrast on paper */
+  --ink-dark-muted: #524d46;      /* Graphite secondary copy on paper */
+  --ink-dark-subtle: #746d63;     /* Metadata labels on paper */
 
-  /* Bold Graphic Accents */
-  --accent-terracotta: #c44b2a;  /* Copper signal beacon */
-  --accent-terracotta-soft: rgba(196, 75, 42, 0.12);
-  --accent-teal: #1b6a70;        /* Blueprint teal */
-  --accent-teal-soft: rgba(27, 106, 112, 0.12);
-  --accent-sage: #2f5e44;        /* Live indicator green */
-  --accent-sage-soft: rgba(47, 94, 68, 0.13);
-  --accent-brass: #b08746;       /* Machined rivet brass */
+  --ink-light: #f4f1ea;           /* Crisp ivory on obsidian */
+  --ink-light-muted: #a39e95;     /* Secondary copy on obsidian */
+  --ink-light-subtle: #706c65;    /* Quiet technical labels on obsidian */
 
-  /* Hairlines & Rules */
-  --rule-ink: rgba(23, 22, 20, 0.18);
-  --rule-ink-strong: rgba(23, 22, 20, 0.38);
-  --rule-dashed: rgba(23, 22, 20, 0.32);
-  --rule-on-dark: rgba(245, 240, 230, 0.2);
+  /* Single Restrained Accent */
+  --accent: #d4532f;              /* Warm copper signal */
+  --accent-soft: rgba(212, 83, 47, 0.14);
+  --accent-live: #48b272;         /* Quiet live indicator */
+  --accent-live-soft: rgba(72, 178, 114, 0.15);
 
-  /* Typography */
+  /* Rules / Hairlines */
+  --rule-dark: rgba(16, 17, 19, 0.14);
+  --rule-dark-strong: rgba(16, 17, 19, 0.28);
+  --rule-light: rgba(244, 241, 234, 0.14);
+  --rule-light-strong: rgba(244, 241, 234, 0.28);
+
+  /* Three-Voice Editorial Typography */
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Fluid Type Scale */
-  --text-xs: 0.74rem;
+  --text-xs: 0.72rem;
   --text-sm: 0.875rem;
-  --text-base: clamp(0.99rem, 0.95rem + 0.18vw, 1.07rem);
+  --text-base: clamp(0.98rem, 0.94rem + 0.18vw, 1.07rem);
   --text-lg: clamp(1.125rem, 1.04rem + 0.35vw, 1.32rem);
-  --text-xl: clamp(1.4rem, 1.2rem + 0.75vw, 1.9rem);
-  --text-2xl: clamp(1.95rem, 1.5rem + 1.7vw, 3.05rem);
-  --text-display: clamp(2.85rem, 1.8rem + 4.9vw, 5.55rem);
+  --text-xl: clamp(1.45rem, 1.2rem + 0.85vw, 2.05rem);
+  --text-2xl: clamp(2.1rem, 1.55rem + 2.2vw, 3.6rem);
+  --text-hero: clamp(3rem, 1.6rem + 6.4vw, 6.75rem);
 
-  /* Layout & Spacing */
-  --container-max: 75rem;
-  --container-pad: clamp(1.15rem, 3.8vw, 2.6rem);
-  --section-space: clamp(4.5rem, 8.5vw, 8.25rem);
-  --nav-height: 4.3rem;
+  /* Layout */
+  --container-max: 80rem;
+  --container-pad: clamp(1.25rem, 4vw, 3rem);
+  --section-space: clamp(5rem, 9vw, 8.75rem);
+  --nav-height: 4.5rem;
 
-  /* Chamfer Cuts */
-  --chamfer-sm: 8px;
-  --chamfer-md: 15px;
-  --chamfer-lg: 22px;
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --t-fast: 200ms;
+  --t-base: 380ms;
 
-  /* Lightweight Easing */
-  --ease-mech: cubic-bezier(0.2, 0.9, 0.25, 1);
-  --t-fast: 180ms;
-  --t-base: 320ms;
-
-  /* Z-Layers */
-  --z-content: 2;
-  --z-nav: 40;
-  --z-progress: 48;
-  --z-drawer: 70;
+  /* Layering */
+  --z-base: 1;
+  --z-nav: 50;
+  --z-dock: 55;
+  --z-progress: 60;
+  --z-menu: 80;
+  --z-preloader: 100;
 }

@@ -132,6 +132,19 @@ export function initPaperReveals() {
     });
   });
 
+  // 5b. Shutter-left wipe on feature portrait frame
+  document.querySelectorAll('[data-anim="shutter-left"]').forEach((el) => {
+    gsap.from(el, {
+      clipPath: 'inset(0% 100% 0% 0%)',
+      scale: 0.96,
+      opacity: 0,
+      duration: MOTION.duration.slow + 0.1,
+      ease: MOTION.ease,
+      clearProps: 'clipPath,transform,opacity',
+      scrollTrigger: triggerFor(el),
+    });
+  });
+
   // 6. Staggered wave on child items (traits, philosophy rows, future pillars)
   document.querySelectorAll('[data-anim="wave-group"]').forEach((group) => {
     const items = group.children;

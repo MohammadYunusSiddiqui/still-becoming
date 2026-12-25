@@ -1,77 +1,82 @@
 // ============================================================================
 // src/scripts/animations/hero.js
-// Mechanical cover boot sequence — corner L-brackets clamp inward, masked
-// serif headline rises smoothly, and the real studio portrait snaps into view.
+// Split-screen hero reveal + kinetic scroll-linked headline scatter & zoom.
 // ============================================================================
 
 import gsap from 'gsap';
 import { MOTION } from './config.js';
 
 export function initHeroAnimation() {
-  const heroCard = document.querySelector('[data-hero-card]');
-  if (!heroCard) return;
+  const hero = document.getElementById('cover');
+  if (!hero) return;
 
-  const titleLines = heroCard.querySelectorAll('.cover-title__inner');
-  const items = heroCard.querySelectorAll('[data-hero-item]');
-  const photo = heroCard.querySelector('[data-hero-photo]');
-  const corners = heroCard.querySelectorAll(':scope > .reticle-corner');
+  const titleLines = hero.querySelectorAll('.split-hero__title-inner');
+  const items = hero.querySelectorAll('[data-hero-item]');
+  const img = hero.querySelector('[data-hero-img]');
 
-  const tl = gsap.timeline({
-    defaults: { ease: MOTION.ease },
-  });
-
-  if (corners.length > 0) {
-    tl.from(corners, {
-      scale: 0,
-      opacity: 0,
-      duration: 0.55,
-      ease: MOTION.easeSnap,
-      stagger: 0.06,
-      clearProps: 'transform,opacity',
-    });
-  }
+  // Immediate crisp entrance timeline
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
 
   if (titleLines.length > 0) {
-    tl.from(
-      titleLines,
-      {
-        yPercent: 112,
-        opacity: 0,
-        duration: MOTION.duration.slow,
-        stagger: 0.14,
-        clearProps: 'transform,opacity',
-      },
-      '-=0.35'
-    );
+    tl.from(titleLines, {
+      yPercent: 108,
+      duration: 0.9,
+      stagger: 0.1,
+      clearProps: 'transform,opacity',
+    });
   }
 
   if (items.length > 0) {
     tl.from(
       items,
       {
-        y: MOTION.distance.heroItemY,
+        y: 20,
         opacity: 0,
-        duration: MOTION.duration.base,
-        stagger: 0.08,
+        duration: 0.65,
+        stagger: 0.06,
         clearProps: 'transform,opacity',
       },
-      '-=0.68'
+      '-=0.65'
     );
   }
 
-  if (photo) {
-    tl.from(
-      photo,
+  if (img) {
+    gsap.fromTo(
+      img,
+      { scale: 1.1 },
       {
-        x: 34,
-        y: 22,
-        scale: 0.94,
-        opacity: 0,
-        duration: MOTION.duration.slow,
-        ease: MOTION.easeSnap,
-        clearProps: 'transform,opacity',
-      },
-      '-=0.82'
+        scale: 1,
+        duration: 1.05,
+        ease: 'expo.out',
+      }
     );
+
+    // Subtle continuous scroll-linked zoom & drift on portrait column
+    gsap.to(img, {
+      yPercent: 10,
+      scale: 1.06,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: hero,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: MOTION.scrubSmoothing,
+      },
+    });
   }
+
+  // Kinetic scattered display words drift gently apart on scroll (Nothin'-inspired!)
+  hero.querySelectorAll('[data-kinetic-x]').forEach((el) => {
+    const shift = Number(el.dataset.kineticX) || 0;
+    gsap.to(el, {
+      x: shift,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: hero,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 0.45,
+      },
+    });
+  });
 }

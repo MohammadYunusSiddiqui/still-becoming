@@ -1,16 +1,19 @@
 // ============================================================================
 // src/scripts/main.js
-// Single lightweight entry point — zero lag, native cursor, event-driven hover
-// symbol effects, and distinct GPU-only GSAP scroll animations.
+// Lightweight single entry point:
+// UI interactions + hover symbol/decode effects + Web Audio sound engine +
+// GSAP ScrollTrigger preloader, split hero & pinned works choreography.
 // ============================================================================
 
 import { initInteractions } from './interactions.js';
 import { initHoverEffects } from './hoverEffects.js';
+import { initSoundUI } from './soundEngine.js';
 import { initAnimations } from './animations/index.js';
 
 function boot() {
   initInteractions();
   initHoverEffects();
+  initSoundUI();
   initAnimations();
 }
 

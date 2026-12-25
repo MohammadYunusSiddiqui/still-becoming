@@ -1,88 +1,86 @@
 ---
-// Chapter 01 — The Person
-// Keeps ONLY the clean dusk rooftop profile (OPTIC 02) paired with a bold
-// dark-charcoal manifesto card so the spread feels balanced, tactile, and rich.
+// Chapter 01 — The Person (Inverted Deep Obsidian Band)
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
-import ChapterHeader from '../ui/ChapterHeader.astro';
-import PaperSheet from '../ui/PaperSheet.astro';
-import PhotoFrame from '../ui/PhotoFrame.astro';
 
 const ch = CHAPTERS[0];
-const photo1 = PROFILE.photos.personPrimary;
+const photo = PROFILE.photos.personPrimary;
 ---
 
-<section class="story-chapter story-chapter--person" id={ch.id} aria-labelledby="heading-person">
-  <span class="chapter-ghost-num" data-ghost-num aria-hidden="true">01</span>
+<section class="band band--dark" id={ch.id} data-ch-index="0" aria-labelledby="heading-person">
+  <span class="ghost-num" data-ghost-num aria-hidden="true">01</span>
 
   <div class="container">
-    <ChapterHeader
-      code={ch.code}
-      title={ch.title}
-      openingLine={ch.openingLine}
-      hint={ch.marginHint}
-    />
+    <header class="ch-head">
+      <div class="ch-head__row" data-anim="slide-left">
+        <span class="meta-tag meta-tag--accent" data-hover-decode={`( ${ch.code} )`}>
+          {`( ${ch.code} )`}
+        </span>
+        <span class="meta-tag">{`{ ${ch.marginHint} }`}</span>
+      </div>
+      <h2 class="ch-head__title" data-anim="curtain">
+        The <em>Person</em>
+      </h2>
+      <p class="ch-head__opening" data-anim="slide-left">{ch.openingLine}</p>
+      <div class="ch-head__rule" data-ink-line aria-hidden="true"></div>
+    </header>
 
-    <div class="person-grid">
-      <aside class="person-ledger" aria-label="Personal index card">
-        <PaperSheet variant="vellum" tape={true} reticle={true} unitLabel="ID // YUNUS SIDDIQUE" led="live" anim="unfold">
-          <p class="person-ledger__title" data-hover-decode="PERSONAL INDEX CARD">Personal Index Card</p>
-          <dl class="person-ledger__list">
-            <div class="person-ledger__row">
-              <dt>Name</dt>
-              <dd>{PROFILE.fullName}</dd>
-            </div>
-            <div class="person-ledger__row">
-              <dt>Field</dt>
-              <dd>{PROFILE.primaryField}</dd>
-            </div>
-            <div class="person-ledger__row">
-              <dt>Education Location</dt>
-              <dd>{PROFILE.educationLocation}</dd>
-            </div>
-            <div class="person-ledger__row">
-              <dt>Current Location</dt>
-              <dd class={!PROFILE.currentLocation ? 'is-editable' : ''}>
-                {PROFILE.currentLocation ?? 'Confirm in src/data/profile.js'}
-              </dd>
-            </div>
-            <div class="person-ledger__row">
-              <dt>Languages</dt>
-              <dd>Hindi &amp; English</dd>
-            </div>
-            <div class="person-ledger__row">
-              <dt>Availability</dt>
-              <dd class={!PROFILE.freelanceAvailability ? 'is-editable' : ''}>
-                {PROFILE.freelanceAvailability ?? 'Editable — freelance status pending'}
-              </dd>
-            </div>
-          </dl>
-        </PaperSheet>
+    <div class="person-split">
+      <aside class="person-card" data-anim="unfold" aria-label="Personal index card">
+        <span class="meta-tag meta-tag--accent">{`{ ID // PROFILE }`}</span>
+        <dl>
+          <div class="person-card__row">
+            <dt>Name</dt>
+            <dd>{PROFILE.fullName}</dd>
+          </div>
+          <div class="person-card__row">
+            <dt>Primary Field</dt>
+            <dd>{PROFILE.primaryField}</dd>
+          </div>
+          <div class="person-card__row">
+            <dt>Education Location</dt>
+            <dd>{PROFILE.educationLocation}</dd>
+          </div>
+          <div class="person-card__row">
+            <dt>Current Location</dt>
+            <dd class={!PROFILE.currentLocation ? 'is-editable' : ''}>
+              {PROFILE.currentLocation ?? 'Editable in src/data/profile.js'}
+            </dd>
+          </div>
+          <div class="person-card__row">
+            <dt>Languages</dt>
+            <dd>Hindi &amp; English</dd>
+          </div>
+          <div class="person-card__row">
+            <dt>Availability</dt>
+            <dd class={!PROFILE.freelanceAvailability ? 'is-editable' : ''}>
+              {PROFILE.freelanceAvailability ?? 'Freelance status pending'}
+            </dd>
+          </div>
+        </dl>
       </aside>
 
-      <div class="person-narrative">
-        <p class="person-lead" id="heading-person" data-anim="slide-left">
+      <div class="person-story">
+        <p class="person-story__lead" id="heading-person" data-anim="slide-left">
           {PROFILE.personStory.lead}
         </p>
 
-        <div class="person-paragraphs">
-          {PROFILE.personStory.paragraphs.map((paragraph) => (
-            <p data-anim="slide-left">{paragraph}</p>
-          ))}
-        </div>
+        {PROFILE.personStory.paragraphs.map((p) => (
+          <p data-anim="slide-left">{p}</p>
+        ))}
 
-        <blockquote class="person-quote" data-anim="curtain">
+        <blockquote class="person-story__quote" data-anim="curtain">
           “{PROFILE.personStory.pullQuote}”
         </blockquote>
 
-        <p data-anim="slide-left">
-          <span class="margin-note">{PROFILE.personStory.marginNote}</span>
+        <p class="meta-tag meta-tag--accent" data-anim="slide-left">
+          // {PROFILE.personStory.marginNote}
         </p>
 
         <ul class="person-traits" aria-label="Personal values" data-anim="wave-group">
           {PROFILE.personStory.traits.map((trait) => (
-            <li data-hover-symbol>
-              <span class="trait-sym" aria-hidden="true">+</span>
+            <li>
+              <span aria-hidden="true">+</span>
               <span>{trait}</span>
             </li>
           ))}
@@ -90,49 +88,31 @@ const photo1 = PROFILE.photos.personPrimary;
       </div>
     </div>
 
-    <!-- Balanced Single-Portrait Spread: Dusk Profile + Bold Ink Manifesto Card -->
-    <div class="person-showcase">
-      <div class="person-showcase__photo">
-        <PhotoFrame
-          src={photo1.src}
-          alt={photo1.alt}
-          caption={photo1.caption}
-          indexLabel="PLATE 02"
-          slotLabel={photo1.slotLabel}
-          title="Dusk Rooftop Profile"
-          hint={photo1.hint}
-          aspect={photo1.aspect}
-          tape={true}
-          parallax={true}
-          anim="shutter-left"
+    <div class="person-feature">
+      <figure class="person-feature__frame" data-anim="shutter-left">
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          loading="eager"
+          decoding="async"
+          data-parallax-img
         />
-      </div>
+      </figure>
 
-      <div class="person-manifesto" data-anim="flip-up">
-        <div class="manifesto-head">
-          <span class="stamp stamp--on-dark" data-hover-decode="NOTE // REAL MINDSET">NOTE // REAL MINDSET</span>
-          <span class="manifesto-index" aria-hidden="true">[01 / 04]</span>
-        </div>
-        <h3 class="manifesto-title">
+      <div class="person-feature__manifesto" data-anim="flip-up">
+        <span class="meta-tag meta-tag--accent" data-hover-decode="( REAL MINDSET )">( REAL MINDSET )</span>
+        <h3>
           Building slowly beats <em>pretending fast.</em>
         </h3>
-        <p class="manifesto-body">
+        <p>
           Using AI taught me what is possible. Now I am putting in the real hours—tracing logic by hand, fixing my own bugs, and learning every piece deeply enough to build without crutches.
         </p>
-        <div class="manifesto-footer">
-          <div class="manifesto-stat">
-            <span class="manifesto-stat__k">DEGREE</span>
-            <span class="manifesto-stat__v">Diploma CSE · 2021–2026</span>
-          </div>
-          <div class="manifesto-stat">
-            <span class="manifesto-stat__k">FOCUS</span>
-            <span class="manifesto-stat__v">Practical JavaScript</span>
-          </div>
+        <div class="work-card__actions">
+          <a href="#journey" class="btn-ed btn-ed--dark">
+            <span data-hover-decode="READ CHAPTER 02">Read Chapter 02</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
-        <a href="#journey" class="manifesto-link">
-          <span data-hover-decode="READ CHAPTER 02">Read Chapter 02</span>
-          <span aria-hidden="true">→</span>
-        </a>
       </div>
     </div>
   </div>

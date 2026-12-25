@@ -1,139 +1,115 @@
 ---
-// Chapter 04 — The Future & Perforated Contact Slip
+// Chapter 04 — The Future & Contact (Inverted Warm Paper Band)
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
-import ChapterHeader from '../ui/ChapterHeader.astro';
-import PaperSheet from '../ui/PaperSheet.astro';
-import StatusStamp from '../ui/StatusStamp.astro';
 
 const ch = CHAPTERS[3];
 const contact = PROFILE.contact;
 ---
 
-<section class="story-chapter story-chapter--kraft" id={ch.id} aria-label="Chapter 04 — The Future">
-  <span class="chapter-ghost-num" data-ghost-num aria-hidden="true">04</span>
+<section class="band band--paper" id={ch.id} data-ch-index="3" aria-label="Chapter 04 — The Future">
+  <span class="ghost-num" data-ghost-num aria-hidden="true">04</span>
 
   <div class="container">
-    <ChapterHeader
-      code={ch.code}
-      title={ch.title}
-      openingLine={ch.openingLine}
-      hint={ch.marginHint}
-    />
+    <header class="ch-head">
+      <div class="ch-head__row" data-anim="slide-left">
+        <span class="meta-tag meta-tag--accent" data-hover-decode={`( ${ch.code} )`}>
+          {`( ${ch.code} )`}
+        </span>
+        <span class="meta-tag">{`{ ${ch.marginHint} }`}</span>
+      </div>
+      <h2 class="ch-head__title" data-anim="curtain">
+        The <em>Future</em>
+      </h2>
+      <p class="ch-head__opening" data-anim="slide-left">{ch.openingLine}</p>
+      <div class="ch-head__rule" data-ink-line aria-hidden="true"></div>
+    </header>
 
-    <div class="future-lead-wrap">
-      <p class="future-lead" data-anim="curtain">{PROFILE.futureDirection.lead}</p>
+    <div style="display:grid;gap:1rem;max-width:60ch;">
+      <p style="font-family:var(--font-display);font-size:clamp(1.35rem,1.1rem + 0.8vw,1.9rem);font-weight:500;letter-spacing:-0.025em;color:var(--ink-dark);line-height:1.3;" data-anim="curtain">
+        {PROFILE.futureDirection.lead}
+      </p>
       <p data-anim="slide-left">{PROFILE.futureDirection.body}</p>
     </div>
 
-    <div class="future-pillars" aria-label="Future direction goals" data-anim="wave-group">
+    <div class="future-pillars" data-anim="wave-group">
       {PROFILE.futureDirection.pillars.map((pillar) => (
         <div class="future-pillar">
-          <span class="future-pillar__index" data-hover-decode={`DIR.${pillar.index}`}>DIR.{pillar.index}</span>
-          <h3 class="future-pillar__title hover-title">{pillar.title}</h3>
-          <p class="future-pillar__detail">{pillar.detail}</p>
-          <span class="future-pillar__sym" aria-hidden="true">↗</span>
+          <span class="future-pillar__idx">{`{ ${pillar.index} }`}</span>
+          <h3>{pillar.title}</h3>
+          <p>{pillar.detail}</p>
         </div>
       ))}
     </div>
 
-    <div class="future-closing-grid" id="contact">
-      <div class="future-statement" data-anim="slide-left">
-        <StatusStamp label="CLOSING NOTE" tone="accent" />
+    <div class="contact-grid" id="contact">
+      <div class="contact-quote" data-anim="slide-left">
+        <span class="pill pill--accent">( CLOSING NOTE )</span>
         <blockquote>“{PROFILE.futureDirection.closingStatement}”</blockquote>
-        <span class="margin-note">{PROFILE.futureDirection.marginNote}</span>
+        <p class="meta-tag meta-tag--accent">// {PROFILE.futureDirection.marginNote}</p>
       </div>
 
-      <PaperSheet
-        variant="vellum"
-        tape={true}
-        reticle={true}
-        anim="flip-up"
-        unitLabel="COMMS // OPEN CHANNEL"
-        led="live"
-        className="contact-slip"
-      >
-        <div class="contact-slip__head">
-          <h3 class="contact-slip__title hover-title">{contact.heading}</h3>
-          <StatusStamp label="CONTACT SLIP" tone="quiet" />
+      <div class="contact-card" data-anim="flip-up">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+          <h3>{contact.heading}</h3>
+          <span class="pill pill--live">OPEN</span>
         </div>
         <p>{contact.subtext}</p>
 
-        <dl class="contact-list">
-          <div class="contact-list__row">
+        <dl>
+          <div class="contact-card__row">
             <dt>GitHub</dt>
             <dd>
-              <a
-                href={contact.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-ink"
-              >
-                <span class="link-sym" aria-hidden="true">//</span>
-                <span>{contact.githubLabel}</span>
+              <a href={contact.githubUrl} target="_blank" rel="noopener noreferrer" style="border-bottom:1px solid var(--accent);color:var(--ink-light);">
+                {contact.githubLabel} ↗
               </a>
             </dd>
           </div>
-
-          <div class="contact-list__row">
+          <div class="contact-card__row">
             <dt>Email</dt>
             <dd class={!contact.email ? 'is-placeholder' : ''}>
               {contact.email ? (
                 <>
-                  <a href={`mailto:${contact.email}`} class="link-ink">{contact.email}</a>
-                  <button
-                    type="button"
-                    class="copy-email-btn"
-                    data-copy-email={contact.email}
-                  >
-                    Copy
-                  </button>
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                  <button type="button" class="copy-email-btn" data-copy-email={contact.email}>Copy</button>
                 </>
               ) : (
-                'Customizable — add your email in src/data/profile.js'
+                'Editable — add email in src/data/profile.js'
               )}
             </dd>
           </div>
-
-          <div class="contact-list__row">
+          <div class="contact-card__row">
             <dt>Phone</dt>
             <dd class={!contact.phone ? 'is-placeholder' : ''}>
-              {contact.phone ?? 'Customizable — add contact number if desired'}
+              {contact.phone ?? 'Editable — add contact number if desired'}
             </dd>
           </div>
-
-          <div class="contact-list__row">
+          <div class="contact-card__row">
             <dt>LinkedIn</dt>
             <dd class={!contact.linkedin ? 'is-placeholder' : ''}>
               {contact.linkedin ? (
-                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" class="link-ink">
-                  View LinkedIn profile
-                </a>
+                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">View LinkedIn ↗</a>
               ) : (
-                'Customizable — add LinkedIn URL in src/data/profile.js'
+                'Editable — add LinkedIn URL in src/data/profile.js'
               )}
             </dd>
           </div>
-
-          <div class="contact-list__row">
+          <div class="contact-card__row">
             <dt>Instagram</dt>
             <dd class={!contact.instagram ? 'is-placeholder' : ''}>
               {contact.instagram ? (
-                <a href={contact.instagram} target="_blank" rel="noopener noreferrer" class="link-ink">
-                  View Instagram profile
-                </a>
+                <a href={contact.instagram} target="_blank" rel="noopener noreferrer">View Instagram ↗</a>
               ) : (
-                'Customizable — add Instagram URL in src/data/profile.js'
+                'Editable — add Instagram URL in src/data/profile.js'
               )}
             </dd>
           </div>
-
-          <div class="contact-list__row">
+          <div class="contact-card__row">
             <dt>Location</dt>
             <dd>{PROFILE.currentLocation ?? `${PROFILE.educationLocation} (educational background)`}</dd>
           </div>
         </dl>
-      </PaperSheet>
+      </div>
     </div>
   </div>
 </section>

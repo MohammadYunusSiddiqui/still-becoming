@@ -1,89 +1,67 @@
 ---
-// Opening Cardboard-Robotic Cover — "STILL BECOMING."
-// Crisp offset kraft backing, zero lag, rich print texture, and hover symbol shifts.
+// 60/40 Asymmetric Split-Screen Hero (inspired by Gianluca + Nothin').
+// Left: Stark paper editorial typography + bracketed mono tags.
+// Right: Full-bleed cleaned studio portrait of Yunus Siddique (OPTIC 01).
 import { PROFILE } from '../../data/profile.js';
-import PhotoFrame from '../ui/PhotoFrame.astro';
 
 const cover = PROFILE.photos.coverPortrait;
 ---
 
-<section class="cover-hero" id="cover" aria-label="Opening cover">
-  <div class="container">
-    <div class="cover-shell reticle-box" data-hero-card>
-      <span class="cover-shell__backing" aria-hidden="true"></span>
-      <span class="reticle-corner reticle-corner--tl" aria-hidden="true"></span>
-      <span class="reticle-corner reticle-corner--tr" aria-hidden="true"></span>
-      <span class="reticle-corner reticle-corner--bl" aria-hidden="true"></span>
-      <span class="reticle-corner reticle-corner--br" aria-hidden="true"></span>
+<section class="split-hero" id="cover" aria-label="Opening cover">
+  <div class="split-hero__left">
+    <div class="split-hero__eyebrow" data-hero-item>
+      <span class="pill pill--accent">{`{ ${PROFILE.fullName} }`}</span>
+      <span class="meta-tag">( {PROFILE.educationLocation} )</span>
+    </div>
 
-      <div class="cover-frame">
-        <div class="cover-masthead" data-hero-item>
-          <span class="cover-masthead__label">
-            <span class="rivet-dot rivet-dot--live" aria-hidden="true"></span>
-            <span data-hover-decode={PROFILE.masthead}>{PROFILE.masthead}</span>
+    <div class="split-hero__headline">
+      <h1 class="split-hero__title" data-hero-title>
+        <span class="split-hero__title-row">
+          <span class="split-hero__title-inner" data-kinetic-x="-32">STILL</span>
+        </span>
+        <span class="split-hero__title-row split-hero__title-row--serif">
+          <span class="split-hero__title-inner" data-kinetic-x="36">
+            becoming<span class="split-hero__dot">.</span>
           </span>
-          <span class="cover-masthead__meta">SYS // {PROFILE.educationLocation}</span>
-        </div>
+        </span>
+      </h1>
 
-        <div class="cover-grid">
-          <div class="cover-copy">
-            <p class="cover-kicker" data-hero-item>
-              <span class="stamp stamp--accent" data-hover-decode={`UNIT 00 // ${PROFILE.fullName.toUpperCase()}`}>
-                UNIT 00 // {PROFILE.fullName}
-              </span>
-            </p>
-            <h1 class="cover-title" data-hero-title>
-              <span class="cover-title__line">
-                <span class="cover-title__inner hover-word">STILL</span>
-              </span>
-              <span class="cover-title__line cover-title__line--italic">
-                <span class="cover-title__inner hover-word">BECOMING<span class="cover-title__accent-dot">.</span></span>
-              </span>
-            </h1>
-            <p class="cover-subtitle" data-hero-item>{PROFILE.subtitle}</p>
-            <p class="cover-intro" data-hero-item>
-              {PROFILE.roleLine}. Diploma in Computer Science Engineering ({PROFILE.education.period}) — learning deeply, debugging calmly, and building practical work from the ground up.
-            </p>
-            <div class="cover-actions" data-hero-item>
-              <a href="#person" class="btn-paper">
-                <span data-hover-decode="BEGIN CHAPTER 01">Begin Chapter 01</span>
-                <span class="btn-sym" aria-hidden="true">→</span>
-              </a>
-              <a href="#creation" class="link-ink">
-                <span class="link-sym" aria-hidden="true">//</span>
-                <span>Jump to real projects</span>
-              </a>
-            </div>
-          </div>
+      <p class="split-hero__sub" data-hero-item>{PROFILE.subtitle}</p>
+      <p class="split-hero__desc" data-hero-item>
+        {PROFILE.roleLine}. Diploma in Computer Science Engineering ({PROFILE.education.period}) — learning deeply, debugging honestly, and turning curiosity into real work.
+      </p>
 
-          <div class="cover-visual" data-hero-photo>
-            <PhotoFrame
-              src={cover.src}
-              alt={cover.alt}
-              caption={cover.caption}
-              indexLabel="PLATE 01"
-              slotLabel={cover.slotLabel}
-              title="Yunus Siddique"
-              hint={cover.hint}
-              aspect={cover.aspect}
-              tape={true}
-              parallax={true}
-            />
-            <div class="cover-visual__note">
-              <span>// STUDIO-CLEANED PORTRAIT</span>
-              <span>BURHANPUR, MP</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="cover-footer-strip" data-hero-item>
-          <span class="cover-index-summary">04 Chapters · Person · Journey · Creation · Future</span>
-          <a href="#person" class="cover-scroll-cue">
-            <span>Scroll to explore</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-        </div>
+      <div class="split-hero__actions" data-hero-item>
+        <a href="#person" class="btn-ed btn-ed--dark">
+          <span data-hover-decode="START STORY">Start Story</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#creation" class="btn-ed btn-ed--ghost">
+          <span data-hover-decode="VIEW WORKS">View Works</span>
+          <span aria-hidden="true">↓</span>
+        </a>
       </div>
+    </div>
+
+    <div class="split-hero__foot" data-hero-item>
+      <span>{`{ 04 Chapters · Person · Journey · Creation · Future }`}</span>
+      <span>Scroll Down ↓</span>
+    </div>
+  </div>
+
+  <div class="split-hero__right" data-hero-photo>
+    <img
+      src={cover.src}
+      alt={cover.alt}
+      class="split-hero__img"
+      loading="eager"
+      decoding="async"
+      data-hero-img
+    />
+    <div class="split-hero__img-scrim" aria-hidden="true"></div>
+    <div class="split-hero__caption">
+      <span>( OPTIC 01 // PORTRAIT )</span>
+      <span>2021–2026</span>
     </div>
   </div>
 </section>

@@ -1,48 +1,48 @@
 // ============================================================================
 // src/scripts/animations/index.js
-// Registers ScrollTrigger and initializes all GSAP animations cleanly across
-// desktop & mobile while still respecting prefers-reduced-motion.
+// Orchestrates Preloader -> Hero Reveal -> Paper/Dark Scroll Animations ->
+// Pinned Works Counter -> Edge Progress & Sound Triggers.
 // ============================================================================
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { runPreloader } from './preloader.js';
 import { initHeroAnimation } from './hero.js';
 import { initPaperReveals } from './paperReveal.js';
 import { initPhotoReveals } from './photoParallax.js';
 import { initTimelineDraw } from './timelineDraw.js';
-import { initKineticMotion } from './kineticMotion.js';
+import { initWorksPin } from './worksPin.js';
 
 export function initAnimations() {
   gsap.registerPlugin(ScrollTrigger);
 
   const mm = gsap.matchMedia();
 
-  // Accessibility guard for users who explicitly disabled system animations
   mm.add('(prefers-reduced-motion: reduce)', () => {
-    const progressBar = document.querySelector('[data-reading-progress]');
-    if (progressBar) progressBar.style.display = 'none';
-    const spine = document.querySelector('[data-timeline-spine]');
-    if (spine) gsap.set(spine, { scaleY: 1 });
-    const carriage = document.querySelector('[data-timeline-carriage]');
-    if (carriage) carriage.style.display = 'none';
+    const overlay = document.querySelector('[data-preloader]');
+    if (overlay) overlay.style.display = 'none';
   });
 
-  // Desktop: full kinetic choreography + parallax + ribbons + dials + servo carriage
   mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
-    initHeroAnimation();
+    runPreloader(() => {
+      initHeroAnimation();
+      ScrollTrigger.refresh();
+    });
     initPaperReveals();
     initPhotoReveals({ enableParallax: true });
     initTimelineDraw();
-    initKineticMotion();
+    initWorksPin();
   });
 
-  // Mobile/Tablet: crisp reveals + ribbons + dials + servo carriage (lightweight!)
   mm.add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', () => {
-    initHeroAnimation();
+    runPreloader(() => {
+      initHeroAnimation();
+      ScrollTrigger.refresh();
+    });
     initPaperReveals();
     initPhotoReveals({ enableParallax: false });
     initTimelineDraw();
-    initKineticMotion();
+    initWorksPin();
   });
 
   if (document.fonts && document.fonts.ready) {

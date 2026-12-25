@@ -1,15 +1,21 @@
 ---
-// Scroll-linked kinetic ticker strip adding mechanical rhythm between chapters.
-const { items = [], direction = 'left', tone = 'dark' } = Astro.props;
-const repeated = [...items, ...items, ...items, ...items];
+// Seamless infinite CSS marquee strip (Nothin'-inspired — zero JS overhead!).
+const { items = [], reverse = false, tone = 'dark' } = Astro.props;
+const loop = [...items, ...items];
 ---
 
-<div class={`kinetic-ribbon ${tone === 'accent' ? 'kinetic-ribbon--accent' : ''}`} aria-hidden="true">
-  <div class="kinetic-ribbon__track" data-kinetic-ribbon={direction}>
-    {repeated.map((item) => (
+<div class={`marquee ${tone === 'accent' ? 'marquee--accent' : ''} ${reverse ? 'marquee--reverse' : ''}`} aria-hidden="true">
+  <div class="marquee__track">
+    {loop.map((item) => (
       <>
         <span>{item}</span>
-        <span class="kinetic-ribbon__sep">✦</span>
+        <span class="marquee__glyph">✦</span>
+      </>
+    ))}
+    {loop.map((item) => (
+      <>
+        <span>{item}</span>
+        <span class="marquee__glyph">✦</span>
       </>
     ))}
   </div>

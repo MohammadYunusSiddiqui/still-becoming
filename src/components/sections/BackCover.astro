@@ -1,38 +1,30 @@
 ---
-// Dark archival back cover — footer index and return-to-cover button.
+// Monumental obsidian back cover footer.
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 ---
 
-<footer class="back-cover" aria-label="Back cover">
+<footer class="ed-footer" aria-label="Back cover">
   <div class="container">
-    <div class="back-cover__grid">
-      <div class="back-cover__brand">
-        <p class="back-cover__title">
-          STILL <em>BECOMING.</em>
-        </p>
-        <p class="back-cover__note">
-          Built honestly for {PROFILE.fullName} — with Astro, GSAP, ScrollTrigger, Vanilla JavaScript, and modular CSS. Every piece of content lives in simple editable files so this story can grow as you do.
+    <div class="ed-footer__top">
+      <div>
+        <p class="ed-footer__big">STILL <em>becoming.</em></p>
+        <p style="margin-top:0.85rem;color:var(--ink-light-muted);max-width:44ch;">
+          Built honestly for {PROFILE.fullName} — Astro, GSAP, ScrollTrigger, Vanilla JS, Web Audio API &amp; modular CSS.
         </p>
       </div>
 
-      <div class="back-cover__nav">
-        <span class="back-cover__label">Story Index</span>
-        <ul class="back-cover__links">
-          {CHAPTERS.map((chapter) => (
-            <li>
-              <a href={`#${chapter.id}`}>{chapter.number}. {chapter.title}</a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul class="ed-footer__links">
+        {CHAPTERS.map((ch) => (
+          <li><a href={`#${ch.id}`}>{`${ch.number}. ${ch.navLabel}`}</a></li>
+        ))}
+        <li><a href="#cover">↑ Top</a></li>
+      </ul>
     </div>
 
-    <div class="back-cover__bottom">
-      <span>{PROFILE.fullName} · Monograph Edition 01 · No fake claims</span>
-      <a href="#cover" class="back-to-top">
-        ↑ Back to cover
-      </a>
+    <div class="ed-footer__bottom">
+      <span>{`{ ${PROFILE.fullName} · Edition 01 · No fake claims }`}</span>
+      <span>Burhanpur, MP · 2021–2026</span>
     </div>
   </div>
 </footer>
