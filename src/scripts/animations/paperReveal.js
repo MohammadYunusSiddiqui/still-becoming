@@ -213,26 +213,78 @@ export function initPaperReveals() {
     );
   });
 
-  // 10. Scroll-illuminated word-by-word Manifesto statement (Divith-inspired!)
+  // 10. Scroll-illuminated Manifesto statement with subtle obsidian -> rust -> obsidian sweep
+  const scrubSection = document.querySelector('[data-manifesto-scrub]');
   const scrubWrap = document.querySelector('[data-scrub-words]');
-  if (scrubWrap) {
+  if (scrubSection && scrubWrap) {
     const scrubWords = scrubWrap.querySelectorAll('.scrub-word');
+
+    gsap.fromTo(
+      scrubSection,
+      { backgroundColor: '#0D0E10' },
+      {
+        keyframes: [
+          { backgroundColor: '#25130E', duration: 0.5 },
+          { backgroundColor: '#0D0E10', duration: 0.5 },
+        ],
+        ease: 'none',
+        scrollTrigger: {
+          trigger: scrubSection,
+          start: 'top 85%',
+          end: 'bottom 20%',
+          scrub: 0.4,
+        },
+      }
+    );
+
     if (scrubWords.length > 0) {
       gsap.fromTo(
         scrubWords,
-        { opacity: 0.2 },
+        { opacity: 0.16, y: 6 },
         {
           opacity: 1,
+          y: 0,
           ease: 'none',
-          stagger: 0.14,
+          stagger: 0.12,
           scrollTrigger: {
-            trigger: scrubWrap.closest('[data-manifesto-scrub]') || scrubWrap,
+            trigger: scrubSection,
             start: 'top 78%',
-            end: 'bottom 62%',
-            scrub: 0.45,
+            end: 'bottom 58%',
+            scrub: 0.4,
           },
         }
       );
     }
+
+    gsap.fromTo(
+      scrubWrap,
+      { scale: 0.96 },
+      {
+        scale: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: scrubSection,
+          start: 'top 85%',
+          end: 'center center',
+          scrub: 0.4,
+        },
+      }
+    );
   }
+
+  // 11. Monumental footer rise
+  document.querySelectorAll('[data-anim="slide-up-big"]').forEach((el) => {
+    gsap.from(el, {
+      y: 44,
+      opacity: 0,
+      duration: 0.85,
+      ease: MOTION.ease,
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 95%',
+        once: true,
+      },
+    });
+  });
 }

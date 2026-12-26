@@ -1,7 +1,7 @@
 // ============================================================================
 // src/scripts/animations/timelineDraw.js
 // 1. Thin top orange scroll progress bar (0% -> 100%, works across viewports)
-// 2. Chapter 02 vertical drawing timeline spine matching actual content height
+// 2. Chapter 02 vertical drawing timeline spine + progressive copper nodes
 // 3. Gentle warm chapter chime when entering a new band (only if Sound is On)
 // ============================================================================
 
@@ -37,25 +37,41 @@ export function initTimelineDraw({ reduced = false } = {}) {
     }
   }
 
-  // Chapter 02 vertical drawing timeline line matched cleanly to content height
+  // Chapter 02 vertical drawing timeline line + copper node lighting
   const wrap = document.querySelector('[data-journey-timeline]');
   const spine = document.querySelector('[data-journey-spine]');
-  if (wrap && spine && !reduced) {
-    gsap.fromTo(
-      spine,
-      { scaleY: 0 },
-      {
-        scaleY: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: wrap,
-          start: 'top 76%',
-          end: 'bottom 68%',
-          scrub: 0.35,
-          invalidateOnRefresh: true,
-        },
-      }
-    );
+  const nodes = document.querySelectorAll('[data-timeline-node]');
+
+  if (wrap && spine) {
+    if (reduced) {
+      gsap.set(spine, { scaleY: 1 });
+      nodes.forEach((n) => n.classList.add('is-lit'));
+    } else {
+      gsap.fromTo(
+        spine,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: wrap,
+            start: 'top 76%',
+            end: 'bottom 68%',
+            scrub: 0.3,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+
+      nodes.forEach((node) => {
+        ScrollTrigger.create({
+          trigger: node,
+          start: 'top 72%',
+          onEnter: () => node.classList.add('is-lit'),
+          onLeaveBack: () => node.classList.remove('is-lit'),
+        });
+      });
+    }
   }
 
   // Subtle harmonic sound cue when entering chapters (ignored unless Sound On)

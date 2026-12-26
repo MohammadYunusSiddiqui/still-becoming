@@ -56,4 +56,25 @@ export function initPhotoReveals({ enableParallax = true } = {}) {
       }
     }
   });
+
+  if (enableParallax) {
+    document.querySelectorAll('.person-feature__frame [data-parallax-img]').forEach((img) => {
+      const container = img.closest('.person-feature__frame') || img;
+      gsap.fromTo(
+        img,
+        { scale: 1.08, yPercent: -4 },
+        {
+          scale: 1.08,
+          yPercent: 4,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: container,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: MOTION.scrubSmoothing,
+          },
+        }
+      );
+    });
+  }
 }

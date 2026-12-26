@@ -1,35 +1,79 @@
 ---
-// Section 05 — The Future & Contact (Warm Cream Band)
-// Only renders verified, existing contact details — unavailable fields stay hidden.
+// Chapter 04 — The Future & Verified-Only Contact Card (clean 3bc0b82 Paper Band)
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 
 const ch = CHAPTERS[3];
 const contact = PROFILE.contact;
+
+const contactRows = [
+  contact.githubUrl && {
+    label: 'GitHub',
+    href: contact.githubUrl,
+    text: `${contact.githubLabel} ↗`,
+    external: true,
+    copyValue: null,
+  },
+  contact.email && {
+    label: 'Email',
+    href: `mailto:${contact.email}`,
+    text: contact.email,
+    external: false,
+    copyValue: contact.email,
+  },
+  contact.phone && {
+    label: 'Phone',
+    href: `tel:${contact.phone.replace(/\s+/g, '')}`,
+    text: contact.phone,
+    external: false,
+    copyValue: null,
+  },
+  contact.linkedin && {
+    label: 'LinkedIn',
+    href: contact.linkedin,
+    text: 'View LinkedIn ↗',
+    external: true,
+    copyValue: null,
+  },
+  contact.instagram && {
+    label: 'Instagram',
+    href: contact.instagram,
+    text: 'View Instagram ↗',
+    external: true,
+    copyValue: null,
+  },
+  {
+    label: 'Location',
+    href: null,
+    text: PROFILE.currentLocation ?? `${PROFILE.educationLocation} (educational background)`,
+    external: false,
+    copyValue: null,
+  },
+].filter(Boolean);
 ---
 
-<section class="band band--paper" id={ch.id} data-ch-index="3" aria-label="The Future">
+<section class="band band--paper" id={ch.id} data-ch-index="3" aria-label="Chapter 04 — The Future">
   <span class="ghost-num" data-ghost-num aria-hidden="true">04</span>
 
   <div class="container">
-    <div class="reg-rule reg-rule--light" aria-hidden="true">
-      <span class="reg-plus">+</span>
-      <span class="reg-line" data-ink-line></span>
-      <span class="reg-plus">+</span>
-    </div>
-
-    <header class="ch-head ch-head--offset">
-      <span class="meta-tag meta-tag--accent" data-hover-decode={`( ${ch.code} )`}>
-        {`( ${ch.code} )`}
-      </span>
+    <header class="ch-head">
+      <div class="ch-head__row" data-anim="slide-left">
+        <span class="meta-tag meta-tag--accent" data-hover-decode={`( ${ch.code} )`}>
+          {`( ${ch.code} )`}
+        </span>
+        <span class="meta-tag">{`{ ${ch.marginHint} }`}</span>
+      </div>
       <h2 class="ch-head__title" data-anim="curtain">
         The <em>Future</em>
       </h2>
       <p class="ch-head__opening" data-anim="slide-left">{ch.openingLine}</p>
+      <div class="ch-head__rule" data-ink-line aria-hidden="true"></div>
     </header>
 
     <div class="future-lead-group">
-      <p class="future-lead" data-anim="curtain">{PROFILE.futureDirection.lead}</p>
+      <p class="future-lead" data-anim="curtain">
+        {PROFILE.futureDirection.lead}
+      </p>
       <p data-anim="slide-left">{PROFILE.futureDirection.body}</p>
     </div>
 
@@ -57,63 +101,30 @@ const contact = PROFILE.contact;
         <p>{contact.subtext}</p>
 
         <dl>
-          <div class="contact-card__row">
-            <dt>GitHub</dt>
-            <dd>
-              <a
-                href={contact.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="contact-link"
-              >
-                {contact.githubLabel} ↗
-              </a>
-            </dd>
-          </div>
-
-          {contact.email && (
+          {contactRows.map((row) => (
             <div class="contact-card__row">
-              <dt>Email</dt>
+              <dt>{row.label}</dt>
               <dd>
-                <a href={`mailto:${contact.email}`} class="contact-link">{contact.email}</a>
-                <button type="button" class="copy-email-btn" data-copy-email={contact.email}>Copy</button>
+                {row.href ? (
+                  <a
+                    href={row.href}
+                    class="contact-link"
+                    target={row.external ? '_blank' : undefined}
+                    rel={row.external ? 'noopener noreferrer' : undefined}
+                  >
+                    {row.text}
+                  </a>
+                ) : (
+                  row.text
+                )}
+                {row.copyValue && (
+                  <button type="button" class="copy-email-btn" data-copy-email={row.copyValue}>
+                    Copy
+                  </button>
+                )}
               </dd>
             </div>
-          )}
-
-          {contact.phone && (
-            <div class="contact-card__row">
-              <dt>Phone</dt>
-              <dd><a href={`tel:${contact.phone}`} class="contact-link">{contact.phone}</a></dd>
-            </div>
-          )}
-
-          {contact.linkedin && (
-            <div class="contact-card__row">
-              <dt>LinkedIn</dt>
-              <dd>
-                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" class="contact-link">
-                  LinkedIn Profile ↗
-                </a>
-              </dd>
-            </div>
-          )}
-
-          {contact.instagram && (
-            <div class="contact-card__row">
-              <dt>Instagram</dt>
-              <dd>
-                <a href={contact.instagram} target="_blank" rel="noopener noreferrer" class="contact-link">
-                  Instagram Profile ↗
-                </a>
-              </dd>
-            </div>
-          )}
-
-          <div class="contact-card__row">
-            <dt>Location</dt>
-            <dd>{PROFILE.currentLocation ?? PROFILE.educationLocation}</dd>
-          </div>
+          ))}
         </dl>
       </div>
     </div>

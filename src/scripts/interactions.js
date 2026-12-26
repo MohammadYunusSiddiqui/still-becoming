@@ -7,6 +7,8 @@
 // - Optional copy-email button (active once email is set in profile.js)
 // ============================================================================
 
+import { setSmoothScrollPaused } from './smoothScroll.js';
+
 export function initInteractions() {
   initNavElevation();
   initActiveChapterNav();
@@ -77,6 +79,7 @@ function initMobileDrawer() {
     drawer.setAttribute('aria-hidden', String(!isOpen));
     openBtn.setAttribute('aria-expanded', String(isOpen));
     document.body.style.overflow = isOpen ? 'hidden' : '';
+    setSmoothScrollPaused(isOpen);
   };
 
   openBtn.addEventListener('click', () => setOpen(true));

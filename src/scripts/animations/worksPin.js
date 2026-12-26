@@ -1,8 +1,7 @@
 // ============================================================================
 // src/scripts/animations/worksPin.js
 // Synchronizes the active project navigation index using IntersectionObserver
-// so scrolling cleanly updates the number, title, status pill, and active link
-// (never stuck on Project 01!). Returns a cleanup callback.
+// and drives the vertical rolling Odometer counter (01 -> 02 -> 03) smoothly!
 // ============================================================================
 
 import gsap from 'gsap';
@@ -11,20 +10,22 @@ import { sound } from '../soundEngine.js';
 export function initWorksPin() {
   const cards = Array.from(document.querySelectorAll('[data-work-card]'));
   const numEl = document.querySelector('[data-sticky-num]');
+  const odoTrack = document.querySelector('[data-odometer-track]');
   const titleEl = document.querySelector('[data-sticky-title]');
   const statusEl = document.querySelector('[data-sticky-status]');
   const dots = Array.from(document.querySelectorAll('[data-sticky-dot]'));
 
-  if (cards.length === 0 || !numEl || !('IntersectionObserver' in window)) {
+  if (cards.length === 0 || !('IntersectionObserver' in window)) {
     return () => {};
   }
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let currentNum = numEl.textContent.trim();
+  let currentNum = numEl ? numEl.textContent.trim() : '01';
   const visibilityMap = new Map();
 
   function setActive(card) {
     const num = card.dataset.workNum;
+    const idx = Number(card.dataset.workIndex) || 0;
     const title = card.dataset.workTitle;
     const status = card.dataset.workStatus;
     if (!num || num === currentNum) return;
@@ -32,15 +33,27 @@ export function initWorksPin() {
     currentNum = num;
     sound.counterFlip();
 
-    if (!reduced) {
-      gsap.fromTo(numEl, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'expo.out' });
-      if (titleEl) {
-        gsap.fromTo(titleEl, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: 'power3.out' });
+    if (odoTrack) {
+      const yPercent = -(idx * 100) / Math.max(1, cards.length);
+      if (reduced) {
+        gsap.set(odoTrack, { yPercent });
+      } else {
+        gsap.to(odoTrack, {
+          yPercent,
+          duration: 0.55,
+          ease: 'expo.out',
+        });
       }
     }
 
-    numEl.textContent = num;
-    if (titleEl) titleEl.textContent = title;
+    if (numEl) numEl.textContent = num;
+
+    if (titleEl) {
+      titleEl.textContent = title;
+      if (!reduced) {
+        gsap.fromTo(titleEl, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: 'expo.out' });
+      }
+    }
 
     if (statusEl) {
       statusEl.textContent = status;
@@ -66,7 +79,6 @@ export function initWorksPin() {
         visibilityMap.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
       });
 
-      // Pick the card occupying the largest visible portion
       let bestCard = null;
       let bestRatio = 0;
       for (const [card, ratio] of visibilityMap.entries()) {

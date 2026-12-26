@@ -1695,3 +1695,212 @@
   }
 }
 
+/* ============================================================================
+   Clean Motion Enhancements (3bc0b82 visual base + bold kinetic craft)
+   ============================================================================ */
+
+/* Responsive <picture> wrappers */
+.split-hero__picture,
+.person-feature__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Chapter 01 — Event-driven CSS-3D portrait tilt container */
+.person-feature__frame {
+  transform-style: preserve-3d;
+}
+
+.person-feature__tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.person-feature__tag {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.28rem 0.62rem;
+  background-color: rgba(13, 14, 16, 0.72);
+  color: var(--ink-light);
+  border: 1px solid rgba(244, 241, 234, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Slot-machine RollingText on CTAs (pure GPU transform!) */
+.roll-text {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.25;
+  vertical-align: middle;
+}
+
+.roll-text__line {
+  display: inline-block;
+  transition: transform 340ms var(--ease-expo);
+  will-change: transform;
+}
+
+.roll-text__line--clone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(108%);
+}
+
+a:hover .roll-text__line:first-child,
+button:hover .roll-text__line:first-child {
+  transform: translateY(-108%);
+}
+
+a:hover .roll-text__line--clone,
+button:hover .roll-text__line--clone {
+  transform: translateY(0%);
+}
+
+/* Minimal Scroll-Illuminated Manifesto Band (obsidian -> deep rust -> obsidian) */
+.manifesto-scrub {
+  position: relative;
+  background-color: var(--surface-obsidian);
+  color: var(--ink-light);
+  padding-block: clamp(4.5rem, 10vw, 8.5rem);
+  border-bottom: 1px solid var(--rule-light);
+  overflow-x: clip;
+}
+
+.manifesto-scrub__inner {
+  display: grid;
+  gap: clamp(1.35rem, 2.5vw, 2rem);
+  max-width: 62rem;
+}
+
+.manifesto-scrub__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.15rem + 3.4vw, 3.65rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  color: var(--ink-light);
+  margin: 0;
+}
+
+.scrub-word {
+  display: inline;
+  transition: color 220ms ease;
+}
+
+.scrub-word--accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.manifesto-scrub__sign {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+}
+
+/* Chapter 02 — Active node lights up copper as vertical spine passes */
+.timeline-node {
+  transition:
+    background-color 280ms var(--ease-expo),
+    transform 280ms var(--ease-expo),
+    box-shadow 280ms var(--ease-expo);
+}
+
+.timeline-node.is-lit {
+  background-color: var(--accent);
+  transform: scale(1.25);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+/* Chapter 03 — Vertical rolling Odometer digit counter inside sticky panel */
+.odometer {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.odometer__track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.odometer__digit {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  color: var(--accent);
+}
+
+/* Clean inline dot alignment on active sticky Works link */
+.works-sticky__dot-item.is-active::before {
+  margin-right: 0;
+}
+
+.works-sticky__dot-item > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Pause ambient CSS marquees while browser tab is backgrounded */
+.is-tab-hidden .marquee__track {
+  animation-play-state: paused !important;
+}
+
+/* Keep crisp interactive elevation on white cards */
+.work-card,
+.skill-box {
+  transition:
+    transform 360ms var(--ease-expo),
+    border-color 240ms ease;
+}
+
+.work-card:hover {
+  transform: translateY(-4px);
+}
+
+.skill-box:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+/* Respect reduced motion cleanly */
+@media (prefers-reduced-motion: reduce) {
+  .roll-text__line {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .roll-text__line--clone {
+    display: none;
+  }
+
+  .scrub-word {
+    opacity: 1 !important;
+  }
+
+  .timeline-node.is-lit {
+    transform: none;
+  }
+
+  .work-card:hover,
+  .skill-box:hover {
+    transform: none;
+  }
+}

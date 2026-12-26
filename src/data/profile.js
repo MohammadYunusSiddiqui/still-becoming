@@ -64,6 +64,7 @@ export const PROFILE = {
     interests: 'Web Development, Technology & Practical Problem-Solving',
     currentFocus: 'Rebuilding practical JavaScript coding ability',
     languages: 'Hindi & English',
+    traits: ['Curiosity', 'Self-Improvement', 'Practical Thinking', 'Independence', 'Authenticity'],
     pullQuote:
       'I want to become someone who understands what he creates, not someone who simply copies code.',
     manifestoTitle: 'Building slowly beats pretending fast.',

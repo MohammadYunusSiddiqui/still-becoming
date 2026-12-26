@@ -1,7 +1,8 @@
 ---
-// Section 03 — The Creation (Fiddle-inspired Architectural Showcase + Sticky Index)
-// Square corner ticks, CSS-3D hover tilt on media frame, oversized title left,
-// `↳` offset summary right, and synchronized IntersectionObserver counter.
+// Chapter 03 — The Creation (clean 3bc0b82 Pinned Split-Screen Works Showcase!)
+// Left: Crisp white elevated project dossiers with honest status labels & RollingText CTAs.
+// Right: Pinned dark index panel with vertical rolling Odometer counter (01 -> 02 -> 03)
+//        synchronized via IntersectionObserver + clickable smooth jump links.
 import { CHAPTERS } from '../../data/chapters.js';
 import { PROJECTS, NEXT_PROJECT_SLOT } from '../../data/projects.js';
 import RollingText from '../ui/RollingText.astro';
@@ -10,178 +11,179 @@ const ch = CHAPTERS[2];
 
 const indexItems = [
   ...PROJECTS.map((p) => ({
-    id: p.id,
     num: p.number,
+    targetId: p.id,
     title: p.title,
     status: p.statusLabel,
   })),
   {
-    id: 'next-build',
     num: NEXT_PROJECT_SLOT.number,
+    targetId: 'next-independent-build',
     title: NEXT_PROJECT_SLOT.title,
     status: NEXT_PROJECT_SLOT.statusLabel,
   },
 ];
 ---
 
-<section class="band band--dark" id={ch.id} data-ch-index="2" aria-label="The Creation">
+<section class="band band--dark" id={ch.id} data-ch-index="2" aria-label="Chapter 03 — The Creation">
   <span class="ghost-num" data-ghost-num aria-hidden="true">03</span>
 
   <div class="container">
-    <div class="reg-rule reg-rule--dark" aria-hidden="true">
-      <span class="reg-plus">+</span>
-      <span class="reg-line" data-ink-line></span>
-      <span class="reg-plus">+</span>
-    </div>
-
-    <header class="ch-head ch-head--offset">
-      <span class="meta-tag meta-tag--accent" data-hover-decode={`( ${ch.code} )`}>
-        {`( ${ch.code} )`}
-      </span>
+    <header class="ch-head">
+      <div class="ch-head__row" data-anim="slide-left">
+        <span class="meta-tag meta-tag--accent" data-hover-decode={`( ${ch.code} )`}>
+          {`( ${ch.code} )`}
+        </span>
+        <span class="meta-tag">{`{ ${ch.marginHint} }`}</span>
+      </div>
       <h2 class="ch-head__title" data-anim="curtain">
         The <em>Creation</em>
       </h2>
       <p class="ch-head__opening" data-anim="slide-left">{ch.openingLine}</p>
+      <div class="ch-head__rule" data-ink-line aria-hidden="true"></div>
     </header>
 
     <div class="works-split">
-      <!-- Scrolling Architectural Project Bands -->
+      <!-- Left Scrolling White Elevated Project Dossiers -->
       <div class="works-list">
-        {PROJECTS.map((project) => (
+        {PROJECTS.map((project, idx) => (
           <article
-            id={`project-${project.id}`}
-            class="showcase-band"
+            id={project.id}
+            class="work-card"
             data-work-card
+            data-work-index={idx}
             data-work-num={project.number}
             data-work-title={project.title}
             data-work-status={project.statusLabel}
             data-anim="flip-up"
           >
-            <div class="showcase-band__top">
-              <span class="meta-tag">{`{ PROJECT ${project.number} }`}</span>
+            <div class="work-card__top">
+              <span class="meta-tag">{`{ N.${project.number} }`}</span>
               <div class="work-card__badges">
                 <span class={`pill ${project.statusType === 'live' ? 'pill--live' : 'pill--accent'}`}>
                   {project.statusLabel}
                 </span>
-                {project.aiAssisted && <span class="pill pill--muted">AI-Assisted</span>}
+                {project.aiAssisted && <span class="pill pill--muted">AI-ASSISTED</span>}
               </div>
             </div>
 
-            <!-- Interactive CSS-3D Architectural Media Frame with 4 Square Corner Anchors -->
-            <div class="showcase-media" data-tilt-card data-tilt-max="4" data-work-frame>
-              <div class="showcase-media__inner" data-tilt-inner>
-                <span class="corner-sq corner-sq--tl" aria-hidden="true"></span>
-                <span class="corner-sq corner-sq--tr" aria-hidden="true"></span>
-                <span class="corner-sq corner-sq--bl" aria-hidden="true"></span>
-                <span class="corner-sq corner-sq--br" aria-hidden="true"></span>
-                {project.image ? (
-                  <img
-                    src={project.image}
-                    alt={project.imageAlt}
-                    class="work-card__img"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <div class="showcase-slot">
-                    <span class="showcase-slot__badge">IMAGE REPLACEMENT AREA</span>
-                    <p class="showcase-slot__title">{project.title}</p>
-                    <span class="showcase-slot__note">{project.imageSlotText}</span>
-                    <span class="showcase-slot__path">{project.imageSlotHint}</span>
-                  </div>
-                )}
-              </div>
+            <div class="work-card__frame" data-work-frame>
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  class="work-card__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div class="work-card__slot">
+                  <p class="work-card__frame-label">{project.statusLabel}</p>
+                  <p class="work-card__frame-title">{project.title}</p>
+                  <p class="work-card__frame-label">{project.imageSlotText}</p>
+                  <p class="work-card__frame-path">{project.imageSlotHint}</p>
+                </div>
+              )}
             </div>
 
-            <!-- Fiddle-inspired Title Left / `↳` Summary Offset Right -->
-            <div class="showcase-info">
+            <div class="work-card__head">
+              <p class="meta-tag meta-tag--accent">{project.category}</p>
+              <h3 class="work-card__title" data-hover-decode={project.title}>{project.title}</h3>
+            </div>
+
+            <p>{project.summary}</p>
+
+            {project.recognition && (
+              <div class="work-card__recognition">★ {project.recognition}</div>
+            )}
+
+            <dl class="work-card__meta">
               <div>
-                <p class="meta-tag meta-tag--accent">{project.category}</p>
-                <h3 class="showcase-title">{project.title}</h3>
+                <dt>Purpose</dt>
+                <dd>{project.purpose}</dd>
               </div>
-              <div class="showcase-copy">
-                <p class="showcase-desc">
-                  <span class="showcase-arrow" aria-hidden="true">↳</span>
-                  {project.summary}
-                </p>
-                {project.recognition && (
-                  <p class="showcase-rec">★ {project.recognition}</p>
-                )}
-                <div class="showcase-meta-inline">
-                  <span><strong>Purpose:</strong> {project.purpose}</span>
-                  {project.technologies.length > 0 && (
-                    <span><strong>Stack:</strong> {project.technologies.join(' · ')}</span>
-                  )}
-                </div>
-                <div class="work-card__actions">
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-ed btn-ed--light"
-                    >
-                      <RollingText text={project.liveLabel} />
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-ed btn-ed--light"
-                    >
-                      <RollingText text={project.sourceLabel} />
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                </div>
+              <div>
+                <dt>Status</dt>
+                <dd>{project.statusLabel}</dd>
               </div>
+              {project.technologies.length > 0 && (
+                <div>
+                  <dt>Technologies</dt>
+                  <dd>{project.technologies.join(' · ')}</dd>
+                </div>
+              )}
+            </dl>
+
+            <div class="work-card__actions">
+              {project.liveUrl && (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="btn-ed btn-ed--dark">
+                  <RollingText text={project.liveLabel} />
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={`btn-ed ${project.liveUrl ? 'btn-ed--ghost' : 'btn-ed--dark'}`}
+                >
+                  <RollingText text={project.sourceLabel} />
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </div>
           </article>
         ))}
 
+        <!-- Blank Next Project Card -->
         <article
-          id="project-next-build"
-          class="showcase-band showcase-band--blank"
+          id="next-independent-build"
+          class="work-card work-card--blank"
           data-work-card
+          data-work-index={PROJECTS.length}
           data-work-num={NEXT_PROJECT_SLOT.number}
           data-work-title={NEXT_PROJECT_SLOT.title}
           data-work-status={NEXT_PROJECT_SLOT.statusLabel}
           data-anim="zoom"
         >
-          <div class="showcase-band__top">
-            <span class="meta-tag">{`{ PROJECT ${NEXT_PROJECT_SLOT.number} }`}</span>
+          <div class="work-card__top">
+            <span class="meta-tag">{`{ N.${NEXT_PROJECT_SLOT.number} }`}</span>
             <span class="pill pill--muted">{NEXT_PROJECT_SLOT.statusLabel}</span>
           </div>
-          <h3 class="showcase-title">{NEXT_PROJECT_SLOT.title}</h3>
-          <p class="showcase-desc">
-            <span class="showcase-arrow" aria-hidden="true">↳</span>
-            {NEXT_PROJECT_SLOT.summary}
-          </p>
+          <h3 class="work-card__title">{NEXT_PROJECT_SLOT.title}</h3>
+          <p>{NEXT_PROJECT_SLOT.summary}</p>
         </article>
       </div>
 
-      <!-- Sticky Synchronized Project Counter & Navigation -->
-      <aside class="works-sticky" aria-label="Active project navigation">
-        <span class="meta-tag meta-tag--accent">( SELECTED PROJECTS )</span>
-        <div class="works-sticky__counter">
-          <span data-sticky-num>01</span>
+      <!-- Right Pinned Index Panel with Vertical Rolling Odometer Counter -->
+      <aside class="works-sticky" aria-label="Active project index">
+        <span class="meta-tag meta-tag--accent">( SELECTED WORKS )</span>
+
+        <div class="works-sticky__counter" aria-live="polite">
+          <div class="odometer" aria-hidden="true">
+            <div class="odometer__track" data-odometer-track>
+              {indexItems.map((item) => (
+                <span class="odometer__digit">{item.num}</span>
+              ))}
+            </div>
+          </div>
+          <span class="sr-only" data-sticky-num>{indexItems[0].num}</span>
         </div>
+
         <p class="works-sticky__title" data-sticky-title>{indexItems[0].title}</p>
         <span class="pill pill--live" data-sticky-status>{indexItems[0].status}</span>
 
         <nav class="works-sticky__dots" aria-label="Jump to project">
           {indexItems.map((item, idx) => (
             <a
-              href={`#project-${item.id}`}
+              href={`#${item.targetId}`}
               class={`works-sticky__dot-item ${idx === 0 ? 'is-active' : ''}`}
               data-sticky-dot={item.num}
               aria-current={idx === 0 ? 'true' : undefined}
             >
-              <span>{`${item.num} · ${item.title}`}</span>
-              <span>→</span>
+              <span>{`{ N.${item.num} } ${item.title}`}</span>
+              <span>{item.num}</span>
             </a>
           ))}
         </nav>

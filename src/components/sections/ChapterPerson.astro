@@ -1,7 +1,7 @@
 ---
-// Section 01 — The Person (Offset Editorial Layout + Interactive CSS-3D Portrait)
-// Inspired by Jose Adrian's tactile portrait & Fiddle's registration `+` rules,
-// using Yunus's real dusk rooftop photograph (zero fake 3D avatar).
+// Chapter 01 — The Person (clean 3bc0b82 Deep Obsidian Band)
+// Concise story, verified-only ID card, real dusk rooftop WebP portrait with
+// event-driven CSS-3D hover tilt, and stark white manifesto card.
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 import RollingText from '../ui/RollingText.astro';
@@ -15,81 +15,112 @@ const story = PROFILE.personStory;
   <span class="ghost-num" data-ghost-num aria-hidden="true">01</span>
 
   <div class="container">
-    <div class="reg-rule reg-rule--dark" aria-hidden="true">
-      <span class="reg-plus">+</span>
-      <span class="reg-line" data-ink-line></span>
-      <span class="reg-plus">+</span>
-    </div>
-
-    <header class="ch-head ch-head--offset">
-      <span class="meta-tag meta-tag--accent" data-hover-decode={`( ${ch.code} )`}>
-        {`( ${ch.code} )`}
-      </span>
+    <header class="ch-head">
+      <div class="ch-head__row" data-anim="slide-left">
+        <span class="meta-tag meta-tag--accent" data-hover-decode={`( ${ch.code} )`}>
+          {`( ${ch.code} )`}
+        </span>
+        <span class="meta-tag">{`{ ${ch.marginHint} }`}</span>
+      </div>
       <h2 class="ch-head__title" data-anim="curtain">
         The <em>Person</em>
       </h2>
       <p class="ch-head__opening" data-anim="slide-left">{ch.openingLine}</p>
+      <div class="ch-head__rule" data-ink-line aria-hidden="true"></div>
     </header>
 
-    <!-- Offset Editorial Intro (left negative space, right 60% prose) -->
-    <div class="editorial-offset">
-      <aside class="person-ledger" data-anim="unfold" aria-label="Profile summary">
-        <span class="meta-tag meta-tag--accent">{`{ PROFILE }`}</span>
-        <dl class="hairline-dl">
-          <div><dt>Name</dt><dd>{PROFILE.fullName}</dd></div>
-          <div><dt>Education</dt><dd>{PROFILE.education.degree} ({PROFILE.education.period})</dd></div>
-          <div><dt>Focus</dt><dd>{story.currentFocus}</dd></div>
-          <div><dt>Interests</dt><dd>{story.interests}</dd></div>
-          <div><dt>Languages</dt><dd>{story.languages}</dd></div>
-          {PROFILE.currentLocation && <div><dt>Location</dt><dd>{PROFILE.currentLocation}</dd></div>}
+    <div class="person-split">
+      <aside class="person-card" data-anim="unfold" aria-label="Profile summary">
+        <span class="meta-tag meta-tag--accent">{`{ ID // PROFILE }`}</span>
+        <dl>
+          <div class="person-card__row">
+            <dt>Name</dt>
+            <dd>{PROFILE.fullName}</dd>
+          </div>
+          <div class="person-card__row">
+            <dt>Education</dt>
+            <dd>{PROFILE.education.degree} ({PROFILE.education.period})</dd>
+          </div>
+          <div class="person-card__row">
+            <dt>Institution</dt>
+            <dd>{PROFILE.education.institution}</dd>
+          </div>
+          <div class="person-card__row">
+            <dt>Location</dt>
+            <dd>{PROFILE.currentLocation ?? PROFILE.educationLocation}</dd>
+          </div>
+          <div class="person-card__row">
+            <dt>Current Focus</dt>
+            <dd>{story.currentFocus}</dd>
+          </div>
+          <div class="person-card__row">
+            <dt>Languages</dt>
+            <dd>{story.languages}</dd>
+          </div>
         </dl>
       </aside>
 
-      <div class="person-prose">
-        <p class="person-prose__lead" id="heading-person" data-anim="slide-left">
+      <div class="person-story">
+        <p class="person-story__lead" id="heading-person" data-anim="slide-left">
           {story.lead}
         </p>
+
         {story.paragraphs.map((p) => (
           <p data-anim="slide-left">{p}</p>
         ))}
 
-        <!-- Interactive CSS-3D Real Photograph + Offset Mindset Callout -->
-        <div class="person-media-row">
-          <figure class="portrait-3d" data-tilt-card data-tilt-max="7" data-anim="shutter-left">
-            <div class="portrait-3d__card" data-tilt-inner>
-              <span class="corner-sq corner-sq--tl" aria-hidden="true"></span>
-              <span class="corner-sq corner-sq--tr" aria-hidden="true"></span>
-              <span class="corner-sq corner-sq--bl" aria-hidden="true"></span>
-              <span class="corner-sq corner-sq--br" aria-hidden="true"></span>
-              <picture>
-                <source type="image/webp" srcset={photo.srcsetWebp} sizes={photo.sizes} />
-                <img
-                  src={photo.fallback}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-              <figcaption class="portrait-3d__cap">
-                <span>( {photo.label} )</span>
-                <span>↳ HOVER TO TILT</span>
-              </figcaption>
-            </div>
-          </figure>
+        <p class="meta-tag meta-tag--accent" data-anim="slide-left">
+          // {story.interests}
+        </p>
 
-          <div class="mindset-note" data-anim="flip-up">
-            <span class="meta-tag meta-tag--accent">( REAL MINDSET )</span>
-            <h3>
-              Building slowly beats <em>pretending fast.</em>
-            </h3>
-            <p>{story.manifestoBody}</p>
-            <a href="#journey" class="btn-ed btn-ed--light">
-              <RollingText text="Read Chapter 02" />
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
+        <ul class="person-traits" aria-label="Personal values" data-anim="wave-group">
+          {story.traits.map((trait) => (
+            <li>
+              <span aria-hidden="true">+</span>
+              <span>{trait}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="person-feature">
+      <figure
+        class="person-feature__frame"
+        data-anim="shutter-left"
+        data-tilt-card
+        data-tilt-max="5"
+      >
+        <div class="person-feature__tilt" data-tilt-inner>
+          <picture class="person-feature__picture">
+            <source type="image/webp" srcset={photo.srcsetWebp} sizes={photo.sizes} />
+            <img
+              src={photo.fallback}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              loading="lazy"
+              decoding="async"
+              data-parallax-img
+            />
+          </picture>
+          <figcaption class="person-feature__tag">{`( ${photo.label} )`}</figcaption>
+        </div>
+      </figure>
+
+      <div class="person-feature__manifesto" data-anim="flip-up">
+        <span class="meta-tag meta-tag--accent" data-hover-decode="( REAL MINDSET )">
+          ( REAL MINDSET )
+        </span>
+        <h3>
+          Building slowly beats <em>pretending fast.</em>
+        </h3>
+        <p>{story.manifestoBody}</p>
+        <div class="work-card__actions">
+          <a href="#journey" class="btn-ed btn-ed--dark">
+            <RollingText text="Read Chapter 02" />
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </div>

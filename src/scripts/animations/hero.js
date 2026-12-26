@@ -1,8 +1,9 @@
 // ============================================================================
 // src/scripts/animations/hero.js
-// Refined non-blocking hero entrance:
-// 1. "STILL" -> "becoming." -> subtitle -> portrait mask reveal -> supporting text
-// 2. Subtle desktop-only portrait parallax (disabled on mobile)
+// Bold, cohesive hero entrance & scroll-scrubbed counter-drift:
+// 1. Nav glides down; "STILL" / "becoming." unmask cleanly upward.
+// 2. Right full-bleed portrait reveals with crisp clip-path + optical settle.
+// 3. On desktop scroll, display words drift apart while portrait glides down.
 // ============================================================================
 
 import gsap from 'gsap';
@@ -20,15 +21,16 @@ export function initHeroAnimation({ enableParallax = true } = {}) {
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
 
   if (nav) {
-    tl.from(nav, { y: -12, opacity: 0, duration: 0.55, clearProps: 'transform,opacity' }, 0);
+    tl.from(nav, { y: -14, opacity: 0, duration: 0.55, clearProps: 'transform,opacity' }, 0);
   }
 
   if (titleLines.length > 0) {
     tl.from(
       titleLines,
       {
-        yPercent: 105,
-        duration: 0.78,
+        yPercent: 112,
+        skewY: 3,
+        duration: 0.9,
         stagger: 0.12,
         clearProps: 'transform,opacity',
       },
@@ -40,32 +42,34 @@ export function initHeroAnimation({ enableParallax = true } = {}) {
     tl.from(
       items,
       {
-        y: 16,
+        y: 20,
         opacity: 0,
-        duration: 0.58,
-        stagger: 0.06,
+        duration: 0.65,
+        stagger: 0.07,
         clearProps: 'transform,opacity',
       },
-      0.22
+      0.24
     );
   }
 
   if (img) {
-    // Mask reveal on hero portrait — image stays cleanly positioned even if JS stops
+    // Full-bleed portrait wipe + subtle optical zoom settle
     gsap.fromTo(
       img,
-      { clipPath: 'inset(6% 0% 0% 0%)' },
+      { clipPath: 'inset(10% 0% 0% 0%)', scale: 1.1 },
       {
         clipPath: 'inset(0% 0% 0% 0%)',
-        duration: 0.9,
+        scale: 1,
+        duration: 1.05,
         ease: 'expo.out',
-        clearProps: 'clipPath',
+        clearProps: 'clipPath,transform',
       }
     );
 
     if (enableParallax) {
       gsap.to(img, {
-        yPercent: 6,
+        yPercent: 8,
+        scale: 1.05,
         ease: 'none',
         scrollTrigger: {
           trigger: hero,

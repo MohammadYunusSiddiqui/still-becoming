@@ -1,50 +1,41 @@
 ---
-// Section 02 — The Journey (Warm Cream Band)
-// Drawing vertical spine + smooth expandable 4-Principle Accordion + hairline
-// 3-column truthful Technology Ledger (no repetitive boxed cards!).
+// Chapter 02 — The Journey (clean 3bc0b82 Warm Paper Band)
+// Oversized timeline rows + vertical orange drawing spine matched to content height +
+// dark obsidian Learning Protocol box (4 compact principles) + 3 crisp white elevated tech cards.
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 import { LEARNING_PHILOSOPHY, SKILL_GROUPS } from '../../data/skills.js';
 
 const ch = CHAPTERS[1];
-
-const principleDetails = [
-  'Knowing the "why" behind every line lets me adapt when requirements change instead of memorizing snippets.',
-  'Starting from a blank file builds real muscle memory that passive video watching never gives.',
-  'Tracing variables step by step on paper makes logic bugs obvious before hitting refresh.',
-  'Every small finished tool teaches more practical debugging than ten unfinished tutorials.',
-];
 ---
 
-<section class="band band--paper" id={ch.id} data-ch-index="1" aria-label="The Journey">
+<section class="band band--paper" id={ch.id} data-ch-index="1" aria-label="Chapter 02 — The Journey">
   <span class="ghost-num" data-ghost-num aria-hidden="true">02</span>
 
   <div class="container">
-    <div class="reg-rule reg-rule--light" aria-hidden="true">
-      <span class="reg-plus">+</span>
-      <span class="reg-line" data-ink-line></span>
-      <span class="reg-plus">+</span>
-    </div>
-
-    <header class="ch-head ch-head--offset">
-      <span class="meta-tag meta-tag--accent" data-hover-decode={`( ${ch.code} )`}>
-        {`( ${ch.code} )`}
-      </span>
+    <header class="ch-head">
+      <div class="ch-head__row" data-anim="slide-left">
+        <span class="meta-tag meta-tag--accent" data-hover-decode={`( ${ch.code} )`}>
+          {`( ${ch.code} )`}
+        </span>
+        <span class="meta-tag">{`{ ${ch.marginHint} }`}</span>
+      </div>
       <h2 class="ch-head__title" data-anim="curtain">
         The <em>Journey</em>
       </h2>
       <p class="ch-head__opening" data-anim="slide-left">{ch.openingLine}</p>
+      <div class="ch-head__rule" data-ink-line aria-hidden="true"></div>
     </header>
 
-    <!-- Drawing Vertical Timeline matched to actual content height -->
+    <!-- Drawing Vertical Timeline matched cleanly to actual content height -->
     <div class="timeline-wrap" data-journey-timeline>
       <span class="timeline-spine-rail" aria-hidden="true"></span>
       <span class="timeline-spine-fill" data-journey-spine aria-hidden="true"></span>
 
       <div class="timeline-list">
         {PROFILE.journeyTimeline.map((entry, idx) => (
-          <article class="timeline-row" data-anim="slide-left">
-            <span class="timeline-node" aria-hidden="true"></span>
+          <article class="timeline-row" data-timeline-item data-anim={idx % 2 === 0 ? 'slide-left' : 'slide-right'}>
+            <span class="timeline-node" data-timeline-node aria-hidden="true"></span>
             <div class="timeline-row__meta">
               <span class="timeline-row__period">{`${entry.index} — ${entry.period}`}</span>
               <span class={`pill ${idx === 2 ? 'pill--accent' : ''}`}>{entry.tag}</span>
@@ -59,62 +50,48 @@ const principleDetails = [
       </div>
     </div>
 
-    <!-- Divith-inspired Hairline Expandable 4-Principle Accordion -->
-    <div class="accordion-block" data-anim="flip-up">
-      <div class="accordion-block__head">
-        <span class="meta-tag meta-tag--accent">( APPROACH )</span>
-        <h3>{LEARNING_PHILOSOPHY.heading}</h3>
+    <div class="journey-lower">
+      <!-- Dark Obsidian Learning Protocol Box (3bc0b82 signature contrast!) -->
+      <div class="philosophy-box" data-anim="flip-up">
+        <div class="philosophy-box__head">
+          <span class="meta-tag meta-tag--accent" data-hover-decode="( LEARNING PROTOCOL )">
+            ( LEARNING PROTOCOL )
+          </span>
+          <h3>{LEARNING_PHILOSOPHY.heading}</h3>
+        </div>
+        <ol class="philosophy-grid" data-anim="wave-group">
+          {LEARNING_PHILOSOPHY.principles.map((item) => (
+            <li>
+              <span class="philosophy-step">{item.step}</span>
+              <span>{item.label}</span>
+              <span aria-hidden="true">→</span>
+            </li>
+          ))}
+        </ol>
       </div>
 
-      <div class="acc-list">
-        {LEARNING_PHILOSOPHY.principles.map((item, idx) => (
-          <div class={`acc-item ${idx === 0 ? 'is-open' : ''}`} data-accordion-item>
-            <button
-              type="button"
-              class="acc-trigger"
-              data-accordion-trigger
-              aria-expanded={idx === 0 ? 'true' : 'false'}
-            >
-              <span class="acc-num">{item.step}</span>
-              <span class="acc-title">{item.label}</span>
-              <span class="acc-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="acc-panel">
-              <div class="acc-panel__inner">
-                <p>{principleDetails[idx]}</p>
-              </div>
-            </div>
-          </div>
-        ))}
+      <!-- 3 Crisp White Elevated Technology Cards (truthful labels, zero fake %) -->
+      <div class="learning-head" data-anim="slide-left">
+        <span class="meta-tag meta-tag--accent">( LEARNING &amp; TECHNOLOGY )</span>
+        <h3>Current Stage — Honestly Mapped</h3>
       </div>
-    </div>
 
-    <!-- Open Hairline 3-Column Technology Ledger (No Boxed Card Clutter) -->
-    <div class="tech-ledger-head" data-anim="slide-left">
-      <span class="meta-tag meta-tag--accent">( LEARNING &amp; TECHNOLOGY )</span>
-      <h3>Current Stage — Honestly Mapped</h3>
-    </div>
-
-    <div class="tech-ledger">
-      {SKILL_GROUPS.map((group) => (
-        <div class="tech-col" data-anim="zoom">
-          <div class="tech-col__top">
+      <div class="skills-grid skills-grid--three" data-anim="wave-group">
+        {SKILL_GROUPS.map((group) => (
+          <div class="skill-box">
             <span class={`pill ${group.tone === 'accent' ? 'pill--accent' : group.tone === 'muted' ? 'pill--muted' : ''}`}>
               {group.label}
             </span>
             <h4>{group.title}</h4>
+            <p>{group.note}</p>
+            <ul>
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
           </div>
-          <p class="tech-col__note">{group.note}</p>
-          <ul>
-            {group.items.map((item) => (
-              <li>
-                <span>{item}</span>
-                <span class="tech-col__tick" aria-hidden="true">·</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   </div>
 </section>

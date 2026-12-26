@@ -1,10 +1,10 @@
 ---
 // ============================================================================
 // src/pages/index.astro
-// Flow: Paper Split Hero -> Dark Marquee -> Scroll-Illuminated Manifesto ->
-// Obsidian Ch.01 (Offset + 3D Portrait) -> Paper Ch.02 (Spine + Accordion +
-// Hairline Ledger) -> Rust Ticker -> Obsidian Ch.03 (Architectural Showcase) ->
-// Paper Ch.04 (Future + Verified Contact) -> Monumental Footer
+// Alternating Paper <-> Obsidian high-contrast storytelling flow (3bc0b82 base):
+// Paper Hero -> Dark Marquee -> Scroll-Scrubbed Quote -> Obsidian Ch.01 ->
+// Paper Ch.02 -> Copper Marquee -> Obsidian Pinned Works Ch.03 ->
+// Paper Ch.04 -> Dark Footer
 // ============================================================================
 
 import { PROFILE } from '../data/profile.js';
@@ -43,10 +43,10 @@ import BackCover from '../components/sections/BackCover.astro';
       items={[
         'HTML & CSS',
         'JAVASCRIPT REBUILD',
-        'DOM & ASYNC',
+        'DOM MANIPULATION',
         'DRY RUNS & DEBUGGING',
         'GIT & GITHUB',
-        'REACT NEXT',
+        'REACT ROADMAP',
       ]}
     />
     <ChapterCreation />
