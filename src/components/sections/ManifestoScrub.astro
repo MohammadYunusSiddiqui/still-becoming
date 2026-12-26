@@ -1,0 +1,43 @@
+---
+// Scroll-Illuminated Manifesto Band (Divith-inspired word-by-word scroll scrub).
+// Uses Yunus's exact personal quote — each word lights up from 20% -> 100% as
+// you scroll through the band, highlighting key words in italic rust serif.
+const words = [
+  { text: 'I', accent: false },
+  { text: 'want', accent: false },
+  { text: 'to', accent: false },
+  { text: 'become', accent: false },
+  { text: 'someone', accent: false },
+  { text: 'who', accent: false },
+  { text: 'understands', accent: true },
+  { text: 'what', accent: false },
+  { text: 'he', accent: false },
+  { text: 'creates,', accent: true },
+  { text: 'not', accent: false },
+  { text: 'someone', accent: false },
+  { text: 'who', accent: false },
+  { text: 'simply', accent: false },
+  { text: 'copies', accent: true },
+  { text: 'code.', accent: false },
+];
+---
+
+<section class="manifesto-scrub" aria-label="Personal statement" data-manifesto-scrub>
+  <div class="reg-rule reg-rule--dark" aria-hidden="true">
+    <span class="reg-plus">+</span>
+    <span class="reg-line"></span>
+    <span class="reg-plus">+</span>
+  </div>
+
+  <div class="container manifesto-scrub__inner">
+    <span class="meta-tag meta-tag--accent">( THE PHILOSOPHY )</span>
+    <p class="manifesto-scrub__text" data-scrub-words>
+      {words.map((w) => (
+        <span class={`scrub-word ${w.accent ? 'scrub-word--accent' : ''}`}>
+          {w.text}{' '}
+        </span>
+      ))}
+    </p>
+    <p class="manifesto-scrub__sign">— Yunus Siddique · Diploma CSE, Burhanpur</p>
+  </div>
+</section>

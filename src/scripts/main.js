@@ -1,12 +1,13 @@
 // ============================================================================
 // src/scripts/main.js
-// Lightweight single entry point:
-// UI interactions + hover symbol/decode effects + Web Audio sound engine +
-// GSAP ScrollTrigger preloader, split hero & pinned works choreography.
+// Clean modular entry point:
+// interactions + hover symbol decode + interactive depth/3D/clock/accordion +
+// Web Audio sound engine + GSAP ScrollTrigger animations.
 // ============================================================================
 
 import { initInteractions } from './interactions.js';
 import { initHoverEffects } from './hoverEffects.js';
+import { initInteractiveDepth } from './interactiveDepth.js';
 import { initSoundUI } from './soundEngine.js';
 import { initAnimations } from './animations/index.js';
 
@@ -14,6 +15,7 @@ function boot() {
   initInteractions();
   initHoverEffects();
   initSoundUI();
+  initInteractiveDepth();
   initAnimations();
 }
 

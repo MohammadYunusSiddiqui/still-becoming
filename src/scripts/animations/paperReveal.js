@@ -212,4 +212,27 @@ export function initPaperReveals() {
       }
     );
   });
+
+  // 10. Scroll-illuminated word-by-word Manifesto statement (Divith-inspired!)
+  const scrubWrap = document.querySelector('[data-scrub-words]');
+  if (scrubWrap) {
+    const scrubWords = scrubWrap.querySelectorAll('.scrub-word');
+    if (scrubWords.length > 0) {
+      gsap.fromTo(
+        scrubWords,
+        { opacity: 0.2 },
+        {
+          opacity: 1,
+          ease: 'none',
+          stagger: 0.14,
+          scrollTrigger: {
+            trigger: scrubWrap.closest('[data-manifesto-scrub]') || scrubWrap,
+            start: 'top 78%',
+            end: 'bottom 62%',
+            scrub: 0.45,
+          },
+        }
+      );
+    }
+  }
 }

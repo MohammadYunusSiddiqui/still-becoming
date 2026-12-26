@@ -1,30 +1,39 @@
 ---
-// Section 02 — The Journey & Learning / Technology (Warm Cream Band)
-// Features a smooth drawing vertical timeline line synced to scroll (no scroll
-// lock), 4 concise learning principles, and exactly 3 truthful tech categories.
+// Section 02 — The Journey (Warm Cream Band)
+// Drawing vertical spine + smooth expandable 4-Principle Accordion + hairline
+// 3-column truthful Technology Ledger (no repetitive boxed cards!).
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 import { LEARNING_PHILOSOPHY, SKILL_GROUPS } from '../../data/skills.js';
 
 const ch = CHAPTERS[1];
+
+const principleDetails = [
+  'Knowing the "why" behind every line lets me adapt when requirements change instead of memorizing snippets.',
+  'Starting from a blank file builds real muscle memory that passive video watching never gives.',
+  'Tracing variables step by step on paper makes logic bugs obvious before hitting refresh.',
+  'Every small finished tool teaches more practical debugging than ten unfinished tutorials.',
+];
 ---
 
 <section class="band band--paper" id={ch.id} data-ch-index="1" aria-label="The Journey">
   <span class="ghost-num" data-ghost-num aria-hidden="true">02</span>
 
   <div class="container">
-    <header class="ch-head">
-      <div class="ch-head__row" data-anim="slide-left">
-        <span class="meta-tag meta-tag--accent" data-hover-decode={`( ${ch.code} )`}>
-          {`( ${ch.code} )`}
-        </span>
-        <span class="meta-tag">{`{ ${ch.marginHint} }`}</span>
-      </div>
+    <div class="reg-rule reg-rule--light" aria-hidden="true">
+      <span class="reg-plus">+</span>
+      <span class="reg-line" data-ink-line></span>
+      <span class="reg-plus">+</span>
+    </div>
+
+    <header class="ch-head ch-head--offset">
+      <span class="meta-tag meta-tag--accent" data-hover-decode={`( ${ch.code} )`}>
+        {`( ${ch.code} )`}
+      </span>
       <h2 class="ch-head__title" data-anim="curtain">
         The <em>Journey</em>
       </h2>
       <p class="ch-head__opening" data-anim="slide-left">{ch.openingLine}</p>
-      <div class="ch-head__rule" data-ink-line aria-hidden="true"></div>
     </header>
 
     <!-- Drawing Vertical Timeline matched to actual content height -->
@@ -50,45 +59,62 @@ const ch = CHAPTERS[1];
       </div>
     </div>
 
-    <!-- Compact 4-Principle Learning Approach -->
-    <div class="journey-lower">
-      <div class="philosophy-box" data-anim="flip-up">
-        <div class="philosophy-box__head">
-          <span class="meta-tag meta-tag--accent">( APPROACH )</span>
-          <h3>{LEARNING_PHILOSOPHY.heading}</h3>
-        </div>
-        <ol class="philosophy-grid" data-anim="wave-group">
-          {LEARNING_PHILOSOPHY.principles.map((item) => (
-            <li>
-              <span class="philosophy-step">{item.step}</span>
-              <span>{item.label}</span>
-            </li>
-          ))}
-        </ol>
+    <!-- Divith-inspired Hairline Expandable 4-Principle Accordion -->
+    <div class="accordion-block" data-anim="flip-up">
+      <div class="accordion-block__head">
+        <span class="meta-tag meta-tag--accent">( APPROACH )</span>
+        <h3>{LEARNING_PHILOSOPHY.heading}</h3>
       </div>
 
-      <!-- Exactly 3 Truthful Learning & Technology Categories -->
-      <div class="learning-head" data-anim="slide-left">
-        <span class="meta-tag meta-tag--accent">( LEARNING &amp; TECHNOLOGY )</span>
-        <h3>Current Stage — Honestly Mapped</h3>
+      <div class="acc-list">
+        {LEARNING_PHILOSOPHY.principles.map((item, idx) => (
+          <div class={`acc-item ${idx === 0 ? 'is-open' : ''}`} data-accordion-item>
+            <button
+              type="button"
+              class="acc-trigger"
+              data-accordion-trigger
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="acc-num">{item.step}</span>
+              <span class="acc-title">{item.label}</span>
+              <span class="acc-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-panel__inner">
+                <p>{principleDetails[idx]}</p>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
+    </div>
 
-      <div class="skills-grid skills-grid--three">
-        {SKILL_GROUPS.map((group) => (
-          <div class="skill-box" data-anim="zoom">
+    <!-- Open Hairline 3-Column Technology Ledger (No Boxed Card Clutter) -->
+    <div class="tech-ledger-head" data-anim="slide-left">
+      <span class="meta-tag meta-tag--accent">( LEARNING &amp; TECHNOLOGY )</span>
+      <h3>Current Stage — Honestly Mapped</h3>
+    </div>
+
+    <div class="tech-ledger">
+      {SKILL_GROUPS.map((group) => (
+        <div class="tech-col" data-anim="zoom">
+          <div class="tech-col__top">
             <span class={`pill ${group.tone === 'accent' ? 'pill--accent' : group.tone === 'muted' ? 'pill--muted' : ''}`}>
               {group.label}
             </span>
             <h4>{group.title}</h4>
-            <p>{group.note}</p>
-            <ul>
-              {group.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
           </div>
-        ))}
-      </div>
+          <p class="tech-col__note">{group.note}</p>
+          <ul>
+            {group.items.map((item) => (
+              <li>
+                <span>{item}</span>
+                <span class="tech-col__tick" aria-hidden="true">·</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   </div>
 </section>

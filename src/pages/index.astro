@@ -1,9 +1,10 @@
 ---
 // ============================================================================
 // src/pages/index.astro
-// Alternating Paper <-> Obsidian high-contrast storytelling flow:
-// Paper Hero -> Dark Marquee -> Obsidian Ch.01 -> Paper Ch.02 ->
-// Copper Marquee -> Obsidian Pinned Works Ch.03 -> Paper Ch.04 -> Dark Footer
+// Flow: Paper Split Hero -> Dark Marquee -> Scroll-Illuminated Manifesto ->
+// Obsidian Ch.01 (Offset + 3D Portrait) -> Paper Ch.02 (Spine + Accordion +
+// Hairline Ledger) -> Rust Ticker -> Obsidian Ch.03 (Architectural Showcase) ->
+// Paper Ch.04 (Future + Verified Contact) -> Monumental Footer
 // ============================================================================
 
 import { PROFILE } from '../data/profile.js';
@@ -11,6 +12,7 @@ import StoryLayout from '../layouts/StoryLayout.astro';
 import StoryNav from '../components/sections/StoryNav.astro';
 import CoverHero from '../components/sections/CoverHero.astro';
 import KineticRibbon from '../components/ui/KineticRibbon.astro';
+import ManifestoScrub from '../components/sections/ManifestoScrub.astro';
 import ChapterPerson from '../components/sections/ChapterPerson.astro';
 import ChapterJourney from '../components/sections/ChapterJourney.astro';
 import ChapterCreation from '../components/sections/ChapterCreation.astro';
@@ -32,6 +34,7 @@ import BackCover from '../components/sections/BackCover.astro';
         'PRACTICAL CODE',
       ]}
     />
+    <ManifestoScrub />
     <ChapterPerson />
     <ChapterJourney />
     <KineticRibbon
@@ -40,10 +43,10 @@ import BackCover from '../components/sections/BackCover.astro';
       items={[
         'HTML & CSS',
         'JAVASCRIPT REBUILD',
-        'DOM MANIPULATION',
+        'DOM & ASYNC',
         'DRY RUNS & DEBUGGING',
         'GIT & GITHUB',
-        'REACT ROADMAP',
+        'REACT NEXT',
       ]}
     />
     <ChapterCreation />

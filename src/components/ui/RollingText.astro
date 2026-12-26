@@ -1,0 +1,9 @@
+---
+// Slot-machine rolling-text label (Divith-inspired pure CSS transform on hover).
+const { text } = Astro.props;
+---
+
+<span class="roll-text" aria-label={text}>
+  <span class="roll-text__line" aria-hidden="true">{text}</span>
+  <span class="roll-text__line roll-text__line--clone" aria-hidden="true">{text}</span>
+</span>

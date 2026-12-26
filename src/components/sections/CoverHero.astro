@@ -1,8 +1,11 @@
 ---
-// Home — 60/40 Asymmetric Split-Screen Hero
-// LCP portrait prioritized with <picture> WebP srcset, explicit dimensions,
-// fetchpriority="high", and eager loading.
+// Elevated Asymmetric Hero:
+// - Staggered tight-leading editorial title + blurred slot-word kicker
+// - Notched architectural portrait frame with CSS 3D pointer tilt & rotating SVG seal
+// - Hairline 3-column metadata strip with live Burhanpur IST clock
+// - RollingText pure-CSS character hover CTAs
 import { PROFILE } from '../../data/profile.js';
+import RollingText from '../ui/RollingText.astro';
 
 const cover = PROFILE.photos.coverPortrait;
 ---
@@ -11,16 +14,23 @@ const cover = PROFILE.photos.coverPortrait;
   <div class="split-hero__left">
     <div class="split-hero__eyebrow" data-hero-item>
       <span class="pill pill--accent">{`{ ${PROFILE.fullName} }`}</span>
-      <span class="meta-tag">( {PROFILE.educationLocation} )</span>
+      <span class="slot-rotator" aria-hidden="true">
+        <span class="slot-rotator__track">
+          <span>LEARNER</span>
+          <span>BUILDER</span>
+          <span>CURIOUS</span>
+          <span>LEARNER</span>
+        </span>
+      </span>
     </div>
 
     <div class="split-hero__headline">
       <h1 class="split-hero__title" data-hero-title>
         <span class="split-hero__title-row">
-          <span class="split-hero__title-inner" data-kinetic-x="-24">STILL</span>
+          <span class="split-hero__title-inner" data-kinetic-x="-26">STILL</span>
         </span>
         <span class="split-hero__title-row split-hero__title-row--serif">
-          <span class="split-hero__title-inner" data-kinetic-x="28">
+          <span class="split-hero__title-inner" data-kinetic-x="30">
             becoming<span class="split-hero__dot">.</span>
           </span>
         </span>
@@ -33,41 +43,70 @@ const cover = PROFILE.photos.coverPortrait;
 
       <div class="split-hero__actions" data-hero-item>
         <a href="#person" class="btn-ed btn-ed--dark">
-          <span data-hover-decode="START STORY">Start Story</span>
+          <RollingText text="Start Story" />
           <span aria-hidden="true">→</span>
         </a>
         <a href="#creation" class="btn-ed btn-ed--ghost">
-          <span data-hover-decode="VIEW PROJECTS">View Projects</span>
+          <RollingText text="View Projects" />
           <span aria-hidden="true">↓</span>
         </a>
       </div>
     </div>
 
-    <div class="split-hero__foot" data-hero-item>
-      <span>{`{ Person · Journey · Creation · Future }`}</span>
-      <span>Scroll Down ↓</span>
+    <!-- Fiddle-inspired 3-Column Hairline Baseline Metadata + Live Local Clock -->
+    <div class="hero-meta-grid" data-hero-item>
+      <div class="hero-meta-cell">
+        <span class="hero-meta-cell__k">FOCUS</span>
+        <span class="hero-meta-cell__v">Practical JS &amp; Web</span>
+      </div>
+      <div class="hero-meta-cell">
+        <span class="hero-meta-cell__k">LOCATION</span>
+        <span class="hero-meta-cell__v">Burhanpur, IN</span>
+      </div>
+      <div class="hero-meta-cell">
+        <span class="hero-meta-cell__k">LOCAL TIME</span>
+        <span class="hero-meta-cell__v" data-ist-clock>--:-- IST</span>
+      </div>
     </div>
   </div>
 
-  <div class="split-hero__right" data-hero-photo>
-    <picture>
-      <source type="image/webp" srcset={cover.srcsetWebp} sizes={cover.sizes} />
-      <img
-        src={cover.fallback}
-        alt={cover.alt}
-        width={cover.width}
-        height={cover.height}
-        class="split-hero__img"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        data-hero-img
-      />
-    </picture>
-    <div class="split-hero__img-scrim" aria-hidden="true"></div>
-    <div class="split-hero__caption">
-      <span>( {cover.label} )</span>
-      <span>{PROFILE.education.period}</span>
+  <!-- Right Column: Architectural Notched Portrait Frame + CSS-3D Tilt + Circular Seal -->
+  <div class="split-hero__right-wrap" data-hero-photo>
+    <div class="notched-frame" data-tilt-card data-tilt-max="4">
+      <div class="notched-frame__inner" data-tilt-inner>
+        <picture>
+          <source type="image/webp" srcset={cover.srcsetWebp} sizes={cover.sizes} />
+          <img
+            src={cover.fallback}
+            alt={cover.alt}
+            width={cover.width}
+            height={cover.height}
+            class="split-hero__img"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            data-hero-img
+          />
+        </picture>
+        <div class="split-hero__img-scrim" aria-hidden="true"></div>
+        <div class="split-hero__caption">
+          <span>( {cover.label} )</span>
+          <span>{PROFILE.education.period}</span>
+        </div>
+      </div>
+
+      <!-- Subtle Rotating Circular SVG Seal nestled at notched corner -->
+      <div class="hero-seal" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="hero-seal__svg">
+          <defs>
+            <path id="heroSealPath" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+          </defs>
+          <text font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="3.2" fill="currentColor">
+            <textPath href="#heroSealPath">STILL BECOMING · LEARN · BUILD ·</textPath>
+          </text>
+          <circle cx="60" cy="60" r="6" fill="#D4532F" />
+        </svg>
+      </div>
     </div>
   </div>
 </section>

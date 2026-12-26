@@ -12,18 +12,20 @@ const contact = PROFILE.contact;
   <span class="ghost-num" data-ghost-num aria-hidden="true">04</span>
 
   <div class="container">
-    <header class="ch-head">
-      <div class="ch-head__row" data-anim="slide-left">
-        <span class="meta-tag meta-tag--accent" data-hover-decode={`( ${ch.code} )`}>
-          {`( ${ch.code} )`}
-        </span>
-        <span class="meta-tag">{`{ ${ch.marginHint} }`}</span>
-      </div>
+    <div class="reg-rule reg-rule--light" aria-hidden="true">
+      <span class="reg-plus">+</span>
+      <span class="reg-line" data-ink-line></span>
+      <span class="reg-plus">+</span>
+    </div>
+
+    <header class="ch-head ch-head--offset">
+      <span class="meta-tag meta-tag--accent" data-hover-decode={`( ${ch.code} )`}>
+        {`( ${ch.code} )`}
+      </span>
       <h2 class="ch-head__title" data-anim="curtain">
         The <em>Future</em>
       </h2>
       <p class="ch-head__opening" data-anim="slide-left">{ch.openingLine}</p>
-      <div class="ch-head__rule" data-ink-line aria-hidden="true"></div>
     </header>
 
     <div class="future-lead-group">
