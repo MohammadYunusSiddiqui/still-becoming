@@ -1,43 +1,71 @@
 ---
-// 60/40 Asymmetric Split-Screen Hero (restored clean 3bc0b82 style).
-// Left: Stark paper editorial typography + concise intro + RollingText CTAs.
-// Right: Full-bleed responsive WebP portrait of Yunus Siddique (LCP prioritized).
+// Living 60/40 Asymmetric Split-Screen Hero
+// - Per-character masked headline entrance + scroll-scrubbed counter-drift
+// - Continuous vertical slot-word rotator + live pulsing Khandwa status + IST clock
+// - Full-bleed real studio portrait with gentle Ken Burns breath, 3D parallax,
+//   and continuously rotating circular SVG editorial seal
+// - Magnetic RollingText CTA buttons
 import { PROFILE } from '../../data/profile.js';
 import RollingText from '../ui/RollingText.astro';
 
 const cover = PROFILE.photos.coverPortrait;
+const wordStill = 'STILL'.split('');
+const wordBecoming = 'becoming'.split('');
 ---
 
 <section class="split-hero" id="cover" aria-label="Opening cover">
   <div class="split-hero__left">
     <div class="split-hero__eyebrow" data-hero-item>
       <span class="pill pill--accent">{`{ ${PROFILE.fullName} }`}</span>
-      <span class="meta-tag">( {PROFILE.educationLocation} )</span>
+      <span class="live-badge">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Khandwa, MP</span>
+      </span>
     </div>
 
     <div class="split-hero__headline">
-      <h1 class="split-hero__title" data-hero-title>
-        <span class="split-hero__title-row">
-          <span class="split-hero__title-inner" data-kinetic-x="-42">STILL</span>
+      <h1 class="split-hero__title" data-hero-title aria-label="STILL becoming.">
+        <span class="split-hero__title-row" aria-hidden="true">
+          <span class="split-hero__title-inner" data-kinetic-x="-48">
+            {wordStill.map((ch) => (
+              <span class="split-char">{ch}</span>
+            ))}
+          </span>
         </span>
-        <span class="split-hero__title-row split-hero__title-row--serif">
-          <span class="split-hero__title-inner" data-kinetic-x="46">
-            becoming<span class="split-hero__dot">.</span>
+        <span class="split-hero__title-row split-hero__title-row--serif" aria-hidden="true">
+          <span class="split-hero__title-inner" data-kinetic-x="52">
+            {wordBecoming.map((ch) => (
+              <span class="split-char">{ch}</span>
+            ))}
+            <span class="split-char split-hero__dot">.</span>
           </span>
         </span>
       </h1>
 
+      <!-- Live continuous vertical slot-word role rotator -->
+      <div class="role-rotator" data-hero-item>
+        <span class="role-rotator__prefix">//</span>
+        <div class="role-rotator__window" aria-live="polite">
+          <div class="role-rotator__track" data-role-track>
+            {PROFILE.rotatingRoles.map((role) => (
+              <span class="role-rotator__item">{role}</span>
+            ))}
+            <span class="role-rotator__item" aria-hidden="true">{PROFILE.rotatingRoles[0]}</span>
+          </div>
+        </div>
+      </div>
+
       <p class="split-hero__sub" data-hero-item>{PROFILE.subtitle}</p>
       <p class="split-hero__desc" data-hero-item>
-        {PROFILE.roleLine}. Diploma in Computer Science Engineering ({PROFILE.education.period}) — learning deeply, debugging honestly, and building toward independent work.
+        From Khandwa with a Computer Science diploma from Burhanpur ({PROFILE.education.period}) — learning deeply, debugging honestly, and building toward independent work.
       </p>
 
       <div class="split-hero__actions" data-hero-item>
-        <a href="#person" class="btn-ed btn-ed--dark">
+        <a href="#person" class="btn-ed btn-ed--dark" data-magnetic>
           <RollingText text="Start Story" />
           <span aria-hidden="true">→</span>
         </a>
-        <a href="#creation" class="btn-ed btn-ed--ghost">
+        <a href="#creation" class="btn-ed btn-ed--ghost" data-magnetic>
           <RollingText text="View Works" />
           <span aria-hidden="true">↓</span>
         </a>
@@ -45,27 +73,55 @@ const cover = PROFILE.photos.coverPortrait;
     </div>
 
     <div class="split-hero__foot" data-hero-item>
-      <span>{`{ 04 Chapters · Person · Journey · Creation · Future }`}</span>
-      <span>Scroll Down ↓</span>
+      <span class="hero-clock">
+        <span class="live-dot live-dot--soft" aria-hidden="true"></span>
+        <span data-ist-clock>--:--:-- IST</span>
+      </span>
+      <span class="scroll-cue">
+        <span>Scroll Down</span>
+        <span class="scroll-cue__arrow" aria-hidden="true">↓</span>
+      </span>
     </div>
   </div>
 
-  <div class="split-hero__right" data-hero-photo>
-    <picture class="split-hero__picture">
-      <source type="image/webp" srcset={cover.srcsetWebp} sizes={cover.sizes} />
-      <img
-        src={cover.fallback}
-        alt={cover.alt}
-        width={cover.width}
-        height={cover.height}
-        class="split-hero__img"
-        loading="eager"
-        decoding="async"
-        fetchpriority="high"
-        data-hero-img
-      />
-    </picture>
+  <div class="split-hero__right" data-hero-photo data-tilt-card data-tilt-max="3">
+    <div class="split-hero__media" data-tilt-inner>
+      <picture class="split-hero__picture">
+        <source type="image/webp" srcset={cover.srcsetWebp} sizes={cover.sizes} />
+        <img
+          src={cover.fallback}
+          alt={cover.alt}
+          width={cover.width}
+          height={cover.height}
+          class="split-hero__img"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          data-hero-img
+        />
+      </picture>
+    </div>
+
     <div class="split-hero__img-scrim" aria-hidden="true"></div>
+
+    <!-- Subtle Continuously Rotating Editorial Seal -->
+    <div class="hero-seal" aria-hidden="true">
+      <svg viewBox="0 0 120 120" class="hero-seal__svg">
+        <defs>
+          <path
+            id="heroSealPath"
+            d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
+          />
+        </defs>
+        <text>
+          <textPath href="#heroSealPath" startOffset="0%" textLength="264" lengthAdjust="spacing">
+            STILL BECOMING • KHANDWA • MP •
+          </textPath>
+        </text>
+      </svg>
+      <span class="hero-seal__core">↓</span>
+    </div>
+
     <div class="split-hero__caption">
       <span>( {cover.label} )</span>
       <span>{PROFILE.education.period}</span>

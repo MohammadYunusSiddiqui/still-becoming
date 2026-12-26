@@ -1,9 +1,6 @@
 // ============================================================================
 // src/scripts/animations/hero.js
-// Bold, cohesive hero entrance & scroll-scrubbed counter-drift:
-// 1. Nav glides down; "STILL" / "becoming." unmask cleanly upward.
-// 2. Right full-bleed portrait reveals with crisp clip-path + optical settle.
-// 3. On desktop scroll, display words drift apart while portrait glides down.
+// Bold per-character masked entrance + scroll-scrubbed counter-drift.
 // ============================================================================
 
 import gsap from 'gsap';
@@ -13,7 +10,7 @@ export function initHeroAnimation({ enableParallax = true } = {}) {
   const hero = document.getElementById('cover');
   if (!hero) return;
 
-  const titleLines = hero.querySelectorAll('.split-hero__title-inner');
+  const chars = hero.querySelectorAll('.split-char');
   const items = hero.querySelectorAll('[data-hero-item]');
   const img = hero.querySelector('[data-hero-img]');
   const nav = document.querySelector('[data-story-nav]');
@@ -21,20 +18,21 @@ export function initHeroAnimation({ enableParallax = true } = {}) {
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
 
   if (nav) {
-    tl.from(nav, { y: -14, opacity: 0, duration: 0.55, clearProps: 'transform,opacity' }, 0);
+    tl.from(nav, { y: -16, opacity: 0, duration: 0.55, clearProps: 'transform,opacity' }, 0);
   }
 
-  if (titleLines.length > 0) {
+  if (chars.length > 0) {
     tl.from(
-      titleLines,
+      chars,
       {
-        yPercent: 112,
-        skewY: 3,
-        duration: 0.9,
-        stagger: 0.12,
+        yPercent: 118,
+        rotate: 6,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.045,
         clearProps: 'transform,opacity',
       },
-      0.06
+      0.05
     );
   }
 
@@ -42,34 +40,32 @@ export function initHeroAnimation({ enableParallax = true } = {}) {
     tl.from(
       items,
       {
-        y: 20,
+        y: 22,
         opacity: 0,
         duration: 0.65,
-        stagger: 0.07,
+        stagger: 0.075,
         clearProps: 'transform,opacity',
       },
-      0.24
+      0.28
     );
   }
 
   if (img) {
-    // Full-bleed portrait wipe + subtle optical zoom settle
     gsap.fromTo(
       img,
-      { clipPath: 'inset(10% 0% 0% 0%)', scale: 1.1 },
+      { clipPath: 'inset(12% 0% 0% 0%)', opacity: 0.35 },
       {
         clipPath: 'inset(0% 0% 0% 0%)',
-        scale: 1,
-        duration: 1.05,
+        opacity: 1,
+        duration: 1.0,
         ease: 'expo.out',
-        clearProps: 'clipPath,transform',
+        clearProps: 'clipPath,opacity',
       }
     );
 
     if (enableParallax) {
-      gsap.to(img, {
-        yPercent: 8,
-        scale: 1.05,
+      gsap.to(hero.querySelector('.split-hero__media') || img, {
+        yPercent: 9,
         ease: 'none',
         scrollTrigger: {
           trigger: hero,
@@ -91,7 +87,7 @@ export function initHeroAnimation({ enableParallax = true } = {}) {
           trigger: hero,
           start: 'top top',
           end: 'bottom top',
-          scrub: 0.45,
+          scrub: 0.4,
         },
       });
     });

@@ -1,22 +1,29 @@
 ---
-// Seamless infinite CSS marquee strip (Nothin'-inspired — zero JS overhead!).
+// Seamless infinite CSS marquee strip with live scroll-velocity surge hook!
 const { items = [], reverse = false, tone = 'dark' } = Astro.props;
 const loop = [...items, ...items];
 ---
 
-<div class={`marquee ${tone === 'accent' ? 'marquee--accent' : ''} ${reverse ? 'marquee--reverse' : ''}`} aria-hidden="true">
-  <div class="marquee__track">
-    {loop.map((item) => (
-      <>
-        <span>{item}</span>
-        <span class="marquee__glyph">✦</span>
-      </>
-    ))}
-    {loop.map((item) => (
-      <>
-        <span>{item}</span>
-        <span class="marquee__glyph">✦</span>
-      </>
-    ))}
+<div
+  class={`marquee ${tone === 'accent' ? 'marquee--accent' : ''} ${reverse ? 'marquee--reverse' : ''}`}
+  data-velocity-marquee
+  data-marquee-dir={reverse ? '-1' : '1'}
+  aria-hidden="true"
+>
+  <div class="marquee__skew" data-marquee-skew>
+    <div class="marquee__track">
+      {loop.map((item) => (
+        <>
+          <span>{item}</span>
+          <span class="marquee__glyph">✦</span>
+        </>
+      ))}
+      {loop.map((item) => (
+        <>
+          <span>{item}</span>
+          <span class="marquee__glyph">✦</span>
+        </>
+      ))}
+    </div>
   </div>
 </div>

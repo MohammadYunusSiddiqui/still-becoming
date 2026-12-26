@@ -1,7 +1,8 @@
 ---
-// Chapter 01 — The Person (clean 3bc0b82 Deep Obsidian Band)
-// Concise story, verified-only ID card, real dusk rooftop WebP portrait with
-// event-driven CSS-3D hover tilt, and stark white manifesto card.
+// Chapter 01 — The Person (Deep Obsidian Band)
+// - Sticky dark ID card with confirmed Mohammad Yunus Siddique + Khandwa/Burhanpur facts
+// - Real dusk rooftop WebP portrait with multi-layer CSS-3D hover tilt & warm light sheen
+// - Continuous traits marquee strip along bottom of white manifesto card
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 import RollingText from '../ui/RollingText.astro';
@@ -9,6 +10,7 @@ import RollingText from '../ui/RollingText.astro';
 const ch = CHAPTERS[0];
 const photo = PROFILE.photos.personPrimary;
 const story = PROFILE.personStory;
+const traitsLoop = [...story.traits, ...story.traits];
 ---
 
 <section class="band band--dark" id={ch.id} data-ch-index="0" aria-labelledby="heading-person">
@@ -30,7 +32,7 @@ const story = PROFILE.personStory;
     </header>
 
     <div class="person-split">
-      <aside class="person-card" data-anim="unfold" aria-label="Profile summary">
+      <aside class="person-card person-card--sticky" data-anim="unfold" aria-label="Profile summary">
         <span class="meta-tag meta-tag--accent">{`{ ID // PROFILE }`}</span>
         <dl>
           <div class="person-card__row">
@@ -38,7 +40,15 @@ const story = PROFILE.personStory;
             <dd>{PROFILE.fullName}</dd>
           </div>
           <div class="person-card__row">
-            <dt>Education</dt>
+            <dt>Lives In</dt>
+            <dd>{PROFILE.currentLocation}</dd>
+          </div>
+          <div class="person-card__row">
+            <dt>Education Background</dt>
+            <dd>{PROFILE.educationLocation}</dd>
+          </div>
+          <div class="person-card__row">
+            <dt>Degree</dt>
             <dd>{PROFILE.education.degree} ({PROFILE.education.period})</dd>
           </div>
           <div class="person-card__row">
@@ -46,12 +56,11 @@ const story = PROFILE.personStory;
             <dd>{PROFILE.education.institution}</dd>
           </div>
           <div class="person-card__row">
-            <dt>Location</dt>
-            <dd>{PROFILE.currentLocation ?? PROFILE.educationLocation}</dd>
-          </div>
-          <div class="person-card__row">
             <dt>Current Focus</dt>
-            <dd>{story.currentFocus}</dd>
+            <dd class="person-card__focus">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>{story.currentFocus}</span>
+            </dd>
           </div>
           <div class="person-card__row">
             <dt>Languages</dt>
@@ -89,7 +98,7 @@ const story = PROFILE.personStory;
         class="person-feature__frame"
         data-anim="shutter-left"
         data-tilt-card
-        data-tilt-max="5"
+        data-tilt-max="7"
       >
         <div class="person-feature__tilt" data-tilt-inner>
           <picture class="person-feature__picture">
@@ -104,6 +113,7 @@ const story = PROFILE.personStory;
               data-parallax-img
             />
           </picture>
+          <span class="person-feature__sheen" aria-hidden="true"></span>
           <figcaption class="person-feature__tag">{`( ${photo.label} )`}</figcaption>
         </div>
       </figure>
@@ -117,10 +127,21 @@ const story = PROFILE.personStory;
         </h3>
         <p>{story.manifestoBody}</p>
         <div class="work-card__actions">
-          <a href="#journey" class="btn-ed btn-ed--dark">
+          <a href="#journey" class="btn-ed btn-ed--dark" data-magnetic>
             <RollingText text="Read Chapter 02" />
             <span aria-hidden="true">→</span>
           </a>
+        </div>
+
+        <!-- Living Mini Traits Ticker inside card -->
+        <div class="mini-ticker" aria-hidden="true">
+          <div class="mini-ticker__track">
+            {traitsLoop.map((t) => (
+              <span>
+                {t} <i>✦</i>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </div>

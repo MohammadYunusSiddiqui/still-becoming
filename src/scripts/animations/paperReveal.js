@@ -213,64 +213,92 @@ export function initPaperReveals() {
     );
   });
 
-  // 10. Scroll-illuminated Manifesto statement with subtle obsidian -> rust -> obsidian sweep
+  // 10. Dramatic Scroll-Pinned Manifesto Band (desktop pinned, mobile natural scroll)
   const scrubSection = document.querySelector('[data-manifesto-scrub]');
   const scrubWrap = document.querySelector('[data-scrub-words]');
+  const scrubGhost = document.querySelector('[data-manifesto-ghost]');
+  const scrubBar = document.querySelector('[data-manifesto-bar]');
+
   if (scrubSection && scrubWrap) {
     const scrubWords = scrubWrap.querySelectorAll('.scrub-word');
+    const isDesktop = window.matchMedia('(min-width: 900px)').matches;
 
-    gsap.fromTo(
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: scrubSection,
+        start: isDesktop ? 'top top' : 'top 80%',
+        end: isDesktop ? '+=95%' : 'bottom 55%',
+        scrub: 0.35,
+        pin: isDesktop,
+        anticipatePin: 1,
+      },
+    });
+
+    tl.fromTo(
       scrubSection,
       { backgroundColor: '#0D0E10' },
       {
         keyframes: [
-          { backgroundColor: '#25130E', duration: 0.5 },
+          { backgroundColor: '#35150E', duration: 0.5 },
           { backgroundColor: '#0D0E10', duration: 0.5 },
         ],
         ease: 'none',
-        scrollTrigger: {
-          trigger: scrubSection,
-          start: 'top 85%',
-          end: 'bottom 20%',
-          scrub: 0.4,
-        },
-      }
+      },
+      0
     );
 
+    if (scrubGhost) {
+      tl.fromTo(scrubGhost, { xPercent: 8 }, { xPercent: -28, ease: 'none' }, 0);
+    }
+
     if (scrubWords.length > 0) {
-      gsap.fromTo(
+      tl.fromTo(
         scrubWords,
-        { opacity: 0.16, y: 6 },
-        {
-          opacity: 1,
-          y: 0,
-          ease: 'none',
-          stagger: 0.12,
-          scrollTrigger: {
-            trigger: scrubSection,
-            start: 'top 78%',
-            end: 'bottom 58%',
-            scrub: 0.4,
-          },
-        }
+        { opacity: 0.14, y: 14, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, ease: 'none', stagger: 0.055 },
+        0.04
       );
     }
 
+    if (scrubBar) {
+      tl.fromTo(scrubBar, { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0);
+    }
+  }
+
+  // 10b. Repeating timeline slides (replay smoothly when scrolling back up!)
+  document.querySelectorAll('[data-anim-repeat]').forEach((el) => {
+    const dir = el.dataset.animRepeat === 'slide-right' ? 42 : -42;
+    gsap.from(el, {
+      x: dir,
+      opacity: 0,
+      duration: 0.65,
+      ease: MOTION.ease,
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 88%',
+        toggleActions: 'play none none reverse',
+      },
+    });
+  });
+
+  // 10c. Scroll-scrubbed physical lift on Chapter 03 project cards
+  document.querySelectorAll('[data-work-scrub]').forEach((card) => {
     gsap.fromTo(
-      scrubWrap,
-      { scale: 0.96 },
+      card,
+      { scale: 0.95, y: 28 },
       {
         scale: 1,
+        y: 0,
         ease: 'none',
         scrollTrigger: {
-          trigger: scrubSection,
-          start: 'top 85%',
-          end: 'center center',
-          scrub: 0.4,
+          trigger: card,
+          start: 'top 95%',
+          end: 'top 45%',
+          scrub: 0.35,
         },
       }
     );
-  }
+  });
 
   // 11. Monumental footer rise
   document.querySelectorAll('[data-anim="slide-up-big"]').forEach((el) => {

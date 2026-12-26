@@ -1,6 +1,7 @@
 ---
-// Scroll-Illuminated Quote Band (clean minimal obsidian-to-rust centerpiece).
-// Uses Yunus's exact personal quote — no duplicate quote inside Chapter 01.
+// Scroll-Pinned Manifesto Band (obsidian -> deep copper-obsidian -> obsidian).
+// Giant ghost word drifts behind, words illuminate progressively on scroll,
+// and a razor-thin copper progress bar draws across the bottom edge.
 const words = [
   { text: 'I', accent: false },
   { text: 'want', accent: false },
@@ -22,8 +23,16 @@ const words = [
 ---
 
 <section class="manifesto-scrub" aria-label="Core philosophy" data-manifesto-scrub>
+  <div class="manifesto-scrub__ghost" data-manifesto-ghost aria-hidden="true">
+    UNDERSTAND · BUILD · REPEAT
+  </div>
+
   <div class="container manifesto-scrub__inner">
-    <span class="meta-tag meta-tag--accent">( CORE BELIEF )</span>
+    <div class="manifesto-scrub__head">
+      <span class="meta-tag meta-tag--accent">( CORE BELIEF )</span>
+      <span class="meta-tag">( SCROLL TO REVEAL )</span>
+    </div>
+
     <p class="manifesto-scrub__text" data-scrub-words>
       {words.map((w) => (
         <span class={`scrub-word ${w.accent ? 'scrub-word--accent' : ''}`}>
@@ -31,6 +40,11 @@ const words = [
         </span>
       ))}
     </p>
-    <p class="manifesto-scrub__sign">— Yunus Siddique · Burhanpur, MP</p>
+
+    <div class="manifesto-scrub__rail" aria-hidden="true">
+      <span class="manifesto-scrub__rail-fill" data-manifesto-bar></span>
+    </div>
+
+    <p class="manifesto-scrub__sign">— Mohammad Yunus Siddique · Khandwa, MP</p>
   </div>
 </section>

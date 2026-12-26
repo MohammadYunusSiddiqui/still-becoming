@@ -1,0 +1,771 @@
+/* ============================================================================
+   src/styles/living.css
+   Unmistakable, alive, GPU-only kinetic polish layered cleanly onto the
+   beloved 3bc0b82 editorial aesthetic (#0D0E10 <-> #F2EDE3 <-> #D4532F).
+   Zero heavy filters, zero custom cursors, zero lag.
+   ============================================================================ */
+
+/* ---------- Live Pulsing Status Dots & IST Clock ---------- */
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-dark-muted);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+.live-dot--green {
+  background-color: var(--accent-live);
+  animation-name: livePulseGreen;
+}
+
+.live-dot--soft {
+  background-color: var(--accent);
+}
+
+@keyframes livePulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 83, 47, 0.55); }
+  50% { transform: scale(1.12); box-shadow: 0 0 0 6px rgba(212, 83, 47, 0); }
+}
+
+@keyframes livePulseGreen {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(72, 178, 114, 0.55); }
+  50% { transform: scale(1.12); box-shadow: 0 0 0 6px rgba(72, 178, 114, 0); }
+}
+
+.hero-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-clock--light {
+  color: var(--ink-light);
+}
+
+/* ---------- Hero: Per-Char Split Title, Slot-Word Rotator, Ken Burns, Seal ---------- */
+.split-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.role-rotator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.role-rotator__window {
+  height: 1.5em;
+  line-height: 1.5em;
+  overflow: hidden;
+}
+
+.role-rotator__track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.role-rotator__item {
+  height: 1.5em;
+  line-height: 1.5em;
+  white-space: nowrap;
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.scroll-cue__arrow {
+  display: inline-block;
+  animation: bobDown 1.7s ease-in-out infinite;
+}
+
+@keyframes bobDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* Ambient Ken Burns breath on full-bleed hero portrait */
+.split-hero__media {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.split-hero__img {
+  animation: kenBurnsBreath 18s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurnsBreath {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.05) translate3d(-0.6%, -0.8%, 0); }
+}
+
+/* Rotating circular SVG editorial seal on portrait */
+.hero-seal {
+  position: absolute;
+  right: clamp(0.9rem, 2vw, 1.5rem);
+  top: clamp(4.75rem, 8vw, 5.5rem);
+  width: clamp(84px, 8.5vw, 112px);
+  height: clamp(84px, 8.5vw, 112px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: rgba(13, 14, 16, 0.72);
+  border: 1px solid rgba(244, 241, 234, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-seal__svg {
+  width: 100%;
+  height: 100%;
+  animation: spinSlow 22s linear infinite;
+  will-change: transform;
+}
+
+.hero-seal__svg text {
+  fill: var(--ink-light);
+  font-family: var(--font-mono);
+  font-size: 8.6px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.hero-seal__core {
+  position: absolute;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  animation: bobDown 1.9s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 959px) {
+  .hero-seal {
+    top: auto;
+    bottom: 1rem;
+    right: 1rem;
+    width: 78px;
+    height: 78px;
+  }
+
+  .split-hero__caption {
+    top: 1rem;
+    bottom: auto;
+  }
+}
+
+/* Magnetic button sheen sweep */
+.btn-ed {
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.btn-ed::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.2) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 620ms var(--ease-expo);
+  pointer-events: none;
+}
+
+.btn-ed:hover::after {
+  transform: translateX(120%);
+}
+
+/* ---------- Velocity-Skew Marquee Ribbons ---------- */
+.marquee__skew {
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.marquee:hover .marquee__track {
+  animation-duration: 38s;
+}
+
+/* ---------- Pinned Manifesto Centerpiece ---------- */
+.manifesto-scrub {
+  position: relative;
+  min-height: 68svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .manifesto-scrub {
+    min-height: 100svh;
+  }
+}
+
+.manifesto-scrub__ghost {
+  position: absolute;
+  left: -10%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(5rem, 16vw, 15rem);
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(244, 241, 234, 0.055);
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.manifesto-scrub__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.manifesto-scrub__rail {
+  width: 100%;
+  height: 2px;
+  background-color: rgba(244, 241, 234, 0.14);
+  overflow: hidden;
+}
+
+.manifesto-scrub__rail-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* ---------- Chapter 01: Sticky ID Card, Warm Portrait Sheen, Mini Ticker ---------- */
+@media (min-width: 900px) {
+  .person-card--sticky {
+    position: sticky;
+    top: 5.5rem;
+    align-self: start;
+  }
+}
+
+.person-card__focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.person-feature__sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 20%, rgba(212, 83, 47, 0.24) 48%, rgba(255, 255, 255, 0.18) 54%, transparent 78%);
+  transform: translateX(-115%);
+  transition: transform 780ms var(--ease-expo);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.person-feature__frame:hover .person-feature__sheen {
+  transform: translateX(115%);
+}
+
+.mini-ticker {
+  margin-top: 0.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule-dark);
+  overflow: hidden;
+  width: 100%;
+}
+
+.mini-ticker__track {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dark-muted);
+  animation: miniTicker 22s linear infinite;
+  will-change: transform;
+}
+
+.mini-ticker__track i {
+  font-style: normal;
+  color: var(--accent);
+  margin-left: 1.5rem;
+}
+
+@keyframes miniTicker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Chapter 02: Scanning Protocol Box & Interactive Tech Chips ---------- */
+.philosophy-box--scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.philosophy-scan-bar {
+  position: absolute;
+  top: 0;
+  left: -35%;
+  width: 35%;
+  height: 2.5px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: scanLine 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes scanLine {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(390%); }
+}
+
+.philosophy-grid li {
+  transition:
+    transform 260ms var(--ease-expo),
+    background-color 260ms ease,
+    border-color 260ms ease;
+}
+
+.philosophy-grid li:hover {
+  transform: translateX(6px);
+  border-color: var(--accent);
+}
+
+.philosophy-arrow {
+  transition: transform 260ms var(--ease-expo), color 260ms ease;
+}
+
+.philosophy-grid li:hover .philosophy-arrow {
+  transform: translateX(4px);
+  color: var(--accent);
+}
+
+.skill-box--kinetic {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-box__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: var(--accent);
+  transform-origin: left center;
+}
+
+.skill-chips {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.45rem !important;
+  padding: 0;
+  margin-top: 0.25rem;
+}
+
+.skill-chips li {
+  list-style: none;
+  border: 1px solid var(--rule-dark-strong) !important;
+  padding: 0.3rem 0.65rem !important;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem !important;
+  letter-spacing: 0.04em;
+  background-color: transparent;
+  color: var(--ink-dark);
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms var(--ease-snap);
+}
+
+.skill-chips li::before {
+  display: none !important;
+}
+
+.skill-chips li:hover {
+  background-color: var(--surface-obsidian);
+  color: var(--ink-light);
+  border-color: var(--surface-obsidian) !important;
+  transform: translateY(-2px);
+}
+
+/* ---------- Chapter 03: Kinetic CSS Artwork Preview Slots & Orbital Ring ---------- */
+.works-sticky__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.orbital-badge {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+}
+
+.orbital-badge__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed var(--accent);
+  animation: spinSlow 9s linear infinite;
+}
+
+.orbital-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+.work-card__frame {
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.art-slot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* Project 01 — Jashn-e-Shadi animated architectural wedding arch artwork */
+.art-slot--wedding {
+  background: radial-gradient(circle at 50% 42%, #f8f2e6 0%, #eadbc5 68%, #dbc4a6 100%);
+  color: #3f2818;
+}
+
+.art-arch {
+  position: absolute;
+  bottom: -14%;
+  border-radius: 999px 999px 0 0;
+  border: 1.5px solid rgba(212, 83, 47, 0.45);
+  pointer-events: none;
+}
+
+.art-arch--outer {
+  width: min(74%, 340px);
+  height: 92%;
+  animation: archBreathe 6.5s ease-in-out infinite;
+}
+
+.art-arch--inner {
+  width: min(54%, 248px);
+  height: 76%;
+  border-color: rgba(63, 40, 24, 0.25);
+  animation: archBreathe 6.5s ease-in-out 0.8s infinite reverse;
+}
+
+@keyframes archBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.045); opacity: 1; }
+}
+
+.art-monogram {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  line-height: 1;
+  color: #2c1c12;
+  letter-spacing: -0.04em;
+  transform: translateY(-10%);
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(-10%); }
+  50% { transform: translateY(-17%); }
+}
+
+/* Project 02 — College Management System animated repo blueprint artwork */
+.art-slot--repo {
+  background-color: #111316;
+  color: var(--ink-light);
+}
+
+.art-grid {
+  position: absolute;
+  inset: -40px;
+  background-image:
+    linear-gradient(rgba(244, 241, 234, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 241, 234, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  animation: gridDrift 14s linear infinite;
+}
+
+@keyframes gridDrift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(36px, 36px); }
+}
+
+.art-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow: 0 0 18px rgba(212, 83, 47, 0.55);
+  animation: verticalScan 3.8s ease-in-out infinite;
+}
+
+@keyframes verticalScan {
+  0% { top: 8%; opacity: 0.25; }
+  50% { top: 86%; opacity: 1; }
+  100% { top: 8%; opacity: 0.25; }
+}
+
+.art-bars {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+  height: 68px;
+  transform: translateY(-12px);
+}
+
+.art-bars span {
+  width: 14px;
+  border-radius: 2px 2px 0 0;
+  background-color: var(--accent);
+  animation: barPulse 2.4s ease-in-out infinite;
+}
+
+.art-bars span:nth-child(1) { height: 42%; animation-delay: 0s; opacity: 0.65; }
+.art-bars span:nth-child(2) { height: 85%; animation-delay: 0.25s; }
+.art-bars span:nth-child(3) { height: 58%; animation-delay: 0.5s; opacity: 0.8; }
+.art-bars span:nth-child(4) { height: 100%; animation-delay: 0.75s; background-color: var(--ink-light); }
+
+@keyframes barPulse {
+  0%, 100% { transform: scaleY(0.86); transform-origin: bottom; }
+  50% { transform: scaleY(1.06); transform-origin: bottom; }
+}
+
+.art-meta {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.85rem;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.42rem 0.7rem;
+  background-color: rgba(251, 250, 247, 0.88);
+  border: 1px solid rgba(16, 17, 19, 0.12);
+}
+
+.art-meta--dark {
+  background-color: rgba(13, 14, 16, 0.86);
+  border-color: rgba(244, 241, 234, 0.16);
+}
+
+.art-meta__tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dark);
+}
+
+.art-meta--dark .art-meta__tag {
+  color: var(--ink-light);
+}
+
+.blink-caret {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 700;
+  animation: blinkCaret 0.9s steps(2, start) infinite;
+}
+
+@keyframes blinkCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ---------- Chapter 04: Sweeping Copper Curtain Hover on Goal Rows ---------- */
+.future-pillar--curtain {
+  position: relative;
+  overflow: hidden;
+  padding-inline: 1rem;
+  margin-inline: -1rem;
+  border-radius: 2px;
+}
+
+.future-pillar__bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-expo);
+  z-index: 0;
+}
+
+.future-pillar--curtain > *:not(.future-pillar__bg) {
+  position: relative;
+  z-index: 1;
+  transition: color 300ms ease, transform 360ms var(--ease-expo);
+}
+
+.future-pillar--curtain:hover .future-pillar__bg {
+  transform: scaleX(1);
+}
+
+.future-pillar--curtain:hover .future-pillar__idx,
+.future-pillar--curtain:hover h3,
+.future-pillar--curtain:hover p {
+  color: #fff;
+  transform: translateX(6px);
+}
+
+/* ---------- Footer: Giant Continuous Ghost Watermark Marquee ---------- */
+.ed-footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.ed-footer__watermark {
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule-light);
+  padding-bottom: 1.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  pointer-events: none;
+  user-select: none;
+}
+
+.ed-footer__watermark-track {
+  display: flex;
+  width: max-content;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(244, 241, 234, 0.14);
+  animation: miniTicker 32s linear infinite;
+  will-change: transform;
+}
+
+.footer-top-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule-light-strong);
+  color: var(--ink-light) !important;
+  transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease;
+}
+
+.footer-top-btn:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------- Pause All Ambient Keyframes When Browser Tab Is Hidden ---------- */
+.is-tab-hidden .split-hero__img,
+.is-tab-hidden .hero-seal__svg,
+.is-tab-hidden .hero-seal__core,
+.is-tab-hidden .scroll-cue__arrow,
+.is-tab-hidden .live-dot,
+.is-tab-hidden .mini-ticker__track,
+.is-tab-hidden .philosophy-scan-bar,
+.is-tab-hidden .orbital-badge__ring,
+.is-tab-hidden .art-arch,
+.is-tab-hidden .art-monogram,
+.is-tab-hidden .art-grid,
+.is-tab-hidden .art-scan,
+.is-tab-hidden .art-bars span,
+.is-tab-hidden .blink-caret,
+.is-tab-hidden .ed-footer__watermark-track {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Accessibility: Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .split-hero__img,
+  .hero-seal__svg,
+  .hero-seal__core,
+  .scroll-cue__arrow,
+  .live-dot,
+  .mini-ticker__track,
+  .philosophy-scan-bar,
+  .orbital-badge__ring,
+  .art-arch,
+  .art-monogram,
+  .art-grid,
+  .art-scan,
+  .art-bars span,
+  .blink-caret,
+  .ed-footer__watermark-track {
+    animation: none !important;
+  }
+
+  .manifesto-scrub {
+    min-height: auto;
+  }
+
+  .manifesto-scrub__rail-fill {
+    transform: scaleX(1) !important;
+  }
+}

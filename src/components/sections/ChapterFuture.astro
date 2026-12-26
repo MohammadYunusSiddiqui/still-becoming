@@ -1,5 +1,7 @@
 ---
-// Chapter 04 — The Future & Verified-Only Contact Card (clean 3bc0b82 Paper Band)
+// Chapter 04 — The Future & Verified-Only Contact Card (Warm Paper Band)
+// - Sweeping copper curtain hover on goal rows
+// - Dark obsidian Contact card with live ticking IST clock & confirmed Khandwa/Burhanpur locations
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 
@@ -43,9 +45,16 @@ const contactRows = [
     copyValue: null,
   },
   {
-    label: 'Location',
+    label: 'Based In',
     href: null,
-    text: PROFILE.currentLocation ?? `${PROFILE.educationLocation} (educational background)`,
+    text: PROFILE.currentLocation,
+    external: false,
+    copyValue: null,
+  },
+  {
+    label: 'Education',
+    href: null,
+    text: PROFILE.educationLocation,
     external: false,
     copyValue: null,
   },
@@ -79,7 +88,8 @@ const contactRows = [
 
     <div class="future-pillars" data-anim="wave-group">
       {PROFILE.futureDirection.pillars.map((pillar) => (
-        <div class="future-pillar">
+        <div class="future-pillar future-pillar--curtain">
+          <span class="future-pillar__bg" aria-hidden="true"></span>
           <span class="future-pillar__idx">{`{ ${pillar.index} }`}</span>
           <h3>{pillar.title}</h3>
           <p>{pillar.detail}</p>
@@ -96,7 +106,10 @@ const contactRows = [
       <div class="contact-card" data-anim="flip-up">
         <div class="contact-card__head">
           <h3>{contact.heading}</h3>
-          <span class="pill pill--live">OPEN</span>
+          <span class="pill pill--live">
+            <span class="live-dot live-dot--green" aria-hidden="true"></span>
+            OPEN
+          </span>
         </div>
         <p>{contact.subtext}</p>
 
@@ -125,6 +138,13 @@ const contactRows = [
               </dd>
             </div>
           ))}
+          <div class="contact-card__row">
+            <dt>Local Time</dt>
+            <dd class="hero-clock hero-clock--light">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-ist-clock>--:--:-- IST</span>
+            </dd>
+          </div>
         </dl>
       </div>
     </div>

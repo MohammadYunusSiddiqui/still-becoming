@@ -1,7 +1,8 @@
 ---
-// Chapter 02 — The Journey (clean 3bc0b82 Warm Paper Band)
-// Oversized timeline rows + vertical orange drawing spine matched to content height +
-// dark obsidian Learning Protocol box (4 compact principles) + 3 crisp white elevated tech cards.
+// Chapter 02 — The Journey (Warm Paper Band)
+// - Vertical drawing copper timeline spine with glowing pulsing nodes
+// - Dark obsidian Learning Protocol box with scanning copper accent beam
+// - 3 crisp white elevated Technology cards with drawing top border & interactive chips
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 import { LEARNING_PHILOSOPHY, SKILL_GROUPS } from '../../data/skills.js';
@@ -27,14 +28,17 @@ const ch = CHAPTERS[1];
       <div class="ch-head__rule" data-ink-line aria-hidden="true"></div>
     </header>
 
-    <!-- Drawing Vertical Timeline matched cleanly to actual content height -->
     <div class="timeline-wrap" data-journey-timeline>
       <span class="timeline-spine-rail" aria-hidden="true"></span>
       <span class="timeline-spine-fill" data-journey-spine aria-hidden="true"></span>
 
       <div class="timeline-list">
         {PROFILE.journeyTimeline.map((entry, idx) => (
-          <article class="timeline-row" data-timeline-item data-anim={idx % 2 === 0 ? 'slide-left' : 'slide-right'}>
+          <article
+            class="timeline-row timeline-row--kinetic"
+            data-timeline-item
+            data-anim-repeat={idx % 2 === 0 ? 'slide-left' : 'slide-right'}
+          >
             <span class="timeline-node" data-timeline-node aria-hidden="true"></span>
             <div class="timeline-row__meta">
               <span class="timeline-row__period">{`${entry.index} — ${entry.period}`}</span>
@@ -51,8 +55,9 @@ const ch = CHAPTERS[1];
     </div>
 
     <div class="journey-lower">
-      <!-- Dark Obsidian Learning Protocol Box (3bc0b82 signature contrast!) -->
-      <div class="philosophy-box" data-anim="flip-up">
+      <!-- Dark Obsidian Learning Protocol Box with continuous scanning copper edge -->
+      <div class="philosophy-box philosophy-box--scan" data-anim="flip-up">
+        <span class="philosophy-scan-bar" aria-hidden="true"></span>
         <div class="philosophy-box__head">
           <span class="meta-tag meta-tag--accent" data-hover-decode="( LEARNING PROTOCOL )">
             ( LEARNING PROTOCOL )
@@ -64,13 +69,12 @@ const ch = CHAPTERS[1];
             <li>
               <span class="philosophy-step">{item.step}</span>
               <span>{item.label}</span>
-              <span aria-hidden="true">→</span>
+              <span class="philosophy-arrow" aria-hidden="true">→</span>
             </li>
           ))}
         </ol>
       </div>
 
-      <!-- 3 Crisp White Elevated Technology Cards (truthful labels, zero fake %) -->
       <div class="learning-head" data-anim="slide-left">
         <span class="meta-tag meta-tag--accent">( LEARNING &amp; TECHNOLOGY )</span>
         <h3>Current Stage — Honestly Mapped</h3>
@@ -78,13 +82,14 @@ const ch = CHAPTERS[1];
 
       <div class="skills-grid skills-grid--three" data-anim="wave-group">
         {SKILL_GROUPS.map((group) => (
-          <div class="skill-box">
+          <div class="skill-box skill-box--kinetic">
+            <span class="skill-box__bar" data-ink-line aria-hidden="true"></span>
             <span class={`pill ${group.tone === 'accent' ? 'pill--accent' : group.tone === 'muted' ? 'pill--muted' : ''}`}>
               {group.label}
             </span>
             <h4>{group.title}</h4>
             <p>{group.note}</p>
-            <ul>
+            <ul class="skill-chips">
               {group.items.map((item) => (
                 <li>{item}</li>
               ))}

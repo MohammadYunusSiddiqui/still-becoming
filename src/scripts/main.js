@@ -1,12 +1,11 @@
 // ============================================================================
 // src/scripts/main.js
-// Clean modular entry point:
-// interactions + Lenis smooth scroll + hover decode + CSS-3D portrait depth +
-// Web Audio sound engine + GSAP ScrollTrigger choreography.
+// Clean modular entry point booting all living motion engines cleanly.
 // ============================================================================
 
 import { initInteractions } from './interactions.js';
 import { initSmoothScroll } from './smoothScroll.js';
+import { initAmbientMotion } from './ambientMotion.js';
 import { initHoverEffects } from './hoverEffects.js';
 import { initInteractiveDepth } from './interactiveDepth.js';
 import { initSoundUI } from './soundEngine.js';
@@ -19,6 +18,7 @@ function boot() {
   initSoundUI();
   initInteractiveDepth();
   initAnimations();
+  initAmbientMotion();
 }
 
 if (document.readyState === 'loading') {

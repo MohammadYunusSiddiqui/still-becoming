@@ -1,30 +1,46 @@
 ---
-// Monumental obsidian back cover footer.
+// Monumental Living Back Cover Footer with continuous ghost marquee & magnetic Top button.
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
+import RollingText from '../ui/RollingText.astro';
 ---
 
 <footer class="ed-footer" aria-label="Back cover">
+  <div class="ed-footer__watermark" aria-hidden="true">
+    <div class="ed-footer__watermark-track">
+      <span>STILL BECOMING · {PROFILE.fullName.toUpperCase()} · KHANDWA, MP · </span>
+      <span>STILL BECOMING · {PROFILE.fullName.toUpperCase()} · KHANDWA, MP · </span>
+    </div>
+  </div>
+
   <div class="container">
     <div class="ed-footer__top">
       <div data-anim="slide-up-big">
         <p class="ed-footer__big">STILL <em>becoming.</em></p>
-        <p style="margin-top:0.85rem;color:var(--ink-light-muted);max-width:46ch;">
+        <p style="margin-top:0.9rem;color:var(--ink-light-muted);max-width:48ch;">
           Built honestly for {PROFILE.fullName} — Astro, Lenis, GSAP, ScrollTrigger, Vanilla JS, Web Audio API &amp; modular CSS.
         </p>
       </div>
 
       <ul class="ed-footer__links">
         {CHAPTERS.map((ch) => (
-          <li><a href={`#${ch.id}`}>{`${ch.number}. ${ch.navLabel}`}</a></li>
+          <li>
+            <a href={`#${ch.id}`}>
+              <RollingText text={`${ch.number}. ${ch.navLabel}`} />
+            </a>
+          </li>
         ))}
-        <li><a href="#cover">↑ Top</a></li>
+        <li>
+          <a href="#cover" class="footer-top-btn" data-magnetic>
+            <RollingText text="↑ Top" />
+          </a>
+        </li>
       </ul>
     </div>
 
     <div class="ed-footer__bottom">
       <span>{`{ ${PROFILE.fullName} · Edition 01 · No fake claims }`}</span>
-      <span>Burhanpur, MP · 2021–2026</span>
+      <span>Khandwa, MP · Edu: Burhanpur (2021–2026)</span>
     </div>
   </div>
 </footer>
