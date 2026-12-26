@@ -145,6 +145,18 @@ export function initPaperReveals() {
     });
   });
 
+  // 5c. Project image frame clip-path reveal
+  document.querySelectorAll('[data-work-frame]').forEach((el) => {
+    gsap.from(el, {
+      clipPath: 'inset(10% 0% 0% 0%)',
+      opacity: 0,
+      duration: 0.72,
+      ease: MOTION.ease,
+      clearProps: 'clipPath,opacity',
+      scrollTrigger: triggerFor(el),
+    });
+  });
+
   // 6. Staggered wave on child items (traits, philosophy rows, future pillars)
   document.querySelectorAll('[data-anim="wave-group"]').forEach((group) => {
     const items = group.children;

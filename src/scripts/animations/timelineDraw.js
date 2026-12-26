@@ -1,34 +1,72 @@
 // ============================================================================
 // src/scripts/animations/timelineDraw.js
-// Right-edge scroll progress rail + warm chapter chime trigger on scroll.
+// 1. Thin top orange scroll progress bar (0% -> 100%, works across viewports)
+// 2. Chapter 02 vertical drawing timeline spine matching actual content height
+// 3. Gentle warm chapter chime when entering a new band (only if Sound is On)
 // ============================================================================
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { sound } from '../soundEngine.js';
 
-export function initTimelineDraw() {
-  const edgeFill = document.querySelector('[data-edge-progress]');
-  if (edgeFill) {
-    gsap.to(edgeFill, {
-      scaleY: 1,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: document.body,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.2,
-      },
-    });
+export function initTimelineDraw({ reduced = false } = {}) {
+  const topFill = document.querySelector('[data-scroll-progress]');
+
+  if (topFill) {
+    if (reduced) {
+      const updateSimple = () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+        topFill.style.transform = `scaleX(${ratio})`;
+      };
+      updateSimple();
+      window.addEventListener('scroll', updateSimple, { passive: true });
+      window.addEventListener('resize', updateSimple, { passive: true });
+    } else {
+      gsap.to(topFill, {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.15,
+          invalidateOnRefresh: true,
+        },
+      });
+    }
   }
 
-  // Trigger a gentle harmonic sound chime when entering a new chapter band
-  document.querySelectorAll('[data-ch-index]').forEach((section) => {
-    const idx = Number(section.dataset.chIndex) || 0;
-    ScrollTrigger.create({
-      trigger: section,
-      start: 'top 55%',
-      onEnter: () => sound.chapterChime(idx),
+  // Chapter 02 vertical drawing timeline line matched cleanly to content height
+  const wrap = document.querySelector('[data-journey-timeline]');
+  const spine = document.querySelector('[data-journey-spine]');
+  if (wrap && spine && !reduced) {
+    gsap.fromTo(
+      spine,
+      { scaleY: 0 },
+      {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: wrap,
+          start: 'top 76%',
+          end: 'bottom 68%',
+          scrub: 0.35,
+          invalidateOnRefresh: true,
+        },
+      }
+    );
+  }
+
+  // Subtle harmonic sound cue when entering chapters (ignored unless Sound On)
+  if (!reduced) {
+    document.querySelectorAll('[data-ch-index]').forEach((section) => {
+      const idx = Number(section.dataset.chIndex) || 0;
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'top 58%',
+        onEnter: () => sound.chapterChime(idx),
+      });
     });
-  });
+  }
 }

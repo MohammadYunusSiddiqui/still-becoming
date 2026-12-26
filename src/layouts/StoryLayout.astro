@@ -1,8 +1,12 @@
 ---
 // ============================================================================
 // src/layouts/StoryLayout.astro
-// High-contrast editorial shell: Space Grotesk + Newsreader + JetBrains Mono,
-// numeric 000->100 preloader curtain, right-edge progress rail, and sound UI.
+// Editorial shell with:
+// - Trimmed Google Fonts (font-display: swap) + preconnect
+// - Smart, non-blocking, indeterminate loader (shows only if critical shell
+//   takes >260ms on first visit in a session; zero fake percentage counter!)
+// - Razor-thin top scroll progress line
+// - Deferred client script bundle
 // ============================================================================
 
 import '../styles/tokens.css';
@@ -29,36 +33,100 @@ const { title, description } = Astro.props;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <script is:inline>
+      // Mark JS availability immediately so content stays 100% visible if JS fails
+      document.documentElement.classList.add('has-js');
+    </script>
   </head>
   <body>
     <a href="#main-story" class="skip-link">Skip to story</a>
 
-    <!-- Numeric 000 -> 100 Preloader Curtain -->
-    <div class="preloader" data-preloader aria-hidden="true">
-      <div class="preloader__top">
-        <span>( YUNUS SIDDIQUE )</span>
-        <span>EDITION // 01</span>
-      </div>
-      <div class="preloader__center">
-        <p class="preloader__title">STILL <em>becoming.</em></p>
-      </div>
-      <div class="preloader__bottom">
-        <div class="preloader__row">
-          <span class="preloader__counter" data-preloader-counter>000</span>
-          <span class="preloader__meta">Loading story &amp; audio engine</span>
+    <!-- Smart Indeterminate Loader (hidden by default; shows ONLY after ~260ms if initial shell isn't ready) -->
+    <div class="smart-loader" data-smart-loader role="status" aria-live="polite" aria-hidden="true">
+      <div class="smart-loader__inner">
+        <p class="smart-loader__logo">STILL <em>becoming.</em></p>
+        <div class="smart-loader__track" aria-hidden="true">
+          <div class="smart-loader__line"></div>
         </div>
-        <div class="preloader__bar">
-          <div class="preloader__bar-fill" data-preloader-bar></div>
-        </div>
+        <p class="smart-loader__msg">Preparing the story...</p>
       </div>
     </div>
 
-    <!-- Subtle Right-Edge Scroll Progress Rail -->
-    <div class="edge-progress" aria-hidden="true">
-      <div class="edge-progress__fill" data-edge-progress></div>
+    <script is:inline>
+      (function () {
+        var el = document.querySelector('[data-smart-loader]');
+        if (!el) return;
+
+        var KEY = 'sb_loader_seen';
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = false;
+
+        try {
+          seen = sessionStorage.getItem(KEY) === '1';
+        } catch (e) {
+          seen = false;
+        }
+
+        // Skip if reduced-motion or already seen in this browser session
+        if (reduced || seen) {
+          el.remove();
+          return;
+        }
+
+        // Mark session seen safely
+        try {
+          sessionStorage.setItem(KEY, '1');
+        } catch (e) {}
+
+        var dismissed = false;
+        var showTimer = null;
+        var maxTimer = null;
+
+        function dismiss() {
+          if (dismissed) return;
+          dismissed = true;
+          clearTimeout(showTimer);
+          clearTimeout(maxTimer);
+          el.classList.remove('is-visible');
+          el.classList.add('is-leaving');
+          el.setAttribute('aria-hidden', 'true');
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 360);
+        }
+
+        // Never flash on fast connections — show only if DOM is still loading after 260ms
+        showTimer = setTimeout(function () {
+          if (dismissed || document.readyState !== 'loading') {
+            dismiss();
+            return;
+          }
+          el.classList.add('is-visible');
+          el.setAttribute('aria-hidden', 'false');
+        }, 260);
+
+        // Dismiss immediately on critical DOM readiness (do NOT wait for all images or fonts)
+        if (document.readyState === 'interactive' || document.readyState === 'complete') {
+          dismiss();
+        } else {
+          document.addEventListener('DOMContentLoaded', dismiss, { once: true });
+        }
+
+        // Safety fallback for bfcache back/forward & stalled connections
+        window.addEventListener('pageshow', function (ev) {
+          if (ev.persisted) dismiss();
+        });
+        maxTimer = setTimeout(dismiss, 1800);
+      })();
+    </script>
+
+    <!-- Thin Top Viewport Scroll Progress Indicator -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__fill" data-scroll-progress></div>
     </div>
 
     <slot />

@@ -1,13 +1,13 @@
 ---
-// 60/40 Asymmetric Split-Screen Hero (inspired by Gianluca + Nothin').
-// Left: Stark paper editorial typography + bracketed mono tags.
-// Right: Full-bleed cleaned studio portrait of Yunus Siddique (OPTIC 01).
+// Home — 60/40 Asymmetric Split-Screen Hero
+// LCP portrait prioritized with <picture> WebP srcset, explicit dimensions,
+// fetchpriority="high", and eager loading.
 import { PROFILE } from '../../data/profile.js';
 
 const cover = PROFILE.photos.coverPortrait;
 ---
 
-<section class="split-hero" id="cover" aria-label="Opening cover">
+<section class="split-hero" id="cover" aria-label="Home">
   <div class="split-hero__left">
     <div class="split-hero__eyebrow" data-hero-item>
       <span class="pill pill--accent">{`{ ${PROFILE.fullName} }`}</span>
@@ -17,10 +17,10 @@ const cover = PROFILE.photos.coverPortrait;
     <div class="split-hero__headline">
       <h1 class="split-hero__title" data-hero-title>
         <span class="split-hero__title-row">
-          <span class="split-hero__title-inner" data-kinetic-x="-32">STILL</span>
+          <span class="split-hero__title-inner" data-kinetic-x="-24">STILL</span>
         </span>
         <span class="split-hero__title-row split-hero__title-row--serif">
-          <span class="split-hero__title-inner" data-kinetic-x="36">
+          <span class="split-hero__title-inner" data-kinetic-x="28">
             becoming<span class="split-hero__dot">.</span>
           </span>
         </span>
@@ -28,7 +28,7 @@ const cover = PROFILE.photos.coverPortrait;
 
       <p class="split-hero__sub" data-hero-item>{PROFILE.subtitle}</p>
       <p class="split-hero__desc" data-hero-item>
-        {PROFILE.roleLine}. Diploma in Computer Science Engineering ({PROFILE.education.period}) — learning deeply, debugging honestly, and turning curiosity into real work.
+        {PROFILE.roleLine} · Diploma in Computer Science ({PROFILE.education.period}).
       </p>
 
       <div class="split-hero__actions" data-hero-item>
@@ -37,31 +37,37 @@ const cover = PROFILE.photos.coverPortrait;
           <span aria-hidden="true">→</span>
         </a>
         <a href="#creation" class="btn-ed btn-ed--ghost">
-          <span data-hover-decode="VIEW WORKS">View Works</span>
+          <span data-hover-decode="VIEW PROJECTS">View Projects</span>
           <span aria-hidden="true">↓</span>
         </a>
       </div>
     </div>
 
     <div class="split-hero__foot" data-hero-item>
-      <span>{`{ 04 Chapters · Person · Journey · Creation · Future }`}</span>
+      <span>{`{ Person · Journey · Creation · Future }`}</span>
       <span>Scroll Down ↓</span>
     </div>
   </div>
 
   <div class="split-hero__right" data-hero-photo>
-    <img
-      src={cover.src}
-      alt={cover.alt}
-      class="split-hero__img"
-      loading="eager"
-      decoding="async"
-      data-hero-img
-    />
+    <picture>
+      <source type="image/webp" srcset={cover.srcsetWebp} sizes={cover.sizes} />
+      <img
+        src={cover.fallback}
+        alt={cover.alt}
+        width={cover.width}
+        height={cover.height}
+        class="split-hero__img"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        data-hero-img
+      />
+    </picture>
     <div class="split-hero__img-scrim" aria-hidden="true"></div>
     <div class="split-hero__caption">
-      <span>( OPTIC 01 // PORTRAIT )</span>
-      <span>2021–2026</span>
+      <span>( {cover.label} )</span>
+      <span>{PROFILE.education.period}</span>
     </div>
   </div>
 </section>

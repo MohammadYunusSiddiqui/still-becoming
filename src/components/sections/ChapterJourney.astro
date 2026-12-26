@@ -1,5 +1,7 @@
 ---
-// Chapter 02 — The Journey (Inverted Warm Paper Band)
+// Section 02 — The Journey & Learning / Technology (Warm Cream Band)
+// Features a smooth drawing vertical timeline line synced to scroll (no scroll
+// lock), 4 concise learning principles, and exactly 3 truthful tech categories.
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 import { LEARNING_PHILOSOPHY, SKILL_GROUPS } from '../../data/skills.js';
@@ -7,7 +9,7 @@ import { LEARNING_PHILOSOPHY, SKILL_GROUPS } from '../../data/skills.js';
 const ch = CHAPTERS[1];
 ---
 
-<section class="band band--paper" id={ch.id} data-ch-index="1" aria-label="Chapter 02 — The Journey">
+<section class="band band--paper" id={ch.id} data-ch-index="1" aria-label="The Journey">
   <span class="ghost-num" data-ghost-num aria-hidden="true">02</span>
 
   <div class="container">
@@ -25,44 +27,57 @@ const ch = CHAPTERS[1];
       <div class="ch-head__rule" data-ink-line aria-hidden="true"></div>
     </header>
 
-    <div class="timeline-list">
-      {PROFILE.journeyTimeline.map((entry, idx) => (
-        <article class="timeline-row" data-anim={idx % 2 === 0 ? 'slide-left' : 'slide-right'}>
-          <div class="timeline-row__meta">
-            <span class="timeline-row__period">{`{ ${entry.period} }`}</span>
-            <span class={`pill ${idx === 2 ? 'pill--accent' : ''}`}>{entry.tag}</span>
-          </div>
-          <div>
-            <h3 class="timeline-row__title">{entry.title}</h3>
-            <p class="timeline-row__place">{entry.place}</p>
-            <p class="timeline-row__body">{entry.body}</p>
-            <p class="meta-tag meta-tag--accent" style="margin-top: 0.65rem;">// {entry.note}</p>
-          </div>
-        </article>
-      ))}
+    <!-- Drawing Vertical Timeline matched to actual content height -->
+    <div class="timeline-wrap" data-journey-timeline>
+      <span class="timeline-spine-rail" aria-hidden="true"></span>
+      <span class="timeline-spine-fill" data-journey-spine aria-hidden="true"></span>
+
+      <div class="timeline-list">
+        {PROFILE.journeyTimeline.map((entry, idx) => (
+          <article class="timeline-row" data-anim="slide-left">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-row__meta">
+              <span class="timeline-row__period">{`${entry.index} — ${entry.period}`}</span>
+              <span class={`pill ${idx === 2 ? 'pill--accent' : ''}`}>{entry.tag}</span>
+            </div>
+            <div>
+              <h3 class="timeline-row__title">{entry.title}</h3>
+              <p class="timeline-row__place">{entry.place}</p>
+              <p class="timeline-row__body">{entry.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
 
+    <!-- Compact 4-Principle Learning Approach -->
     <div class="journey-lower">
       <div class="philosophy-box" data-anim="flip-up">
-        <span class="meta-tag meta-tag--accent" data-hover-decode="( LEARNING PROTOCOL )">( LEARNING PROTOCOL )</span>
-        <h3>{LEARNING_PHILOSOPHY.heading}</h3>
-        <p>{LEARNING_PHILOSOPHY.intro}</p>
+        <div class="philosophy-box__head">
+          <span class="meta-tag meta-tag--accent">( APPROACH )</span>
+          <h3>{LEARNING_PHILOSOPHY.heading}</h3>
+        </div>
         <ol class="philosophy-grid" data-anim="wave-group">
-          {LEARNING_PHILOSOPHY.habits.map((h) => (
+          {LEARNING_PHILOSOPHY.principles.map((item) => (
             <li>
-              <span class="philosophy-step">{h.step}</span>
-              <span>{h.label}</span>
-              <span aria-hidden="true">→</span>
+              <span class="philosophy-step">{item.step}</span>
+              <span>{item.label}</span>
             </li>
           ))}
         </ol>
       </div>
 
-      <div class="skills-grid">
-        {SKILL_GROUPS.map((group, idx) => (
-          <div class="skill-box" data-anim={idx < 2 ? 'zoom' : 'unfold'}>
-            <span class={`pill ${group.tone === 'accent' ? 'pill--accent' : group.tone === 'sage' ? 'pill--live' : 'pill--muted'}`}>
-              {group.stamp}
+      <!-- Exactly 3 Truthful Learning & Technology Categories -->
+      <div class="learning-head" data-anim="slide-left">
+        <span class="meta-tag meta-tag--accent">( LEARNING &amp; TECHNOLOGY )</span>
+        <h3>Current Stage — Honestly Mapped</h3>
+      </div>
+
+      <div class="skills-grid skills-grid--three">
+        {SKILL_GROUPS.map((group) => (
+          <div class="skill-box" data-anim="zoom">
+            <span class={`pill ${group.tone === 'accent' ? 'pill--accent' : group.tone === 'muted' ? 'pill--muted' : ''}`}>
+              {group.label}
             </span>
             <h4>{group.title}</h4>
             <p>{group.note}</p>

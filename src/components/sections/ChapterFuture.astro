@@ -1,5 +1,6 @@
 ---
-// Chapter 04 — The Future & Contact (Inverted Warm Paper Band)
+// Section 05 — The Future & Contact (Warm Cream Band)
+// Only renders verified, existing contact details — unavailable fields stay hidden.
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 
@@ -7,7 +8,7 @@ const ch = CHAPTERS[3];
 const contact = PROFILE.contact;
 ---
 
-<section class="band band--paper" id={ch.id} data-ch-index="3" aria-label="Chapter 04 — The Future">
+<section class="band band--paper" id={ch.id} data-ch-index="3" aria-label="The Future">
   <span class="ghost-num" data-ghost-num aria-hidden="true">04</span>
 
   <div class="container">
@@ -25,10 +26,8 @@ const contact = PROFILE.contact;
       <div class="ch-head__rule" data-ink-line aria-hidden="true"></div>
     </header>
 
-    <div style="display:grid;gap:1rem;max-width:60ch;">
-      <p style="font-family:var(--font-display);font-size:clamp(1.35rem,1.1rem + 0.8vw,1.9rem);font-weight:500;letter-spacing:-0.025em;color:var(--ink-dark);line-height:1.3;" data-anim="curtain">
-        {PROFILE.futureDirection.lead}
-      </p>
+    <div class="future-lead-group">
+      <p class="future-lead" data-anim="curtain">{PROFILE.futureDirection.lead}</p>
       <p data-anim="slide-left">{PROFILE.futureDirection.body}</p>
     </div>
 
@@ -46,11 +45,10 @@ const contact = PROFILE.contact;
       <div class="contact-quote" data-anim="slide-left">
         <span class="pill pill--accent">( CLOSING NOTE )</span>
         <blockquote>“{PROFILE.futureDirection.closingStatement}”</blockquote>
-        <p class="meta-tag meta-tag--accent">// {PROFILE.futureDirection.marginNote}</p>
       </div>
 
       <div class="contact-card" data-anim="flip-up">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+        <div class="contact-card__head">
           <h3>{contact.heading}</h3>
           <span class="pill pill--live">OPEN</span>
         </div>
@@ -60,53 +58,59 @@ const contact = PROFILE.contact;
           <div class="contact-card__row">
             <dt>GitHub</dt>
             <dd>
-              <a href={contact.githubUrl} target="_blank" rel="noopener noreferrer" style="border-bottom:1px solid var(--accent);color:var(--ink-light);">
+              <a
+                href={contact.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link"
+              >
                 {contact.githubLabel} ↗
               </a>
             </dd>
           </div>
-          <div class="contact-card__row">
-            <dt>Email</dt>
-            <dd class={!contact.email ? 'is-placeholder' : ''}>
-              {contact.email ? (
-                <>
-                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
-                  <button type="button" class="copy-email-btn" data-copy-email={contact.email}>Copy</button>
-                </>
-              ) : (
-                'Editable — add email in src/data/profile.js'
-              )}
-            </dd>
-          </div>
-          <div class="contact-card__row">
-            <dt>Phone</dt>
-            <dd class={!contact.phone ? 'is-placeholder' : ''}>
-              {contact.phone ?? 'Editable — add contact number if desired'}
-            </dd>
-          </div>
-          <div class="contact-card__row">
-            <dt>LinkedIn</dt>
-            <dd class={!contact.linkedin ? 'is-placeholder' : ''}>
-              {contact.linkedin ? (
-                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">View LinkedIn ↗</a>
-              ) : (
-                'Editable — add LinkedIn URL in src/data/profile.js'
-              )}
-            </dd>
-          </div>
-          <div class="contact-card__row">
-            <dt>Instagram</dt>
-            <dd class={!contact.instagram ? 'is-placeholder' : ''}>
-              {contact.instagram ? (
-                <a href={contact.instagram} target="_blank" rel="noopener noreferrer">View Instagram ↗</a>
-              ) : (
-                'Editable — add Instagram URL in src/data/profile.js'
-              )}
-            </dd>
-          </div>
+
+          {contact.email && (
+            <div class="contact-card__row">
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${contact.email}`} class="contact-link">{contact.email}</a>
+                <button type="button" class="copy-email-btn" data-copy-email={contact.email}>Copy</button>
+              </dd>
+            </div>
+          )}
+
+          {contact.phone && (
+            <div class="contact-card__row">
+              <dt>Phone</dt>
+              <dd><a href={`tel:${contact.phone}`} class="contact-link">{contact.phone}</a></dd>
+            </div>
+          )}
+
+          {contact.linkedin && (
+            <div class="contact-card__row">
+              <dt>LinkedIn</dt>
+              <dd>
+                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" class="contact-link">
+                  LinkedIn Profile ↗
+                </a>
+              </dd>
+            </div>
+          )}
+
+          {contact.instagram && (
+            <div class="contact-card__row">
+              <dt>Instagram</dt>
+              <dd>
+                <a href={contact.instagram} target="_blank" rel="noopener noreferrer" class="contact-link">
+                  Instagram Profile ↗
+                </a>
+              </dd>
+            </div>
+          )}
+
           <div class="contact-card__row">
             <dt>Location</dt>
-            <dd>{PROFILE.currentLocation ?? `${PROFILE.educationLocation} (educational background)`}</dd>
+            <dd>{PROFILE.currentLocation ?? PROFILE.educationLocation}</dd>
           </div>
         </dl>
       </div>

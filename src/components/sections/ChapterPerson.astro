@@ -1,10 +1,13 @@
 ---
-// Chapter 01 — The Person (Inverted Deep Obsidian Band)
+// Section 01 — The Person (Deep Charcoal / Obsidian Band)
+// Refined concise narrative, generous quote space, clean profile card (no
+// repetitive skill tag pills), and lazy-loaded responsive WebP portrait.
 import { PROFILE } from '../../data/profile.js';
 import { CHAPTERS } from '../../data/chapters.js';
 
 const ch = CHAPTERS[0];
 const photo = PROFILE.photos.personPrimary;
+const story = PROFILE.personStory;
 ---
 
 <section class="band band--dark" id={ch.id} data-ch-index="0" aria-labelledby="heading-person">
@@ -26,7 +29,7 @@ const photo = PROFILE.photos.personPrimary;
     </header>
 
     <div class="person-split">
-      <aside class="person-card" data-anim="unfold" aria-label="Personal index card">
+      <aside class="person-card" data-anim="unfold" aria-label="Profile summary">
         <span class="meta-tag meta-tag--accent">{`{ ID // PROFILE }`}</span>
         <dl>
           <div class="person-card__row">
@@ -34,79 +37,73 @@ const photo = PROFILE.photos.personPrimary;
             <dd>{PROFILE.fullName}</dd>
           </div>
           <div class="person-card__row">
-            <dt>Primary Field</dt>
-            <dd>{PROFILE.primaryField}</dd>
+            <dt>Education</dt>
+            <dd>{PROFILE.education.degree} ({PROFILE.education.period})</dd>
           </div>
           <div class="person-card__row">
-            <dt>Education Location</dt>
-            <dd>{PROFILE.educationLocation}</dd>
+            <dt>Current Focus</dt>
+            <dd>{story.currentFocus}</dd>
           </div>
           <div class="person-card__row">
-            <dt>Current Location</dt>
-            <dd class={!PROFILE.currentLocation ? 'is-editable' : ''}>
-              {PROFILE.currentLocation ?? 'Editable in src/data/profile.js'}
-            </dd>
+            <dt>Interests</dt>
+            <dd>{story.interests}</dd>
           </div>
           <div class="person-card__row">
             <dt>Languages</dt>
-            <dd>Hindi &amp; English</dd>
+            <dd>{story.languages}</dd>
           </div>
-          <div class="person-card__row">
-            <dt>Availability</dt>
-            <dd class={!PROFILE.freelanceAvailability ? 'is-editable' : ''}>
-              {PROFILE.freelanceAvailability ?? 'Freelance status pending'}
-            </dd>
-          </div>
+          {PROFILE.currentLocation && (
+            <div class="person-card__row">
+              <dt>Current Location</dt>
+              <dd>{PROFILE.currentLocation}</dd>
+            </div>
+          )}
+          {PROFILE.freelanceAvailability && (
+            <div class="person-card__row">
+              <dt>Availability</dt>
+              <dd>{PROFILE.freelanceAvailability}</dd>
+            </div>
+          )}
         </dl>
       </aside>
 
       <div class="person-story">
         <p class="person-story__lead" id="heading-person" data-anim="slide-left">
-          {PROFILE.personStory.lead}
+          {story.lead}
         </p>
 
-        {PROFILE.personStory.paragraphs.map((p) => (
+        {story.paragraphs.map((p) => (
           <p data-anim="slide-left">{p}</p>
         ))}
 
         <blockquote class="person-story__quote" data-anim="curtain">
-          “{PROFILE.personStory.pullQuote}”
+          “{story.pullQuote}”
         </blockquote>
-
-        <p class="meta-tag meta-tag--accent" data-anim="slide-left">
-          // {PROFILE.personStory.marginNote}
-        </p>
-
-        <ul class="person-traits" aria-label="Personal values" data-anim="wave-group">
-          {PROFILE.personStory.traits.map((trait) => (
-            <li>
-              <span aria-hidden="true">+</span>
-              <span>{trait}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
 
     <div class="person-feature">
       <figure class="person-feature__frame" data-anim="shutter-left">
-        <img
-          src={photo.src}
-          alt={photo.alt}
-          loading="eager"
-          decoding="async"
-          data-parallax-img
-        />
+        <picture>
+          <source type="image/webp" srcset={photo.srcsetWebp} sizes={photo.sizes} />
+          <img
+            src={photo.fallback}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            loading="lazy"
+            decoding="async"
+            data-parallax-img
+          />
+        </picture>
       </figure>
 
       <div class="person-feature__manifesto" data-anim="flip-up">
-        <span class="meta-tag meta-tag--accent" data-hover-decode="( REAL MINDSET )">( REAL MINDSET )</span>
+        <span class="meta-tag meta-tag--accent">( REAL MINDSET )</span>
         <h3>
           Building slowly beats <em>pretending fast.</em>
         </h3>
-        <p>
-          Using AI taught me what is possible. Now I am putting in the real hours—tracing logic by hand, fixing my own bugs, and learning every piece deeply enough to build without crutches.
-        </p>
+        <p>{story.manifestoBody}</p>
         <div class="work-card__actions">
           <a href="#journey" class="btn-ed btn-ed--dark">
             <span data-hover-decode="READ CHAPTER 02">Read Chapter 02</span>

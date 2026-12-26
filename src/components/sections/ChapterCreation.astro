@@ -1,28 +1,29 @@
 ---
-// Chapter 03 — The Creation (Pinned Split-Screen Works Showcase!)
-// Directly inspired by gianlucagradogna.com:
-// Left column scrolls full project cards; right column pins a giant numeric
-// counter (01 -> 02 -> 03) that updates smoothly via ScrollTrigger + sound tick!
+// Section 04 — The Creation (Deep Charcoal Band + Sticky Active Project Index)
+// Active project index stays synchronized with scrolling via IntersectionObserver.
+// Clear action labels: "View Live Website" vs "View Source Code".
 import { CHAPTERS } from '../../data/chapters.js';
-import { PROJECTS, NEXT_PROJECT_SHEET } from '../../data/projects.js';
+import { PROJECTS, NEXT_PROJECT_SLOT } from '../../data/projects.js';
 
 const ch = CHAPTERS[2];
 
 const indexItems = [
   ...PROJECTS.map((p) => ({
+    id: p.id,
     num: p.number,
     title: p.title,
     status: p.statusLabel,
   })),
   {
-    num: NEXT_PROJECT_SHEET.number,
-    title: NEXT_PROJECT_SHEET.title,
-    status: NEXT_PROJECT_SHEET.stamp,
+    id: 'next-build',
+    num: NEXT_PROJECT_SLOT.number,
+    title: NEXT_PROJECT_SLOT.title,
+    status: NEXT_PROJECT_SLOT.statusLabel,
   },
 ];
 ---
 
-<section class="band band--dark" id={ch.id} data-ch-index="2" aria-label="Chapter 03 — The Creation">
+<section class="band band--dark" id={ch.id} data-ch-index="2" aria-label="The Creation">
   <span class="ghost-num" data-ghost-num aria-hidden="true">03</span>
 
   <div class="container">
@@ -41,10 +42,11 @@ const indexItems = [
     </header>
 
     <div class="works-split">
-      <!-- Left Scrolling Project Dossiers -->
+      <!-- Scrolling Project Cards -->
       <div class="works-list">
-        {PROJECTS.map((project, idx) => (
+        {PROJECTS.map((project) => (
           <article
+            id={`project-${project.id}`}
             class="work-card"
             data-work-card
             data-work-num={project.number}
@@ -53,26 +55,37 @@ const indexItems = [
             data-anim="flip-up"
           >
             <div class="work-card__top">
-              <span class="meta-tag">{`{ N.${project.number} }`}</span>
-              <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+              <span class="meta-tag">{`{ PROJECT ${project.number} }`}</span>
+              <div class="work-card__badges">
                 <span class={`pill ${project.statusType === 'live' ? 'pill--live' : 'pill--accent'}`}>
                   {project.statusLabel}
                 </span>
-                {project.aiAssisted && <span class="pill pill--muted">AI-ASSISTED</span>}
+                {project.aiAssisted && <span class="pill pill--muted">AI-Assisted</span>}
               </div>
             </div>
 
-            <div class="work-card__frame">
-              <div>
-                <p class="work-card__frame-label">{project.statusLabel}</p>
-                <p class="work-card__frame-title">{project.imagePlaceholderTitle}</p>
-                <p class="work-card__frame-label">{project.imagePlaceholderNote}</p>
-              </div>
+            <div class="work-card__frame" data-work-frame>
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  class="work-card__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div class="work-card__slot">
+                  <span class="work-card__frame-label">Image Replacement Area</span>
+                  <p class="work-card__frame-title">{project.title}</p>
+                  <span class="work-card__frame-label">{project.imageSlotText}</span>
+                  <span class="work-card__frame-path">{project.imageSlotHint}</span>
+                </div>
+              )}
             </div>
 
-            <div>
+            <div class="work-card__head">
               <p class="meta-tag meta-tag--accent">{project.category}</p>
-              <h3 class="work-card__title" data-hover-decode={project.title}>{project.title}</h3>
+              <h3 class="work-card__title">{project.title}</h3>
             </div>
 
             <p>{project.summary}</p>
@@ -86,30 +99,34 @@ const indexItems = [
                 <dt>Purpose</dt>
                 <dd>{project.purpose}</dd>
               </div>
-              <div>
-                <dt>Contribution</dt>
-                <dd class="is-pending">{project.contribution}</dd>
-              </div>
-              <div>
-                <dt>Technologies</dt>
-                <dd class={project.technologies.length === 0 ? 'is-pending' : ''}>
-                  {project.technologies.length > 0
-                    ? project.technologies.join(' · ')
-                    : project.techPendingNote}
-                </dd>
-              </div>
+              {project.technologies.length > 0 && (
+                <div>
+                  <dt>Verified Stack</dt>
+                  <dd>{project.technologies.join(' · ')}</dd>
+                </div>
+              )}
             </dl>
 
             <div class="work-card__actions">
               {project.liveUrl && (
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="btn-ed btn-ed--dark">
-                  <span data-hover-decode="VISIT LIVE WEBSITE">Visit Live Website</span>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-ed btn-ed--dark"
+                >
+                  <span>{project.liveLabel}</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               )}
               {project.githubUrl && (
-                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class={`btn-ed ${project.liveUrl ? 'btn-ed--ghost' : 'btn-ed--dark'}`}>
-                  <span data-hover-decode="INSPECT GITHUB">Inspect GitHub</span>
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={`btn-ed ${project.liveUrl ? 'btn-ed--ghost' : 'btn-ed--dark'}`}
+                >
+                  <span>{project.sourceLabel}</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               )}
@@ -117,42 +134,46 @@ const indexItems = [
           </article>
         ))}
 
-        <!-- Blank Next Project Card -->
         <article
+          id="project-next-build"
           class="work-card work-card--blank"
           data-work-card
-          data-work-num={NEXT_PROJECT_SHEET.number}
-          data-work-title={NEXT_PROJECT_SHEET.title}
-          data-work-status={NEXT_PROJECT_SHEET.stamp}
+          data-work-num={NEXT_PROJECT_SLOT.number}
+          data-work-title={NEXT_PROJECT_SLOT.title}
+          data-work-status={NEXT_PROJECT_SLOT.statusLabel}
           data-anim="zoom"
         >
           <div class="work-card__top">
-            <span class="meta-tag">{`{ N.${NEXT_PROJECT_SHEET.number} }`}</span>
-            <span class="pill pill--muted">{NEXT_PROJECT_SHEET.stamp}</span>
+            <span class="meta-tag">{`{ PROJECT ${NEXT_PROJECT_SLOT.number} }`}</span>
+            <span class="pill pill--muted">{NEXT_PROJECT_SLOT.statusLabel}</span>
           </div>
-          <h3 class="work-card__title">{NEXT_PROJECT_SHEET.title}</h3>
-          <p>{NEXT_PROJECT_SHEET.body}</p>
-          <p class="meta-tag meta-tag--accent">// {NEXT_PROJECT_SHEET.hint}</p>
+          <h3 class="work-card__title">{NEXT_PROJECT_SLOT.title}</h3>
+          <p>{NEXT_PROJECT_SLOT.summary}</p>
         </article>
       </div>
 
-      <!-- Right Pinned Index Panel (Gianluca-inspired!) -->
-      <aside class="works-sticky" aria-label="Active project index">
-        <span class="meta-tag meta-tag--accent">( SELECTED WORKS )</span>
+      <!-- Sticky Synchronized Project Index -->
+      <aside class="works-sticky" aria-label="Active project navigation">
+        <span class="meta-tag meta-tag--accent">( SELECTED PROJECTS )</span>
         <div class="works-sticky__counter">
           <span data-sticky-num>01</span>
         </div>
         <p class="works-sticky__title" data-sticky-title>{indexItems[0].title}</p>
         <span class="pill pill--live" data-sticky-status>{indexItems[0].status}</span>
 
-        <div class="works-sticky__dots">
+        <nav class="works-sticky__dots" aria-label="Jump to project">
           {indexItems.map((item, idx) => (
-            <div class={`works-sticky__dot-item ${idx === 0 ? 'is-active' : ''}`} data-sticky-dot={item.num}>
-              <span>{`{ N.${item.num} } ${item.title}`}</span>
-              <span>{item.num}</span>
-            </div>
+            <a
+              href={`#project-${item.id}`}
+              class={`works-sticky__dot-item ${idx === 0 ? 'is-active' : ''}`}
+              data-sticky-dot={item.num}
+              aria-current={idx === 0 ? 'true' : undefined}
+            >
+              <span>{`${item.num} · ${item.title}`}</span>
+              <span>→</span>
+            </a>
           ))}
-        </div>
+        </nav>
       </aside>
     </div>
   </div>

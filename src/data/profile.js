@@ -1,27 +1,30 @@
 // =============================================================================
 // src/data/profile.js
 // Central personal identity file for Yunus Siddique.
-// Edit ANY text, link, photo path, or placeholder here—the entire portfolio
-// updates automatically without editing any Astro component.
+// Unavailable contact fields stay `null` and are automatically hidden on the
+// website so no empty placeholders or broken links ever appear.
 // =============================================================================
 
-import coverPortraitImg from '../assets/photos/cover-portrait.jpg';
-import personProfileImg from '../assets/photos/person-profile.jpg';
+import coverPortraitJpg from '../assets/photos/cover-portrait.jpg';
+import coverPortrait520 from '../assets/photos/optimized/cover-portrait-520.webp';
+import coverPortrait864 from '../assets/photos/optimized/cover-portrait-864.webp';
+
+import personProfileJpg from '../assets/photos/person-profile.jpg';
+import personProfile480 from '../assets/photos/optimized/person-profile-480.webp';
+import personProfile820 from '../assets/photos/optimized/person-profile-820.webp';
 
 export const PROFILE = {
-  // Core Identity
   fullName: 'Yunus Siddique',
   shortName: 'Yunus',
   projectTitle: 'STILL BECOMING',
   subtitle: 'A story of learning, creating, discovering, and becoming.',
-  masthead: 'Portfolio Monograph · Edition 01',
-  roleLine: 'Aspiring Web Developer, Independent Learner & Future Freelancer',
+  roleLine: 'Aspiring Web Developer & Independent Learner',
   primaryField: 'Computer Science & Web Development',
 
-  // Location & Education (only verified information)
+  // Education & location (verified facts only)
   educationLocation: 'Burhanpur, Madhya Pradesh, India',
-  currentLocation: null, // Set e.g. 'Burhanpur, MP, India' once confirmed
-  freelanceAvailability: null, // Set e.g. 'Preparing to take small projects soon'
+  currentLocation: null,       // Fill in if different from education background
+  freelanceAvailability: null, // Fill in when ready to accept client work
 
   education: {
     degree: 'Diploma in Computer Science Engineering',
@@ -29,49 +32,46 @@ export const PROFILE = {
     period: '2021–2026',
   },
 
-  // Real photos — cleaned & color-graded backgrounds, original face preserved
+  // Responsive real photos (original JPGs preserved as fallback alongside WebP)
   photos: {
     coverPortrait: {
-      src: coverPortraitImg.src,
+      fallback: coverPortraitJpg.src,
+      srcsetWebp: `${coverPortrait520.src} 520w, ${coverPortrait864.src} 864w`,
+      sizes: '(min-width: 960px) 42vw, 100vw',
+      width: 864,
+      height: 1152,
       alt: 'Studio-lit portrait of Yunus Siddique',
-      caption: 'Yunus Siddique — focused on rebuilding real fundamentals.',
-      slotLabel: 'OPTIC 01 // PRIMARY',
-      hint: 'src/assets/photos/cover-portrait.jpg',
-      aspect: '3 / 4',
+      label: 'OPTIC 01 // PORTRAIT',
     },
     personPrimary: {
-      src: personProfileImg.src,
+      fallback: personProfileJpg.src,
+      srcsetWebp: `${personProfile480.src} 480w, ${personProfile820.src} 820w`,
+      sizes: '(min-width: 900px) 38vw, 100vw',
+      width: 820,
+      height: 1026,
       alt: 'Side profile of Yunus Siddique overlooking the city at dusk',
-      caption: 'Looking ahead — slow, steady, intentional progress.',
-      slotLabel: 'OPTIC 02 // PROFILE',
-      hint: 'src/assets/photos/person-profile.jpg',
-      aspect: '4 / 5',
+      label: 'OPTIC 02 // PROFILE',
     },
   },
 
-  // Chapter 01 — The Person
+  // Section 01 — The Person (tightened ~25%, honest & human)
   personStory: {
-    lead: 'I am Yunus Siddique—a Computer Science graduate from Burhanpur who is still in the middle of building his craft.',
+    lead: "I'm Yunus Siddique, with a background in Computer Science and a growing interest in web development.",
     paragraphs: [
-      'I care about how things work, how ideas become real interfaces on a screen, and how technology can solve everyday problems without feeling cold or complicated.',
-      'You will not find inflated titles or years of agency claims here. My communication mixes Hindi and English naturally, I am gradually growing more comfortable on camera and sharing my journey openly, and I would rather show honest progress than pretend to be finished.',
-      'Right now, I am focused on becoming a developer who genuinely understands every line he writes—calm, curious, independent, and practical.',
+      "I enjoy turning ideas into useful digital experiences. Right now, I'm strengthening my JavaScript skills through hands-on coding, debugging, and small projects.",
+      'I speak naturally in a mix of Hindi and English, and I value honest progress over inflated claims.',
     ],
-    pullQuote: 'I want to become someone who understands what he creates, not someone who simply copies code.',
-    marginNote: 'Safar jaari hai — the journey stays honest.',
-    traits: [
-      'Continuous Learning',
-      'Curiosity',
-      'Creativity',
-      'Self-Improvement',
-      'Practical Thinking',
-      'Independence',
-      'Authenticity',
-      'Problem-Solving',
-    ],
+    interests: 'Web Development, Technology & Practical Problem-Solving',
+    currentFocus: 'Rebuilding practical JavaScript coding ability',
+    languages: 'Hindi & English',
+    pullQuote:
+      'I want to become someone who understands what he creates, not someone who simply copies code.',
+    manifestoTitle: 'Building slowly beats pretending fast.',
+    manifestoBody:
+      'AI assistance helped me explore what projects can become. Now I am doing the hands-on work—tracing logic, fixing errors, and learning to build independently.',
   },
 
-  // Chapter 02 — The Journey (Timeline entries)
+  // Section 02 — The Journey (3 concise central milestones)
   journeyTimeline: [
     {
       index: '01',
@@ -79,8 +79,7 @@ export const PROFILE = {
       tag: 'EDUCATION',
       title: 'Diploma in Computer Science Engineering',
       place: 'Jijamata Government Polytechnic, Burhanpur',
-      body: 'Built my foundation in Computer Science while exploring how programming languages, software, and the web actually fit together.',
-      note: 'Where structured study met real curiosity.',
+      body: 'Built my academic foundation in Computer Science and discovered how software and websites come together.',
     },
     {
       index: '02',
@@ -88,67 +87,64 @@ export const PROFILE = {
       tag: 'EXPERIMENTS',
       title: 'Learning, Building & Honest Gaps',
       place: 'Self-study & college projects',
-      body: 'Tried different technologies, followed tutorials, and created real projects—some with AI assistance. Along the way there were breaks and gaps, and I realized watching tutorials alone never turns into real skill.',
-      note: 'Progress is rarely a straight line.',
+      body: 'Explored technologies, built projects with AI assistance, and faced breaks in learning—realizing tutorials alone never become real skill.',
     },
     {
       index: '03',
       period: 'RIGHT NOW',
-      tag: 'THE SHIFT',
+      tag: 'CURRENT SHIFT',
       title: 'Rebuilding Practical JavaScript Ability',
       place: 'Independent practice',
-      body: 'Instead of leaning entirely on AI-generated code, I am deliberately slowing down to understand logic, dry-run code, debug errors myself, and build confidence writing JavaScript from scratch.',
-      note: 'Samajh kar likhna — understand first, build second.',
+      body: 'Focusing on hands-on coding, dry runs, debugging, and small projects to gain confidence writing JavaScript independently.',
     },
   ],
 
-  // Chapter 04 — The Future
+  // Section 05 — The Future (concise direction + 4 goals)
   futureDirection: {
-    lead: 'My long-term goal is simple to say and meaningful to earn: become an independent Web Developer and Freelancer.',
-    body: 'I do not just want to collect programming languages on a checklist. I want to use technology to create useful websites and applications, solve real-world problems, understand what clients actually need, and deliver work I can stand behind completely.',
+    lead: 'I want to become an independent web developer, building useful websites and applications for real people.',
+    body: 'My focus is simple: understand the problem, build a practical solution, and deliver work I can stand behind.',
     pillars: [
       {
         index: '01',
-        title: 'Build Useful Websites & Web Apps',
-        detail: 'Turning real requirements into clean, responsive, understandable digital products.',
+        title: 'Build Useful Products',
+        detail: 'Create clean, responsive websites and web apps that solve real needs.',
       },
       {
         index: '02',
-        title: 'Work Directly With Real Clients',
-        detail: 'Listening carefully, communicating honestly in Hindi or English, and solving practical problems.',
+        title: 'Work With Real Clients',
+        detail: 'Understand requirements clearly and communicate honestly in Hindi or English.',
       },
       {
         index: '03',
-        title: 'Deliver & Manage Independently',
-        detail: 'From planning and coding to debugging and shipping—owning the complete process.',
+        title: 'Deliver Independently',
+        detail: 'Own planning, coding, debugging, and shipping from start to finish.',
       },
       {
         index: '04',
-        title: 'Grow a Sustainable Freelance Path',
-        detail: 'Step by step, improving through practical work and staying open to learning new tools like React.',
+        title: 'Grow Step by Step',
+        detail: 'Build a sustainable freelance path while steadily learning new tools.',
       },
     ],
-    closingStatement: 'Every version of me is a work in progress. This is just the beginning.',
-    marginNote: 'Abhi shuruaat hai.',
+    closingStatement:
+      'Every version of me is a work in progress. This is just the beginning.',
   },
 
-  // Contact Information — fill in any null field whenever you are ready
+  // Contact Information — ONLY non-null verified entries are rendered on the site
   contact: {
     heading: 'Leave a note or say hello.',
     subtext:
-      'Whether you are following my learning journey or thinking about a future website project, this space stays open for real conversations.',
+      'Open to genuine conversations about web development, learning, and future projects.',
     githubUrl: 'https://github.com/MohammadYunussiddiqui',
     githubLabel: 'github.com/MohammadYunussiddiqui',
-    email: null,      // e.g. 'you@example.com'
-    phone: null,      // e.g. '+91 XXXXX XXXXX'
-    linkedin: null,   // e.g. 'https://linkedin.com/in/your-handle'
-    instagram: null,  // e.g. 'https://instagram.com/your-handle'
+    email: null,
+    phone: null,
+    linkedin: null,
+    instagram: null,
   },
 
-  // SEO metadata
   seo: {
-    title: 'STILL BECOMING — Yunus Siddique | Aspiring Web Developer & Independent Learner',
+    title: 'STILL BECOMING — Yunus Siddique | Aspiring Web Developer',
     description:
-      'An animated paper-editorial personal storytelling portfolio for Yunus Siddique — Computer Science graduate from Burhanpur, learning practical web development and building toward independent freelancing.',
+      'Personal storytelling portfolio of Yunus Siddique — Computer Science diploma graduate from Burhanpur strengthening practical JavaScript and web development skills.',
   },
 };
