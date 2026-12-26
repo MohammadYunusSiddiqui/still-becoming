@@ -248,7 +248,7 @@
   line-height: 0.85;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(244, 241, 234, 0.055);
+  -webkit-text-stroke: 1.5px rgba(244, 241, 234, 0.095);
   pointer-events: none;
   user-select: none;
   will-change: transform;
